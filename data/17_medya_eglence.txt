@@ -1,0 +1,40 @@
+film
+dizi
+belgesel
+çizgi film
+animasyon
+roman
+öykü
+masal
+şiir
+dergi
+gazete
+manşet
+haber
+röportaj
+podcast
+radyo programı
+televizyon programı
+reklam
+fragman
+senaryo
+karakter
+sahne
+perde
+kamera
+yönetmen
+oyuncu
+sunucu
+spiker
+yapımcı
+editör
+kitap
+çizgi roman
+manga
+kukla
+festival
+ödül
+yarışma
+sirk
+lunapark
+karikatür

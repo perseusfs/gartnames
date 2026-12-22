@@ -1,0 +1,40 @@
+harf
+hece
+kelime
+cümle
+paragraf
+alfabe
+ünlem
+soru işareti
+virgül
+nokta
+iki nokta
+noktalı virgül
+tırnak
+parantez
+tire
+apostrof
+aksan
+lehçe
+şive
+çeviri
+atasözü
+deyim
+bilmece
+tekerleme
+imza
+mühür
+logo
+amblem
+bayrak
+arma
+sembol
+işaret
+ikon
+piktogram
+şifre
+kod
+rakam
+sayı
+formül
+denklem

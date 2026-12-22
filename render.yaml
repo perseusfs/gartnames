@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: gartnames
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: ROOM_SECRET # süren odalar yeniden başlatmadan sonra bununla açılır
+        generateValue: true

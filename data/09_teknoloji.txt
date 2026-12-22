@@ -1,0 +1,40 @@
+bilgisayar
+dizüstü
+tablet
+telefon
+akıllı saat
+televizyon
+radyo
+kamera
+fotoğraf makinesi
+mikrofon
+hoparlör
+kulaklık
+klavye
+fare
+monitör
+yazıcı
+tarayıcı
+modem
+yönlendirici
+anten
+uydu
+işlemci
+bellek
+disk
+pil
+batarya
+şarj aleti
+kablo
+adaptör
+devre
+robot
+drone
+sensör
+projektör
+kumanda
+konsol
+oyun kolu
+sunucu
+veri tabanı
+yazılım

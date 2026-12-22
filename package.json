@@ -1,0 +1,19 @@
+{
+  "name": "gartnames",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Çizerek ipucu verilen takım kelime oyunu",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

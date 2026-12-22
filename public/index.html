@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Gartnames</title>
+  <meta name="description" content="İki takım, 25 kelime, çizilerek verilen ipuçları. Tarayıcıda oynanır, üyelik gerekmez.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gartnames">
+  <meta property="og:title" content="Gartnames: çiz, takımın bulsun">
+  <meta property="og:description" content="İki takım, 25 kelime, çizilerek verilen ipuçları. Tarayıcıda oynanır, üyelik gerekmez.">
+  <meta property="og:image" content="%ORIGIN%/img/onizleme.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/simge-180.png">
+  <meta name="theme-color" content="#3b2a55">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%233b2a55'/><path d='M7 21c4-12 7-12 8-5s4 6 10-6' fill='none' stroke='%23ffc93c' stroke-width='4' stroke-linecap='round'/></svg>">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-table="none">
+  <main id="welcome" class="welcome">
+    <div class="demo" aria-hidden="true">
+      <canvas id="demo" width="1600" height="1000"></canvas>
+      <div class="demo-cards"><span data-c="blue">deniz</span><span>çekiç</span><span data-c="blue">güneş</span></div>
+    </div>
+    <form id="entry" class="entry">
+      <h1>Gartnames</h1>
+      <p>Şef çizer, takımı doğru kartları bulur. Harf ve rakam çizmek yasak.</p>
+      <label for="name">Adın</label>
+      <input id="name" maxlength="16" autocomplete="nickname" required>
+      <div id="joinBox">
+        <label for="code">Oda kodu</label>
+        <div class="row"><input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD"><button class="btn main" value="join">Odaya katıl</button></div>
+      </div>
+      <button class="btn" id="createBtn" type="button">Yeni oda kur</button>
+      <p id="entryError" class="error" role="alert"></p>
+      <button class="link" type="button" data-act="help">Nasıl oynanır?</button>
+    </form>
+  </main>
+
+  <main id="lobby" class="lobby" hidden>
+    <header class="lobby-head">
+      <div><h1>Oda <span id="lobbyCode"></span></h1><p id="lobbyHint"></p></div>
+      <button class="btn" data-act="invite">Davet bağlantısını kopyala</button>
+      <button class="btn quiet" data-act="help">Nasıl oynanır?</button>
+      <button class="btn quiet" data-act="leave">Odadan çık</button>
+    </header>
+    <div id="lobbyTeams" class="lobby-teams"></div>
+    <p id="lobbyScore" class="score-line"><span></span> <button type="button" class="link" data-act="score">Skoru sıfırla</button></p>
+    <p id="lobbyIdle" class="idle"></p>
+    <section class="settings">
+      <fieldset id="settings">
+        <div class="times">
+          <label>Çizim süresi <select id="drawTime"></select></label>
+          <label>Tahmin süresi <select id="guessTime"></select></label>
+          <label>Doğru kart ödülü <select id="bonus"></select></label>
+          <label>Kelime zorluğu <select id="level"><option value="easy">Kolay, çizmesi rahat</option><option value="mixed">Karışık</option><option value="hard">Zor, soyut kelimeler</option></select></label>
+        </div>
+        <div class="cats-head"><h2>Kelimeler</h2><span id="poolSize"></span><button type="button" class="link" id="catsAll">Hepsini seç</button><button type="button" class="link" id="catsNone">Hiçbirini seçme</button></div>
+        <div id="cats" class="cats"></div>
+        <label for="custom">Kendi kelimeleriniz (virgülle ya da alt alta)</label>
+        <textarea id="custom" rows="2" maxlength="12000" placeholder="halı saha, kanka, vapur çayı"></textarea>
+      </fieldset>
+      <button class="btn main big" id="startBtn" data-act="start">Oyunu başlat</button>
+    </section>
+  </main>
+
+  <main id="game" class="game" hidden>
+    <header class="top">
+      <section class="team red" id="teamRed"></section>
+      <div class="status">
+        <h1 id="status"></h1>
+        <p id="last" aria-live="polite"></p>
+      </div>
+      <div id="timer" class="timer" role="timer"></div>
+      <section class="team blue" id="teamBlue"></section>
+      <details class="menu" id="menu">
+        <summary aria-label="Oda menüsü"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></summary>
+        <div class="menu-body" id="menuBody"></div>
+      </details>
+    </header>
+    <section class="board-side">
+      <div id="board" class="board"></div>
+      <div id="actions" class="actions"></div>
+    </section>
+    <section class="draw-side">
+      <div class="paper" id="paper">
+        <canvas id="canvas" width="1600" height="1000"></canvas>
+        <div id="number" class="number" hidden></div>
+        <p id="paperHint" class="paper-hint"></p>
+        <div id="objection" class="objection" role="alertdialog" aria-label="İtiraz" hidden></div>
+      </div>
+      <div id="tools" class="tools" hidden></div>
+      <div id="history" class="history"></div>
+    </section>
+  </main>
+
+  <dialog id="zoom"><canvas width="1600" height="1000"></canvas><p></p><form method="dialog"><button type="button" class="btn" id="saveOne">Resmi indir</button><button class="btn">Kapat</button></form></dialog>
+  <dialog id="help" class="help" aria-labelledby="helpTitle">
+    <h2 id="helpTitle" tabindex="-1" autofocus>Nasıl oynanır?</h2>
+    <p>En az dört kişi gerekir. Her takımda bir şef vardır, kalanlar ajandır. Kendi kartlarının hepsini önce açan takım kazanır.</p>
+    <h3>Şefsen</h3>
+    <p>Kartların renklerini yalnızca şefler görür. Takımının birkaç kartını birden anlatan bir şey çiz, kaç kart olduğunu seç ve ipucunu gönder. Harf ve rakam çizmek yasak, ipucunu sözle anlatmak da.</p>
+    <h3>Ajansan</h3>
+    <p>Çizime bakıp bir kart seç, sonra <b>Kartı aç</b>'a bas. Söylenen sayıdan bir fazla kart açabilirsin. En az bir kart açtıktan sonra tahmini bitirebilirsin.</p>
+    <ul class="legend">
+      <li><i class="chip mine"></i>Kendi rengin: devam et, süre de eklenir.</li>
+      <li><i class="chip neutral"></i>Tarafsız: sıra rakibe geçer.</li>
+      <li><i class="chip rival"></i>Rakibin rengi: kart ona yazılır, sıra geçer.</li>
+      <li><i class="chip assassin"></i>Suikastçı: oyunu hemen kaybedersin.</li>
+    </ul>
+    <h3>İtiraz</h3>
+    <p>Rakip şef çizimde harf ya da rakam görürse itiraz edebilir. Çizen şef kabul ederse sıra geçer.</p>
+    <p class="fine">0 "bu ipucu bizim kartlarımızla ilgili değil", ∞ "önceki ipuçlarına da bakın" demektir. İkisinde de tahmin sınırsızdır.</p>
+    <p class="fine">Üyelik ve reklam yok. Adın ve odan kendi tarayıcında saklanır; çizimler oda kapanınca sunucudan silinir.</p>
+    <form method="dialog"><button class="btn">Kapat</button></form>
+  </dialog>
+  <div id="banner" class="banner" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="alert" hidden></div>
+  <div id="offline" class="offline" hidden>Bağlantı koptu, yeniden bağlanılıyor…</div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/ops.js"></script>
+  <script src="/draw.js"></script>
+  <script src="/fx.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

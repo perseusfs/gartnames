@@ -1,0 +1,40 @@
+araba
+otomobil
+otobüs
+minibüs
+kamyon
+tır
+motosiklet
+bisiklet
+scooter
+tren
+metro
+tramvay
+vapur
+gemi
+tekne
+yat
+denizaltı
+uçak
+helikopter
+planör
+roket
+balon
+taksi
+dolmuş
+ambulans
+itfaiye aracı
+polis arabası
+traktör
+buldozer
+forklift
+teleferik
+füniküler
+kayık
+kano
+sörf tahtası
+kaykay
+at arabası
+çekici
+karavan
+römork
