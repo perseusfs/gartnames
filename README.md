@@ -41,13 +41,17 @@ Static Site olarak yükleme; oyun sunucu ister.
 - Tarafsız ya da rakip kart turu bitirir. Suikastçı oyunu kaybettirir. Bütün kartları ilk açılan takım kazanır.
 - Doğru açılan her kart tahmin süresine 15 saniye ekler (lobiden değişir ya da kapanır).
 - Rakip şef çizimde harf ya da rakam görürse ipucu başına bir kez itiraz eder. Süre durur. Çizen şef kabul ederse ya da 20 saniye yanıt vermezse sıra geçer; reddederse oyun sürer.
-- Sabotajlı modlar: sırası olmayan takım, rakip şef ipucunu hazırlarken kalemini ya da tahtasını bozar. Her efekt 8 saniye sürer, ipucu başına kişi başı 1, takıma en çok 3 ve aynı efekt bir kez. Rakip ajanlar düşünürken ses atmak bedavadır, kişi başına 2 hak.
+- Sabotajlı modlar: sırası olmayan takım, rakip şef ipucunu hazırlarken kalemini ya da tahtasını bozar. Her efekt 12 saniye sürer, ipucu başına kişi başı 1, takıma en çok 3 ve aynı efekt bir kez. Rakip ajanlar düşünürken ses atmak bedavadır, kişi başına 3 hak.
 - Rakip ajanlar düşünürken ekranları da bozulur (takıma en çok 2 efekt). Sırası olan takım kalkan (2 puan, ilk sabotajı yok eder) ya da ayna (3 puan, rakibin sıradaki turuna yollar) kurabilir.
-- Sabotaj kasası: takım 2 puanla başlar, en çok 6 biriktirir. Kendi kartını açmak +1, ipucundaki sayının tamamını bilmek +1 ek, rakibin yanlış kart açması +1, tura en az 3 kart geride başlamak +1. Hafif efekt 1, ağır efekt 2 puan. Bütün sayılar `public/sabotage.js` dosyasında.
+- Sabotaj kasası: takım 2 puanla başlar, en çok 6 biriktirir. Kendi kartını açmak +1, ipucundaki sayının tamamını bilmek +1 ek, rakibin yanlış kart açması +1, tura en az 3 kart geride başlamak +1. Hafif efekt 1, ağır efekt 2 puan. "Süreyi sil" 5 puandır, rakip şefin kalan süresini 5 saniyeye indirir. Bütün sayılar `public/sabotage.js` dosyasında.
 - Seri 1, 3, 5 ya da 7 oyunluktur; yarıdan fazlasını alan kupayı kazanır. Seride başlayan takım her oyunda değişir. Tek oyunda skor oda boyunca birikir.
 - Şef isteğe göre her oyunda değişir: takımda en az şeflik yapan sıradaki şeftir. "Takımları karıştır" da aynı kurala uyar ve seriyi sıfırlar.
 - Oyun sonunda ölçülebilir istatistikler çıkar: doğru, yanlış, hatasız seri, isabet, süre, sabotaj.
 - Çizim süresi dolarsa çizim olduğu gibi gönderilir (sayı seçilmediyse 1). Kâğıt boşsa sıra geçer.
+
+## Yayıncı ayarı
+
+Giriş ekranı, lobi ve menüden oda kodu gizlenebilir. Kod başlıkta ve adres çubuğunda da görünmez, davet bağlantısı yine kopyalanır. Ayar o tarayıcıda kalır.
 
 ## Kelimeler
 

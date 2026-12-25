@@ -17,7 +17,7 @@ function renderSabotage() {
     clearTimeout(sab.timer); sab.key = key; sab.effect = live;
     if (live) {
       sab.timer = setTimeout(() => { sab.effect = null; applyEffect(); renderPanel(); }, live.remaining);
-      if (isVictim(live)) Fx.play("zap");
+      if (live.type === "sure") Fx.play("wipe"); else if (isVictim(live)) Fx.play("zap");
     }
     applyEffect();
   } else if (sab.effect && isVictim(sab.effect) !== sab.own) applyEffect();
@@ -47,6 +47,7 @@ function applyEffect() {
   cv.classList.toggle("ghost", pen === "gorme");
   cv.classList.toggle("shiver", pen === "titrek");
   const cat = e?.type === "kedi";
+  if (cat) document.body.style.setProperty("--walk", e.remaining + "ms");
   $("cat").classList.toggle("walk", cat && e.where === "draw");
   $("catBoard").classList.toggle("walk", cat && e.where !== "draw");
   mixCards(desk === "karisik");
@@ -128,18 +129,20 @@ function attackPanel(s) {
       for (const [type, d] of Object.entries(list)) {
         const b = el("button", "sab-btn"), spent = s.used.includes(type), ic = el("span", "", d.icon);
         b.type = "button"; b.dataset.sab = type; b.disabled = off || spent || d.cost > purse; b.classList.toggle("spent", spent); ic.setAttribute("aria-hidden", "true");
-        b.append(ic, el("small", "", d.name), costTag(d.cost));
+        b.append(ic, el("small", "", type === "sure" ? "Süreyi sil: 5 saniyesi kalır" : d.name), costTag(d.cost));
         b.onclick = () => ask("sabotage", { type, clue: S.clue.id }); grid.append(b);
       }
       out.push(grid);
     }
     if (guess) {
-      const row = el("div", "sound-row"); row.append(el("small", "", s.mine.sound ? `Ses at, bedava. ${s.mine.sound} hakkın var.` : "Ses hakkın bitti."));
+      const wrap = el("div", "sound-row"), row = el("div", "sounds"); wrap.append(el("small", "", s.mine.sound ? `Ses at, bedava. ${s.mine.sound} hakkın var.` : "Ses hakkın bitti."));
       if (s.mine.sound) for (const [type, d] of Object.entries(Sabotage.sound)) {
         const b = el("button", "sound-btn", d.icon); b.type = "button"; b.dataset.sab = type; b.title = d.name; b.setAttribute("aria-label", d.name); b.disabled = cooling;
         b.onclick = () => throwSound(type); row.append(b);
       }
-      out.push(row);
+      wrap.append(row); row.onscroll = () => { sab.scroll = row.scrollLeft; };
+      requestAnimationFrame(() => { row.scrollLeft = sab.scroll || 0; });
+      out.push(wrap);
     }
     return out;
   } };

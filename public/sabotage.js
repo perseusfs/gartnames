@@ -4,7 +4,8 @@
   else root.Sabotage = factory();
 })(typeof self !== "undefined" ? self : this, function () {
   return {
-    DURATION: 8000,      // bir çizim sabotajı kaç ms sürer
+    DURATION: 12000,     // bir efekt kaç ms sürer
+    WIPE: 5000,          // "Süreyi sil" sonrası kalan ms
     START: 2,            // oyun başında takım kasası
     CAP: 6,              // kasa en çok bu kadar tutar
     BEHIND: 3,           // tura bu kadar kart geride başlayan +1 alır
@@ -13,10 +14,11 @@
     SHIELD: { kalkan: { icon: "🛡️", name: "Kalkan", cost: 2 }, ayna: { icon: "🪞", name: "Ayna", cost: 3 } },
     PER_PLAYER: 1,       // bir ipucuna kişi başına efekt
     WARMUP: 5000,        // kelimeli modda şefe tanınan ilk rahat süre
-    SOUNDS: 2,           // bir düşünme aşamasında kişi başına ses
+    SOUNDS: 3,           // bir düşünme aşamasında kişi başına ses
     SOUND_GAP: 3000,     // aynı kişinin iki sesi arası
     TEAM_GAP: 1200,      // takımın iki sesi arası
     draw: {
+      sure:    { cost: 5, icon: "⏱️", name: "Süreyi sil", said: "süreyi sildi, son 5 saniye" },
       ters:   { cost: 2, icon: "🙃", name: "Ters kalem", said: "kalemi ters çevirdi" },
       dev:    { cost: 1, icon: "🖌️", name: "Dev fırça", said: "fırçayı devleştirdi" },
       titrek: { cost: 1, icon: "🥶", name: "Titreyen el", said: "eli titretti" },
@@ -27,6 +29,7 @@
       kedi:   { cost: 1, icon: "🐈‍⬛", name: "Kedi", said: "kediyi kâğıda saldı" }
     },
     word: {
+      sure:    { cost: 5, icon: "⏱️", name: "Süreyi sil", said: "süreyi sildi, son 5 saniye" },
       tus:     { cost: 1, icon: "⌨️", name: "Bozuk tuş", said: "A ve E tuşunu bozdu" },
       tersyaz: { cost: 1, icon: "🙃", name: "Ters yazı", said: "yazıyı tersine çevirdi" },
       kacan:   { cost: 2, icon: "🏃", name: "Kaçan düğme", said: "gönder düğmesini kaçırdı" },
@@ -47,6 +50,14 @@
       kedi:    { cost: 1, icon: "🐈‍⬛", name: "Kedi", said: "kediyi tahtaya saldı" }
     },
     sound: {
+      siren:   { icon: "🚨", name: "Siren" },
+      kopek:   { icon: "🐕", name: "Köpek" },
+      ordek:   { icon: "🦆", name: "Ördek" },
+      bebek:   { icon: "👶", name: "Ağlayan bebek" },
+      patlama: { icon: "💥", name: "Patlama" },
+      alkis:   { icon: "👏", name: "Alkış" },
+      trombon: { icon: "🎺", name: "Üzgün trombon" },
+      yay:     { icon: "🪀", name: "Boing" },
       korna:   { icon: "📯", name: "Korna" },
       sinek:   { icon: "🪰", name: "Sinek" },
       horoz:   { icon: "🐓", name: "Horoz" },

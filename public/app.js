@@ -7,6 +7,7 @@ const socket = io();
 const TEAM = { red: "Kırmızı", blue: "Mavi" };
 const other = t => (t === "red" ? "blue" : "red");
 const numText = n => (n === -1 ? "∞" : String(n));
+let invite = (new URLSearchParams(location.search).get("oda") || "").trim().toUpperCase(); // davet bağlantısındaki kod
 let S = null, code = null, categories = [], drawings = JSON.parse(store(tab, "carry") || "{}"), shown = null, deadline = null, number = null, prev = {};
 
 const painter = new Painter($("canvas"), true);
@@ -36,7 +37,7 @@ async function enter(event, data) {
   store(disk, "seat:" + code, r.token);
   // Sunucu yeniden başlamış: ondaki eksik çizimleri buradan tamamla
   for (const id of r.need || []) if (drawings[id]) socket.emit("room:drawing", { id, ops: drawings[id] });
-  history.replaceState(null, "", "?oda=" + code);
+  invite = ""; showUrl();
   return r;
 }
 store(tab, "carry", null);
@@ -51,8 +52,7 @@ socket.on("build", v => {
 socket.on("connect", async () => {
   $("offline").hidden = true;
   const seat = JSON.parse(store(tab, "seat") || "null");
-  const wanted = urlCode();
-  if (!seat || (wanted && wanted !== seat.code)) return;
+  if (!seat || (invite && invite !== seat.code)) return;
   const r = await enter("room:join", { code: seat.code, token: seat.token, resume: true, name: store(disk, "name"), save: store(tab, "save") });
   if (!r.ok && !r.error.startsWith("Sunucu")) { const had = S; goHome(); if (had) toast("Oda kapanmış. Yeni bir oda kurabilirsin."); }
 });
@@ -112,10 +112,19 @@ function goHome() {
 }
 
 /* ---- giriş ---- */
-const urlCode = () => (new URLSearchParams(location.search).get("oda") || "").toUpperCase();
+/* Yayıncılar için: kod ekranda, başlıkta ve adres çubuğunda görünmez, davet bağlantısı yine kopyalanır */
+const hideOn = () => store(disk, "hideCode") === "1";
+function showUrl() { history.replaceState(null, "", code && !hideOn() ? "?oda=" + code : location.pathname); }
+function setHide(on) {
+  store(disk, "hideCode", on ? "1" : null);
+  document.body.classList.toggle("hidecode", on); $("hideCode").checked = on;
+  $("hideBtn").textContent = on ? "👁️ Kodu göster" : "🙈 Kodu gizle";
+  showUrl(); if (S) { if (S.phase === "lobby") renderLobby(); else renderMenu(); }
+}
+$("hideCode").onchange = e => setHide(e.target.checked);
 $("name").value = store(disk, "name") || "";
-$("code").value = urlCode();
-if (urlCode()) document.body.classList.add("invited");
+$("code").value = invite; setHide(hideOn());
+if (invite) document.body.classList.add("invited");
 async function submitEntry(create) {
   const name = $("name").value.trim(), c = $("code").value.trim().toUpperCase();
   $("entryError").textContent = "";
@@ -134,7 +143,7 @@ const acts = {
   async invite() {
     const url = `${location.origin}/?oda=${code}`;
     try { await navigator.clipboard.writeText(url); toast("Davet bağlantısı kopyalandı."); }
-    catch { prompt("Bağlantıyı kopyala:", url); }
+    catch { if (hideOn()) toast("Tarayıcı kopyalamaya izin vermedi. Kodu göster, elle kopyala."); else prompt("Bağlantıyı kopyala:", url); }
   },
   async leave() { await ask("room:leave"); store(disk, "seat:" + code, null); goHome(); },
   start: () => ask("start"), lobby: () => ask("lobby"), skip: () => ask("skip"), pass: () => ask("pass"),
@@ -143,6 +152,7 @@ const acts = {
   shuffle: () => { if (S.settings.series > 1 && S.score.red + S.score.blue && !confirm("Takımlar değişince seri skoru sıfırlanır. Karıştıralım mı?")) return; ask("shuffle"); },
   object: () => ask("object"), mute: () => { Fx.toggle(); if (S.phase !== "lobby") renderMenu(); },
   accept: () => ask("answer", { accept: true }), refuse: () => ask("answer", { accept: false }), album: () => saveAlbum(),
+  hide: () => setHide(!hideOn()),
   watch: () => ask("seat", { team: null }),
   seat: d => ask("seat", { team: d.team, role: d.role }),
   kick: d => ask("kick", { id: d.id }),
@@ -165,7 +175,7 @@ function render() {
   const lobby = S.phase === "lobby";
   $("welcome").hidden = true; $("lobby").hidden = !lobby; $("game").hidden = lobby;
   document.body.dataset.table = lobby ? "none" : S.phase === "over" ? S.winner : S.turn;
-  if (lobby) { document.title = `Oda ${S.code}`; shown = null; renderLobby(); } else renderGame();
+  if (lobby) { document.title = "Gartnames lobi"; shown = null; renderLobby(); } else renderGame();
   // Ekran değişince ya da çizim sırası gelince sayfanın başına dön (telefonda kaydırılmış olabilir)
   if (lobby !== prev.lobby || (isDrawer() && S.clue?.id !== prev.clue)) scrollTo(0, 0);
   prev = { lobby, clue: S.clue?.id };
@@ -200,14 +210,15 @@ $("custom").onchange = e => ask("settings", { custom: e.target.value });
 
 function person(p, team) {
   const li = el("li", (p.connected ? "" : "away ") + (p.id === S.me ? "me" : ""));
-  li.append(el("span", "", p.name));
+  li.append(el("span", "name", p.name));
+  if (p.id === S.hostId) li.append(el("small", "tag", "oda sahibi"));
   if (!p.connected) li.append(el("small", "", "bağlantı yok"));
-  else if (p.id === S.me) li.append(el("small", "", "sen"));
+  else if (p.id === S.me) li.append(el("small", "tag you", "sen"));
   if (isHost() && p.id !== S.me) { const b = btn("Çıkar", "kick", { id: p.id }, "tiny"); b.setAttribute("aria-label", `${p.name} adlı oyuncuyu çıkar`); li.append(b); }
   return li;
 }
 function renderLobby() {
-  $("lobbyCode").textContent = S.code;
+  $("lobbyCode").textContent = hideOn() ? "••••" : S.code;
   const m = me(), box = $("lobbyTeams"); box.replaceChildren();
   for (const t of ["red", "blue"]) {
     const sec = el("section", "lobby-team " + t);
@@ -223,7 +234,7 @@ function renderLobby() {
     box.append(sec);
   }
   const idle = S.players.filter(p => !p.team);
-  $("lobbyIdle").textContent = idle.length ? `Takım seçmeyenler: ${idle.map(p => p.name).join(", ")}` : "";
+  $("lobbyIdle").replaceChildren(...(idle.length ? ["Takım seçmeyenler:", ...idle.map(p => el("b", p.connected ? "" : "away", p.name))] : []));
   const ready = ["red", "blue"].every(t => ["spy", "agent"].every(r => S.players.some(p => p.team === t && p.role === r && p.connected)));
   $("lobbyHint").textContent = !m.team ? "Takımını ve rolünü seç." : !ready ? "Her takıma bir şef ve en az bir ajan gerekiyor." : isHost() ? "Herkes hazır, başlatabilirsin." : "Oda sahibinin başlatması bekleniyor.";
   $("settings").disabled = !isHost();
@@ -268,7 +279,7 @@ function renderGame() {
     : `${TEAM[S.turn]} takım tahmin ediyor`;
   $("last").textContent = over ? (S.reason === "assassin" ? `${TEAM[other(S.winner)]} takım suikastçıyı buldu. ` : "") + (S.last || "")
     : S.last || (drawing ? (words() ? "Tahtadaki kelimeler yasak." : "Harf ve rakam çizmek yasak.") : "");
-  document.title = drawing || guessing ? "● Sıra sende" : `Gartnames ${S.code}`;
+  document.title = drawing || guessing ? "● Sıra sende" : "Gartnames";
 
   S.cards.forEach((c, i) => {
     const b = cards[i], marks = S.marks.filter(x => x.card === i), mine = marks.some(x => x.id === S.me);
@@ -343,9 +354,17 @@ function renderTeam(box, t) {
   }
   box.append(n, ppl);
 }
+/* Ses düzeyi: sürüklenirken menü yeniden kurulmaz */
+const volume = el("label", "volume", "Ses düzeyi");
+(() => {
+  const r = el("input"); r.type = "range"; r.min = 0; r.max = 100; r.value = Math.round(Fx.level * 100); volume.append(r);
+  r.oninput = () => { volume.dataset.busy = "1"; Fx.level = r.value / 100; };
+  r.onchange = () => { delete volume.dataset.busy; if (Fx.muted) Fx.toggle(); else Fx.play("clue"); if (S && S.phase !== "lobby") renderMenu(); };
+})();
 function renderMenu() {
-  const b = $("menuBody"); b.replaceChildren(btn(`Davet et (${S.code})`, "invite"));
-  b.append(btn("Nasıl oynanır?", "help"), btn(Fx.muted ? "Ses efektlerini aç" : "Ses efektlerini kapat", "mute"), el("p", "", scoreText()));
+  if (volume.dataset.busy) return;
+  const b = $("menuBody"); b.replaceChildren(btn(hideOn() ? "Davet bağlantısını kopyala" : `Davet et (${S.code})`, "invite"));
+  b.append(btn("Nasıl oynanır?", "help"), btn(Fx.muted ? "Ses efektlerini aç" : "Ses efektlerini kapat", "mute"), volume, btn(hideOn() ? "Oda kodunu göster" : "Oda kodunu gizle", "hide"), el("p", "", scoreText()));
   const watchers = S.players.filter(p => !p.team);
   if (watchers.length) b.append(el("p", "", "İzleyenler: " + watchers.map(p => p.name).join(", ")));
   if (isHost()) {
@@ -455,7 +474,7 @@ async function saveAlbum() {
       g.fillStyle = "#1b1b2f"; g.fillText(w.word, tx + 17, ty); tx += tw + 8;
     }
   });
-  saveImage(c, `gartnames-${S.code}`);
+  saveImage(c, "gartnames");
 }
 
 /* ---- çizim araçları ---- */
@@ -525,10 +544,14 @@ async function keepAwake() {
 document.addEventListener("visibilitychange", keepAwake);
 
 /* ---- süre ---- */
-let tickAt = null;
+let tickAt = null, autoSent = null;
 setInterval(() => {
   const t = $("timer");
   if (!S || deadline === null) { t.textContent = ""; return; }
+  // Yazılmış ama gönderilmemiş kelime süre bitince boşa gitmesin
+  if (deadline - Date.now() < 500 && words() && isDrawer() && autoSent !== S.clue.id && $("wordInput").value.trim()) {
+    autoSent = S.clue.id; ask("submit", { n: number ?? 1, word: $("wordInput").value });
+  }
   const s = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
   t.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
   t.classList.toggle("low", s <= 15);

@@ -261,7 +261,9 @@ class Room {
   drawShare(p) { return Sabotage.PER_PLAYER - this.stageSab.filter(x => x.id === p.id).length; }
   /* Efekti başlatır. extra: aynadan dönen efekt tur başında duyuruyla çakışmasın diye uzar. */
   launch(where, type, by, extra = 0) {
-    this.effect = { where, type, by, until: this.now() + Sabotage.DURATION + extra };
+    const wipe = type === "sure", until = this.now() + (wipe ? Sabotage.WIPE : Sabotage.DURATION) + extra;
+    this.effect = { where, type, by, until };
+    if (wipe) this.deadline = Math.min(this.deadline ?? Infinity, until); // süre sınırsızsa da geçerli
     if (where !== "agent" && this.spy(this.turn)) this.rec(this.spy(this.turn)).hit++;
   }
   /* Aynadan dönen efektin sırası geldiyse başlat */
@@ -295,6 +297,7 @@ class Room {
     need(this.stageSab.length < this.stageCap, where === "agent" ? "Düşünürken en çok iki efekt atılır." : "Bu ipucuna en çok üç efekt atılır.");
     need(this.drawShare(p) > 0, "Bu ipucuna efektini attın.");
     need(!this.stageSab.some(x => x.type === type), "Bu sabotaj bu ipucunda kullanıldı.");
+    if (type === "sure") need(!this.deadline || this.deadline - this.now() > Sabotage.WIPE, "Süresi zaten bitiyor.");
     need(this.purse[p.team] >= list[type].cost, "Kasada yeterli puan yok.");
     this.purse[p.team] -= list[type].cost;
     this.clue.sab.push({ id, type, where });
@@ -336,8 +339,8 @@ class Room {
     this.clue = { id: ++this.clueSeq, team, by: this.spy(team)?.name || "", word: null, ops: [], number: null, draft: null, guesses: [], sab: [], shield: null };
     this.effect = null; this.noises.clear(); this.sabotageFrom = this.now() + Sabotage.WARMUP;
     if (this.left(team) - this.left(other(team)) >= Sabotage.BEHIND) this.earn(team); // geride kalana destek
-    if (this.words) this.bounce("word", 4000);
     this.setDeadline(this.settings.drawTime);
+    if (this.words) this.bounce("word", 4000);
   }
   setDeadline(sec) { this.deadline = sec ? this.now() + sec * 1000 : null; }
   endTurn(text) {

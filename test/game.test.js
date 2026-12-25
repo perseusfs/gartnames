@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const { Room } = require("../game.js");
 const { loadCategories, loadHard, parseCustom } = require("../words.js");
 const { seal, open } = require("../seal.js");
+const Sabotage = require("../public/sabotage.js");
 const Ops = require("../public/ops.js");
 
 function setup() {
@@ -174,10 +175,10 @@ test("çizim sabotajı: yalnızca rakip, çizim başlayınca, aynı anda bir tan
   assert.throws(() => hit(g.spy(), "ters"), /rakip/); assert.throws(() => hit(g.agent(), "ters"), /rakip/);
   for (const bad of ["__proto__", "constructor", null, {}, "korna", "sis"]) assert.throws(() => hit(rs, bad), /yok/);
   hit(rs, "ters"); assert.equal(g.r.purse[team], 3); assert.equal(g.r.view(g.spy()).sab.effect.type, "ters"); assert.equal(g.r.view(g.spy()).sab.mine, null);
-  assert.throws(() => hit(ra, "dev"), /sürüyor/); g.tick(8000); assert.equal(g.r.view(g.spy()).sab.effect, null);
+  assert.throws(() => hit(ra, "dev"), /sürüyor/); g.tick(Sabotage.DURATION); assert.equal(g.r.view(g.spy()).sab.effect, null);
   assert.throws(() => hit(rs, "dev"), /efektini attın/); assert.throws(() => hit(ra, "ters"), /kullanıldı/);
-  hit(ra, "gorme"); assert.equal(g.r.purse[team], 1); g.tick(8000);
-  assert.throws(() => hit(third, "don"), /yeterli puan/); assert.equal(g.r.purse[team], 1); hit(third, "kedi"); g.tick(8000);
+  hit(ra, "gorme"); assert.equal(g.r.purse[team], 1); g.tick(Sabotage.DURATION);
+  assert.throws(() => hit(third, "don"), /yeterli puan/); assert.equal(g.r.purse[team], 1); hit(third, "kedi"); g.tick(Sabotage.DURATION);
   g.r.purse[team] = 6; assert.throws(() => hit(fourth, "dev"), /en çok üç/); assert.equal(g.r.purse[team], 6);
   g.r.submit(g.spy(), 1); assert.throws(() => hit(fourth, "dev")); assert.equal(g.r.view(ra).sab.effect, null);
 });
@@ -194,12 +195,12 @@ test("kasa: doğru kart, sayıyı tamamlama, rakip hatası, geriden gelme, üst 
   delete s.purse; n.load(s); assert.deepEqual(n.purse, { red: 2, blue: 2 });
   g.r.toLobby(g.p.rs); g.r.start(g.p.rs); assert.deepEqual(g.r.purse, { red: 2, blue: 2 });
 });
-test("ses sabotajı: düşünme aşamasında, kişiye iki hak, bekleme süresi, kasadan düşmez", () => {
+test("ses sabotajı: düşünme aşamasında, kişiye üç hak, bekleme süresi, kasadan düşmez", () => {
   const g = setup(), rival = () => (g.r.turn === "red" ? g.p.ba : g.p.ra), mate = () => (g.r.turn === "red" ? g.p.bs : g.p.rs);
   assert.throws(() => g.r.noise(rival(), "korna", g.r.clue.id)); g.give(2); const id = g.r.clue.id;
-  assert.throws(() => g.r.noise(g.agent(), "korna", id)); assert.equal(g.r.noise(rival(), "korna", id).left, 1);
+  assert.throws(() => g.r.noise(g.agent(), "korna", id)); assert.equal(g.r.noise(rival(), "korna", id).left, 2);
   assert.throws(() => g.r.noise(rival(), "sinek", id), /bekle/); assert.throws(() => g.r.noise(mate(), "sinek", id), /Takım arkadaşın/);
-  g.tick(3000); g.r.noise(rival(), "gaz", id); g.tick(3000);
+  for (let i = 0; i < 2; i++) { g.tick(3000); g.r.noise(rival(), "gaz", id); } g.tick(3000);
   assert.throws(() => g.r.noise(rival(), "gaz", id), /bitti/); g.r.noise(mate(), "gaz", id); assert.deepEqual(g.r.purse, { red: 2, blue: 2 });
 });
 test("sabotaj lobiden kapanır, eski kayıtta alan yoksa bozulmaz", () => {
@@ -278,8 +279,21 @@ test("ajanlara görsel sabotaj: 5 saniye sonra, takıma iki, kasadan; tur bitinc
   const g = setup(), id = g.r.clue.id, rs = g.r.turn === "red" ? g.p.bs : g.p.rs, ra = g.r.turn === "red" ? g.p.ba : g.p.ra, team = g.other(); g.r.purse[team] = 6;
   g.ink(); g.r.sabotage(rs, "kedi", id); g.r.submit(g.spy(), 2); assert.throws(() => g.r.sabotage(rs, "fener", id), /düşünsün/); g.tick(5000);
   assert.throws(() => g.r.sabotage(rs, "dev", id), /yok/); g.r.sabotage(rs, "fener", id); assert.equal(g.r.purse[team], 3); assert.equal(g.r.view(g.agent()).sab.effect.where, "agent");
-  g.tick(8000); assert.throws(() => g.r.sabotage(rs, "kedi", id), /efektini attın/); g.r.sabotage(ra, "kedi", id); g.tick(8000);
+  g.tick(Sabotage.DURATION); assert.throws(() => g.r.sabotage(rs, "kedi", id), /efektini attın/); g.r.sabotage(ra, "kedi", id); g.tick(Sabotage.DURATION);
   const x = g.r.addPlayer("x").id; g.r.seat(x, team, "agent"); assert.throws(() => g.r.sabotage(x, "takla", id), /en çok iki/);
   const n = new Room("TEST", loadCategories()); n.load(JSON.parse(JSON.stringify(g.r.save()))); assert.equal(n.stats.get(rs).sab, 2); assert.equal(n.stageSab.length, 2);
   g.open("neutral"); assert.equal(g.r.effect, null);
+});
+test("süreyi sil: 5 puan, kalan süre 5 saniye, sınırsız sürede de işler, ayna geri yollar", () => {
+  for (const drawTime of [90, 0]) {
+    const g = setup(); g.r.settings.drawTime = drawTime; g.r.setDeadline(drawTime); const id = g.r.clue.id, t = g.r.turn, o = g.other(), rival = g.r.turn === "red" ? g.p.ba : g.p.ra;
+    g.ink(); g.r.purse[o] = 4; assert.throws(() => g.r.sabotage(rival, "sure", id), /puan/); g.r.purse[o] = 6;
+    g.r.sabotage(rival, "sure", id); assert.equal(g.r.purse[o], 1); assert.equal(g.r.view(g.spy()).remaining, 5000);
+    g.tick(5000); assert.equal(g.r.timeout(), true); assert.equal(g.r.phase, "guessing"); assert.equal(g.r.turn, t);
+  }
+  const g = setup(), rival = g.r.turn === "red" ? g.p.ba : g.p.ra; g.ink(); g.tick(86_000); g.r.purse = { red: 6, blue: 6 };
+  assert.throws(() => g.r.sabotage(rival, "sure", g.r.clue.id), /zaten/); assert.equal(g.r.purse[g.other()], 6);
+  const w = wordGame(), t = w.r.turn, foe = t === "red" ? w.p.ba : w.p.ra; w.r.purse = { red: 6, blue: 6 }; w.r.raise(w.agent(), "ayna", w.r.clue.id); w.tick(5000);
+  w.r.sabotage(foe, "sure", w.r.clue.id); assert.ok(w.r.view(foe).remaining > 80_000, "ayna korudu"); w.r.skip(w.p.rs);
+  assert.notEqual(w.r.turn, t); assert.equal(w.r.view(foe).remaining, 9000, "tur başında duyuru payıyla");
 });
