@@ -19,6 +19,12 @@ const BOOT = crypto.randomBytes(6).toString("hex"); // bu çalışmanın kendi k
 
 const categories = loadCategories();
 const rooms = new Map();
+/* Sürüm: yeni yükleme olunca açık kalan eski sekmeler kendini yeniler */
+const BUILD = (() => {
+  const h = crypto.createHash("sha256"), dir = path.join(__dirname, "public");
+  for (const f of fs.readdirSync(dir).sort()) if (/\.(js|css|html)$/.test(f)) h.update(f).update(fs.readFileSync(path.join(dir, f)));
+  return h.digest("hex").slice(0, 12);
+})();
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server, { maxHttpBufferSize: 6e5 });
@@ -36,7 +42,7 @@ app.use((_q, res, next) => {
 });
 // Bağlantı önizlemesi (WhatsApp, Discord) resmin tam adresini ister; alan adı istekten alınır
 const PUBLIC = path.join(__dirname, "public");
-const INDEX = fs.readFileSync(path.join(PUBLIC, "index.html"), "utf8");
+const INDEX = fs.readFileSync(path.join(PUBLIC, "index.html"), "utf8").replace("%BUILD%", BUILD);
 app.get(["/", "/index.html"], (req, res) => {
   const host = /^[\w.:-]+$/.test(req.get("host") || "") ? req.get("host") : "localhost";
   res.set("Cache-Control", "no-cache").type("html").send(INDEX.replaceAll("%ORIGIN%", `${req.protocol === "https" ? "https" : "http"}://${host}`));
@@ -90,6 +96,7 @@ function restore(code, text) {
 
 io.on("connection", socket => {
   let room = null, player = null;
+  socket.emit("build", BUILD);
 
   // Saniyede en çok bu kadar olay: çizim en yoğun halinde ~30 gönderir, fazlası bottur
   let budget = RATE, since = Date.now();
@@ -181,6 +188,12 @@ io.on("connection", socket => {
   on("score", inRoom(() => room.resetScore(player.id)));
   on("object", inRoom(() => room.object(player.id)));
   on("answer", inRoom(({ accept }) => room.answer(player.id, accept)));
+  on("sabotage", inRoom(({ type, clue }) => room.sabotage(player.id, type, clue)));
+  on("noise", inRoom(({ type, clue }) => {
+    const n = room.noise(player.id, type, clue);
+    io.to(room.code).emit("noise", { type: n.type, by: n.by });
+    return { left: n.left };
+  }), true);
   on("skip", inRoom(() => room.skip(player.id)));
   on("kick", inRoom(({ id }) => {
     room.host(player.id);
@@ -200,7 +213,7 @@ io.on("connection", socket => {
     }
   }), true);
   on("number", inRoom(({ n }) => room.setDraft(player.id, n)), true);
-  on("submit", inRoom(({ n }) => room.submit(player.id, n)));
+  on("submit", inRoom(({ n, word }) => room.submit(player.id, n, word)));
   on("mark", inRoom(({ card }) => room.mark(player.id, card)));
   on("reveal", inRoom(({ card, clue }) => room.reveal(player.id, card, clue)));
   on("pass", inRoom(() => room.pass(player.id)));

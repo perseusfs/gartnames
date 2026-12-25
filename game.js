@@ -1,6 +1,7 @@
 /* Oyun kuralları. Ağdan bağımsızdır; server.js yalnızca buradaki metotları çağırır. */
 const crypto = require("crypto");
 const Ops = require("./public/ops.js");
+const Sabotage = require("./public/sabotage.js");
 const { parseCustom, norm, loadHard } = require("./words.js");
 
 const TEAMS = ["red", "blue"];
@@ -33,7 +34,7 @@ class Room {
     this.now = now;
     this.players = new Map();
     this.hostId = null;
-    this.settings = { drawTime: 90, guessTime: 120, bonus: 15, level: "mixed", categories: categories.map(c => c.id), custom: [] };
+    this.settings = { drawTime: 90, guessTime: 120, bonus: 15, level: "mixed", clue: "draw", sabotage: true, categories: categories.map(c => c.id), custom: [] };
     this.phase = "lobby"; // lobby | drawing | guessing | over
     this.used = new Set();
     this.score = { red: 0, blue: 0 };
@@ -45,6 +46,7 @@ class Room {
   reset() {
     this.cards = []; this.turn = null; this.starting = null; this.clue = null; this.clues = [];
     this.deadline = null; this.winner = null; this.reason = null; this.marks = new Map(); this.last = null; this.objection = null;
+    this.effect = null; this.noises = new Map(); this.purse = { red: Sabotage.START, blue: Sabotage.START };
   }
 
   /* ---- oyuncular ---- */
@@ -75,6 +77,7 @@ class Room {
   }
   spy(team) { return [...this.players.values()].find(p => p.team === team && p.role === "spy"); }
   agents(team) { return [...this.players.values()].filter(p => p.team === team && p.role === "agent"); }
+  get words() { return this.settings.clue === "word"; } // ipucu çizilmez, tek kelime yazılır
   get playing() { return this.phase === "drawing" || this.phase === "guessing"; }
 
   seat(id, team, role) {
@@ -110,6 +113,8 @@ class Room {
     if (TIMES.guess.includes(s.guessTime)) n.guessTime = s.guessTime;
     if (BONUS.includes(s.bonus)) n.bonus = s.bonus;
     if (LEVELS.includes(s.level)) n.level = s.level;
+    if (["draw", "word"].includes(s.clue)) n.clue = s.clue;
+    if (typeof s.sabotage === "boolean") n.sabotage = s.sabotage;
     if (Array.isArray(s.categories)) n.categories = this.categories.map(c => c.id).filter(c => s.categories.includes(c));
     if (typeof s.custom === "string") n.custom = parseCustom(s.custom);
     this.settings = n;
@@ -162,10 +167,10 @@ class Room {
   }
   object(id) {
     need(this.canObject(id), "Şu anda itiraz edemezsin.");
-    need(Ops.hasInk(this.clue.ops), "Henüz çizim yok.");
+    need(this.words ? this.phase === "guessing" : Ops.hasInk(this.clue.ops), "Henüz ipucu yok.");
     this.clue.objected = true;
     this.objection = { by: this.players.get(id).name, paused: this.deadline ? Math.max(0, this.deadline - this.now()) : null };
-    this.marks.clear();
+    this.marks.clear(); this.effect = null;
     this.setDeadline(OBJECTION_TIME);
   }
   answer(id, accept) {
@@ -179,10 +184,61 @@ class Room {
   }
   uphold(text) { this.clue.invalid = true; this.endTurn(text); }
 
+  /* ---- sabotaj ----
+     Sırası olmayan takım, rakip çizerken kalemi bozar; rakip düşünürken ses atar.
+     Efektler takımın ortak kasasından ödenir; kasa oynayarak dolar. Sesler bedavadır, hakkı kişiseldir. */
+  earn(team, n = 1) { this.purse[team] = Math.min(Sabotage.CAP, this.purse[team] + n); }
+  saboteur(id, phase, clueId) {
+    const p = this.players.get(id);
+    need(this.settings.sabotage, "Bu oyunda sabotaj kapalı.");
+    need(this.phase === phase && !this.objection && clueId === this.clue.id, "Şu anda sabotaj yapılamaz.");
+    need(p && p.team === other(this.turn), "Yalnızca rakip takımı sabote edebilirsin.");
+    return p;
+  }
+  get liveEffect() { return this.effect && this.effect.until > this.now() ? this.effect : null; }
+  drawShare(p) { return Sabotage.PER_PLAYER - this.clue.sab.filter(x => x.id === p.id).length; }
+  sabotage(id, type, clueId) {
+    const p = this.saboteur(id, "drawing", clueId);
+    const list = this.words ? Sabotage.word : Sabotage.draw;
+    need(Object.hasOwn(list, type), "Böyle bir sabotaj yok.");
+    if (this.words) need(this.now() >= this.sabotageFrom, "Biraz düşünsün, sonra sabote et.");
+    else need(Ops.hasInk(this.clue.ops), "Çizmeye başlasın, sonra sabote et.");
+    need(!this.liveEffect, "Bir sabotaj zaten sürüyor.");
+    need(this.clue.sab.length < Sabotage.PER_CLUE, "Bu ipucuna en çok üç efekt atılır.");
+    need(this.drawShare(p) > 0, "Bu ipucuna efektini attın.");
+    need(!this.clue.sab.some(x => x.type === type), "Bu sabotaj bu ipucunda kullanıldı.");
+    need(this.purse[p.team] >= list[type].cost, "Kasada yeterli puan yok.");
+    this.purse[p.team] -= list[type].cost;
+    this.clue.sab.push({ id, type });
+    this.effect = { type, by: p.name, until: this.now() + Sabotage.DURATION };
+  }
+  noise(id, type, clueId) {
+    const p = this.saboteur(id, "guessing", clueId), t = this.now();
+    need(Object.hasOwn(Sabotage.sound, type), "Böyle bir ses yok.");
+    const n = this.noises.get(id) || { count: 0, at: -Infinity };
+    need(n.count < Sabotage.SOUNDS, "Ses hakkın bitti.");
+    need(t - n.at >= Sabotage.SOUND_GAP - 200, "Biraz bekle.");
+    need(![...this.noises].some(([pid, x]) => t - x.at < Sabotage.TEAM_GAP && this.players.get(pid)?.team === p.team), "Takım arkadaşın az önce ses attı, biraz bekle.");
+    this.noises.set(id, { count: n.count + 1, at: t });
+    return { type, by: p.name, left: Sabotage.SOUNDS - n.count - 1 };
+  }
+  sabotageView(me) {
+    if (!this.settings.sabotage || !this.playing) return null;
+    const e = this.liveEffect, sab = this.clue.sab;
+    return {
+      effect: e && { type: e.type, by: e.by, remaining: e.until - this.now() },
+      openIn: this.words && this.phase === "drawing" ? Math.max(0, this.sabotageFrom - this.now()) : 0,
+      purse: { ...this.purse }, used: sab.map(x => x.type), teamLeft: Sabotage.PER_CLUE - sab.length,
+      mine: me?.team === other(this.turn) ? { draw: Math.max(0, this.drawShare(me)), sound: Sabotage.SOUNDS - (this.noises.get(me.id)?.count || 0) } : null
+    };
+  }
+
   /* ---- tur ---- */
   beginTurn(team) {
     this.turn = team; this.phase = "drawing"; this.marks.clear();
-    this.clue = { id: ++this.clueSeq, team, by: this.spy(team)?.name || "", ops: [], number: null, draft: null, guesses: [] };
+    this.clue = { id: ++this.clueSeq, team, by: this.spy(team)?.name || "", word: null, ops: [], number: null, draft: null, guesses: [], sab: [] };
+    this.effect = null; this.noises.clear(); this.sabotageFrom = this.now() + Sabotage.WARMUP;
+    if (this.left(team) - this.left(other(team)) >= Sabotage.BEHIND) this.earn(team); // geride kalana destek
     this.setDeadline(this.settings.drawTime);
   }
   setDeadline(sec) { this.deadline = sec ? this.now() + sec * 1000 : null; }
@@ -196,24 +252,35 @@ class Room {
     return this.phase === "drawing" && !this.objection && p && p.team === this.turn && p.role === "spy" ? p : null;
   }
   draw(id, clueId, m) {
-    if (!this.drawer(id) || clueId !== this.clue.id) return null; // geç kalmış çizgi: sessizce yok say
+    if (this.words || !this.drawer(id) || clueId !== this.clue.id) return null; // geç kalmış çizgi: sessizce yok say
     return Ops.apply(this.clue.ops, m);
   }
   setDraft(id, n) {
     if (this.drawer(id) && validNumber(n)) this.clue.draft = n;
   }
-  submit(id, n) {
+  /* Klasik kural: tek kelime, tahtadaki kapalı bir kelime ya da onun ekli hali olamaz */
+  checkWord(text) {
+    const w = String(typeof text === "string" ? text : "").trim();
+    need(w, "Önce bir ipucu yaz.");
+    need(w.length <= 24 && /^\p{L}[\p{L}\p{M}'’-]*$/u.test(w), "Tek kelime yaz: boşluk ve rakam olmaz.");
+    const k = norm(w), hit = this.cards.find(c => !c.revealed && norm(c.word).split(/\s+/).concat(norm(c.word)).some(b =>
+      b === k || (Math.min(b.length, k.length) >= 4 && (k.startsWith(b) || b.startsWith(k)))));
+    need(!hit, `“${hit?.word}” tahtada duruyor, onu ya da ekli halini kullanamazsın.`);
+    return w;
+  }
+  submit(id, n, text) {
     const p = this.drawer(id);
     need(p, "Şu anda ipucu veremezsin.");
     need(validNumber(n), "Önce kaç kart olduğunu seç.");
-    need(Ops.hasInk(this.clue.ops), "Önce bir şey çiz.");
+    if (this.words) this.clue.word = this.checkWord(text);
+    else need(Ops.hasInk(this.clue.ops), "Önce bir şey çiz.");
     this.publish(n);
   }
   publish(n) {
     this.clue.number = n;
     this.clue.by = this.spy(this.turn)?.name || this.clue.by;
     this.clues.push(this.clue);
-    this.phase = "guessing";
+    this.phase = "guessing"; this.effect = null;
     this.last = null;
     this.setDeadline(this.settings.guessTime);
   }
@@ -243,7 +310,9 @@ class Room {
     const said = `${p.name}, “${card.word}” kartını açtı: ${COLOR_NAME[card.color]}.`;
     if (card.color === "assassin") return this.finish(other(this.turn), "assassin", said);
     for (const t of [this.turn, other(this.turn)]) if (!this.left(t)) return this.finish(t, "words", said);
-    if (card.color !== this.turn) return this.endTurn(said);
+    if (card.color !== this.turn) { this.earn(other(this.turn)); return this.endTurn(said); }
+    this.earn(this.turn);
+    if (this.clue.guesses.length === this.clue.number) this.earn(this.turn); // sayının tamamı bilindi
     if (this.guessesLeft() === 0) return this.endTurn(`${said} Tahmin hakkı bitti.`);
     if (this.deadline && this.settings.bonus) {
       this.deadline += this.settings.bonus * 1000;
@@ -261,12 +330,12 @@ class Room {
     if (this.objection) this.uphold("İtiraz yanıtlanmadı, sıra geçti.");
     else if (this.phase === "guessing") this.endTurn("Tahmin süresi doldu.");
     else if (Ops.hasInk(this.clue.ops)) { this.publish(this.clue.draft ?? 1); this.last = "Çizim süresi doldu, ipucu gönderildi."; }
-    else this.endTurn("Süre doldu, çizim yapılmadı.");
+    else this.endTurn(this.words ? "Süre doldu, ipucu verilmedi." : "Süre doldu, çizim yapılmadı.");
     return true;
   }
   finish(winner, reason, text) {
     this.phase = "over"; this.winner = winner; this.reason = reason; this.last = text; this.score[winner]++;
-    this.deadline = null; this.marks.clear();
+    this.deadline = null; this.marks.clear(); this.effect = null;
   }
   left(team) { return this.cards.filter(c => c.color === team && !c.revealed).length; }
 
@@ -283,11 +352,11 @@ class Room {
       cards: this.cards.map(c => ({ word: c.word, revealed: c.revealed, color: c.revealed || key ? c.color : null })),
       left: { red: this.left("red"), blue: this.left("blue") },
       marks: [...this.marks].map(([pid, card]) => ({ card, name: this.players.get(pid)?.name, id: pid })),
-      clue: this.clue && this.phase !== "over" ? { id: this.clue.id, number: this.clue.number, draft: drawing && this.drawer(id) ? this.clue.draft : null } : null,
-      clues: this.clues.map(c => ({ id: c.id, team: c.team, by: c.by, number: c.number, guesses: c.guesses, invalid: !!c.invalid })),
+      clue: this.clue && this.phase !== "over" ? { id: this.clue.id, number: this.clue.number, word: this.clue.word, draft: drawing && this.drawer(id) ? this.clue.draft : null } : null,
+      clues: this.clues.map(c => ({ id: c.id, team: c.team, by: c.by, word: c.word, number: c.number, guesses: c.guesses, invalid: !!c.invalid })),
       score: this.score,
       objection: this.objection ? { by: this.objection.by, mine: me?.team === this.turn && me.role === "spy" } : null,
-      canObject: this.canObject(id),
+      canObject: this.canObject(id), sab: this.sabotageView(me),
       guessesLeft: this.guessesLeft(), canPass: this.phase === "guessing" && this.clue.guesses.length > 0,
       remaining: this.deadline ? Math.max(0, this.deadline - this.now()) : null,
       winner: this.winner, reason: this.reason, last: this.last
@@ -306,7 +375,7 @@ class Room {
     const slim = c => c && { ...c, ops: undefined };
     return {
       v: 1, code: this.code, rev: this.rev, hostId: this.hostId, settings: this.settings, phase: this.phase, used: [...this.used],
-      score: this.score, clueSeq: this.clueSeq, cards: this.cards, turn: this.turn, starting: this.starting,
+      score: this.score, clueSeq: this.clueSeq, cards: this.cards, turn: this.turn, starting: this.starting, purse: this.purse,
       clue: slim(this.clue), clues: this.clues.map(slim), winner: this.winner, reason: this.reason, last: this.last, objection: this.objection,
       remaining: this.deadline ? Math.max(0, this.deadline - this.now()) : null,
       players: [...this.players.values()].map(({ id, token, name, team, role, lockedTeam, sawKey }) => ({ id, token, name, team, role, lockedTeam, sawKey }))
@@ -314,12 +383,16 @@ class Room {
   }
   load(d) {
     for (const k of ["rev", "hostId", "settings", "phase", "score", "clueSeq", "cards", "turn", "starting", "winner", "reason", "last", "objection"]) this[k] = d[k];
-    this.used = new Set(d.used); this.marks = new Map();
+    this.settings = { clue: "draw", sabotage: true, ...d.settings };
+    this.sabotageFrom = this.now() + Sabotage.WARMUP;
+    this.purse = { red: Sabotage.START, blue: Sabotage.START, ...d.purse };
+    this.used = new Set(d.used); this.marks = new Map(); this.effect = null; this.noises = new Map();
     this.deadline = d.remaining === null ? null : this.now() + Math.max(d.remaining, 15_000);
     const have = this.drawings();
     this.clues = d.clues.map(c => ({ ...c, ops: have[c.id] || [] }));
     this.clue = d.clue && (this.clues.find(c => c.id === d.clue.id) || { ...d.clue, ops: have[d.clue.id] || [] });
-    this.missing = new Set([...this.clues, this.clue].filter(c => c && !have[c.id]).map(c => c.id));
+    if (this.clue) this.clue.sab ||= [];
+    this.missing = new Set([...this.clues, this.clue].filter(c => c && !this.words && !have[c.id]).map(c => c.id));
     for (const p of d.players) this.players.set(p.id, { ...p, connected: false, ...pick(this.players.get(p.id)) });
   }
   restoreDrawing(id, list) {

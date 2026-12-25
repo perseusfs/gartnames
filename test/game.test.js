@@ -166,3 +166,72 @@ test("kayıt şifrelidir, kurcalanırsa açılmaz", () => {
   const s = seal({ v: 1, x: "gizli" }); assert.ok(!Buffer.from(s, "base64").toString().includes("gizli"));
   assert.equal(open(s).x, "gizli"); const b = Buffer.from(s, "base64"); b[40] ^= 1; assert.equal(open(b.toString("base64")), null); assert.equal(open("x"), null);
 });
+test("çizim sabotajı: yalnızca rakip, çizim başlayınca, aynı anda bir tane, kişi başı bir, kasadan ödenir", () => {
+  const g = setup(), id = g.r.clue.id, red = g.r.turn === "red", rs = g.p[red ? "bs" : "rs"], ra = g.p[red ? "ba" : "ra"], team = red ? "blue" : "red";
+  const third = g.r.addPlayer("x").id, fourth = g.r.addPlayer("y").id; g.r.seat(third, team, "agent"); g.r.seat(fourth, team, "agent");
+  const hit = (who, type) => g.r.sabotage(who, type, id);
+  assert.throws(() => hit(rs, "ters"), /Çizmeye başlasın/); g.ink(); g.r.purse[team] = 5;
+  assert.throws(() => hit(g.spy(), "ters"), /rakip/); assert.throws(() => hit(g.agent(), "ters"), /rakip/);
+  for (const bad of ["__proto__", "constructor", null, {}, "korna", "sis"]) assert.throws(() => hit(rs, bad), /yok/);
+  hit(rs, "ters"); assert.equal(g.r.purse[team], 3); assert.equal(g.r.view(g.spy()).sab.effect.type, "ters"); assert.equal(g.r.view(g.spy()).sab.mine, null);
+  assert.throws(() => hit(ra, "dev"), /sürüyor/); g.tick(8000); assert.equal(g.r.view(g.spy()).sab.effect, null);
+  assert.throws(() => hit(rs, "dev"), /efektini attın/); assert.throws(() => hit(ra, "ters"), /kullanıldı/);
+  hit(ra, "gorme"); assert.equal(g.r.purse[team], 1); g.tick(8000);
+  assert.throws(() => hit(third, "don"), /yeterli puan/); assert.equal(g.r.purse[team], 1); hit(third, "kedi"); g.tick(8000);
+  g.r.purse[team] = 6; assert.throws(() => hit(fourth, "dev"), /en çok üç/); assert.equal(g.r.purse[team], 6);
+  g.r.submit(g.spy(), 1); assert.throws(() => hit(fourth, "dev")); assert.equal(g.r.view(ra).sab.effect, null);
+});
+test("kasa: doğru kart, sayıyı tamamlama, rakip hatası, geriden gelme, üst sınır", () => {
+  const g = setup(), t = g.r.turn, o = g.other(); assert.deepEqual(g.r.purse, { red: 2, blue: 2 });
+  g.give(2); g.open(t); assert.equal(g.r.purse[t], 3); g.open(t); assert.equal(g.r.purse[t], 5, "sayı tamamlanınca +2");
+  g.open(t); assert.equal(g.r.purse[t], 6, "üst sınır, fazladan tahmin yalnızca +1"); assert.equal(g.r.turn, o);
+  // t 6, o 8 kaldı: 2 kart geride, destek yok
+  assert.equal(g.r.purse[o], 2); g.give(1); g.open("neutral"); assert.equal(g.r.purse[t], 6); assert.equal(g.r.purse[o], 2);
+  g.give(1); g.open(t); g.r.pass(g.agent()); assert.equal(g.r.left(o) - g.r.left(t), 3); assert.equal(g.r.purse[o], 3, "3 geride: +1");
+  g.give(-1); g.open(o); g.open(o); assert.equal(g.r.purse[o], 5, "sınırsız ipucunda ek yok"); g.r.purse[t] = 0;
+  g.open(t); assert.equal(g.r.purse[t], 1, "rakip bizim kartı açtı"); 
+  const s = JSON.parse(JSON.stringify(g.r.save())), n = new Room("TEST", loadCategories()); n.load(s); assert.deepEqual(n.purse, g.r.purse);
+  delete s.purse; n.load(s); assert.deepEqual(n.purse, { red: 2, blue: 2 });
+  g.r.toLobby(g.p.rs); g.r.start(g.p.rs); assert.deepEqual(g.r.purse, { red: 2, blue: 2 });
+});
+test("ses sabotajı: düşünme aşamasında, kişiye iki hak, bekleme süresi, kasadan düşmez", () => {
+  const g = setup(), rival = () => (g.r.turn === "red" ? g.p.ba : g.p.ra), mate = () => (g.r.turn === "red" ? g.p.bs : g.p.rs);
+  assert.throws(() => g.r.noise(rival(), "korna", g.r.clue.id)); g.give(2); const id = g.r.clue.id;
+  assert.throws(() => g.r.noise(g.agent(), "korna", id)); assert.equal(g.r.noise(rival(), "korna", id).left, 1);
+  assert.throws(() => g.r.noise(rival(), "sinek", id), /bekle/); assert.throws(() => g.r.noise(mate(), "sinek", id), /Takım arkadaşın/);
+  g.tick(3000); g.r.noise(rival(), "gaz", id); g.tick(3000);
+  assert.throws(() => g.r.noise(rival(), "gaz", id), /bitti/); g.r.noise(mate(), "gaz", id); assert.deepEqual(g.r.purse, { red: 2, blue: 2 });
+});
+test("sabotaj lobiden kapanır, eski kayıtta alan yoksa bozulmaz", () => {
+  const g = setup(); g.ink(); const s = JSON.parse(JSON.stringify(g.r.save())); delete s.settings.sabotage; delete s.clue.sab;
+  const n = new Room("TEST", loadCategories()); n.load(s); assert.equal(n.view(g.agent()).sab.teamLeft, 3);
+  g.r.toLobby(g.p.rs); g.r.configure(g.p.rs, { sabotage: false }); g.r.start(g.p.rs); g.ink();
+  assert.throws(() => g.r.sabotage(g.r.turn === "red" ? g.p.bs : g.p.rs, "ters", g.r.clue.id), /kapalı/); assert.equal(g.r.view(g.spy()).sab, null);
+});
+function wordGame(sabotage = true) {
+  const g = setup(); g.r.toLobby(g.p.rs); g.r.configure(g.p.rs, { clue: "word", sabotage }); g.r.start(g.p.rs); return g;
+}
+test("klasik mod: tek kelime, tahtadaki kelime ve ekli hali olmaz, çizim kapalı", () => {
+  const g = wordGame(); g.r.cards[0].word = "balık"; g.r.cards[1].word = "maden suyu"; g.r.cards[2].word = "kar";
+  g.r.cards.slice(3).forEach((c, i) => { c.word = "zz" + "abcdefghijklmnoprstuvyz"[i]; });
+  const say = w => g.r.submit(g.spy(), 2, w);
+  for (const w of ["", " ", undefined, {}, "iki kelime", "abc1", "-", "x".repeat(25)]) assert.throws(() => say(w), /kelime|ipucu/, String(w));
+  for (const w of ["balık", "BALIK", "Balıkçı", "maden", "suyu", "KAR", "madenci"]) assert.throws(() => say(w), /tahtada/, w);
+  assert.equal(g.r.draw(g.spy(), g.r.clue.id, { k: "b", c: 0, s: 1, p: [1, 1] }), null);
+  assert.equal(g.r.view(g.agent()).clue.word, null);
+  say("kart"); assert.equal(g.r.phase, "guessing"); assert.equal(g.r.view(g.agent()).clue.word, "kart"); assert.equal(g.r.view(g.agent()).guessesLeft, 3);
+});
+test("klasik mod: açılmış kartın kelimesi serbest, süre dolunca sıra geçer, itiraz ipucundan sonra", () => {
+  const g = wordGame(), team = g.r.turn, rival = team === "red" ? g.p.bs : g.p.rs;
+  assert.throws(() => g.r.object(rival), /ipucu yok/); g.r.cards[0].word = "zurna"; g.r.cards[0].revealed = true;
+  g.r.submit(g.spy(), 1, "zurna"); g.r.object(rival); g.r.answer(g.spy(), true); assert.notEqual(g.r.turn, team);
+  g.tick(90_000); g.r.timeout(); assert.equal(g.r.turn, team); assert.match(g.r.last, /ipucu verilmedi/);
+  const n = new Room("TEST", loadCategories()); n.load(JSON.parse(JSON.stringify(g.r.save()))); assert.equal(n.missing.size, 0); assert.equal(n.clues[0].word, "zurna");
+});
+test("klasik sabotaj: kendi listesi var, ilk beş saniye kapalı; sabotajsız modda hiç yok", () => {
+  const g = wordGame(), rival = g.r.turn === "red" ? g.p.ba : g.p.ra, id = g.r.clue.id;
+  assert.throws(() => g.r.sabotage(rival, "sis", id), /düşünsün/); g.tick(5000);
+  assert.throws(() => g.r.sabotage(rival, "dev", id), /yok/); g.r.sabotage(rival, "sis", id); assert.equal(g.r.view(g.spy()).sab.effect.type, "sis");
+  const h = wordGame(false); h.tick(6000); assert.equal(h.r.view(h.spy()).sab, null);
+  assert.throws(() => h.r.sabotage(h.r.turn === "red" ? h.p.ba : h.p.ra, "sis", h.r.clue.id), /kapalı/);
+});

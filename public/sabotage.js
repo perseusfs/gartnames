@@ -1,0 +1,48 @@
+/* Sabotaj listesi. Sunucu kuralları, tarayıcı da görünümü buradan okur. */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory();
+  else root.Sabotage = factory();
+})(typeof self !== "undefined" ? self : this, function () {
+  return {
+    DURATION: 8000,      // bir çizim sabotajı kaç ms sürer
+    START: 2,            // oyun başında takım kasası
+    CAP: 6,              // kasa en çok bu kadar tutar
+    BEHIND: 3,           // tura bu kadar kart geride başlayan +1 alır
+    PER_CLUE: 3,         // bir ipucuna takımın atabileceği en çok efekt
+    PER_PLAYER: 1,       // bir ipucuna kişi başına efekt
+    WARMUP: 5000,        // kelimeli modda şefe tanınan ilk rahat süre
+    SOUNDS: 2,           // bir düşünme aşamasında kişi başına ses
+    SOUND_GAP: 3000,     // aynı kişinin iki sesi arası
+    TEAM_GAP: 1200,      // takımın iki sesi arası
+    draw: {
+      ters:   { cost: 2, icon: "🙃", name: "Ters kalem", said: "kalemi ters çevirdi" },
+      dev:    { cost: 1, icon: "🖌️", name: "Dev fırça", said: "fırçayı devleştirdi" },
+      titrek: { cost: 1, icon: "🥶", name: "Titreyen el", said: "eli titretti" },
+      don:    { cost: 2, icon: "🌀", name: "Dönen kâğıt", said: "kâğıdı döndürüyor" },
+      gorme:  { cost: 2, icon: "👻", name: "Görünmez mürekkep", said: "mürekkebi görünmez yaptı" },
+      renk:   { cost: 1, icon: "🌈", name: "Çılgın renk", said: "renkleri karıştırdı" },
+      kuru:   { cost: 1, icon: "🏜️", name: "Kuruyan kalem", said: "kalemi kuruttu" },
+      kedi:   { cost: 1, icon: "🐈‍⬛", name: "Kedi", said: "kediyi kâğıda saldı" }
+    },
+    word: {
+      tus:     { cost: 1, icon: "⌨️", name: "Bozuk tuş", said: "A ve E tuşunu bozdu" },
+      tersyaz: { cost: 1, icon: "🙃", name: "Ters yazı", said: "yazıyı tersine çevirdi" },
+      kacan:   { cost: 2, icon: "🏃", name: "Kaçan düğme", said: "gönder düğmesini kaçırdı" },
+      sis:     { cost: 2, icon: "🌫️", name: "Sis", said: "tahtaya sis indirdi" },
+      renksiz: { cost: 2, icon: "🫥", name: "Silinen renkler", said: "kart renklerini sildi" },
+      takla:   { cost: 1, icon: "🌀", name: "Ters tahta", said: "tahtayı baş aşağı çevirdi" },
+      deprem:  { cost: 1, icon: "🫨", name: "Deprem", said: "tahtayı salladı" },
+      kedi:    { cost: 1, icon: "🐈‍⬛", name: "Kedi", said: "kediyi tahtaya saldı" }
+    },
+    sound: {
+      korna:   { icon: "📯", name: "Korna" },
+      sinek:   { icon: "🪰", name: "Sinek" },
+      horoz:   { icon: "🐓", name: "Horoz" },
+      telefon: { icon: "☎️", name: "Telefon" },
+      kapi:    { icon: "🚪", name: "Kapı" },
+      gaz:     { icon: "💨", name: "Gaz" },
+      kalp:    { icon: "💓", name: "Kalp atışı" },
+      kahkaha: { icon: "🤣", name: "Kahkaha" }
+    }
+  };
+});

@@ -26,6 +26,7 @@ Static Site olarak yükleme; oyun sunucu ister.
 
 - Ücretsiz planda servis bir süre kullanılmayınca uyur, ilk açılış yaklaşık bir dakika sürebilir.
 - Servis yeniden başlarsa ya da yeni sürüm yüklersen süren oyunlar kaldığı yerden devam eder: odanın şifreli kaydı oyuncuların açık sekmelerinde durur, sunucu geri gelince oradan kurulur. Bunun için en az bir oyuncunun sekmesi açık kalmalı. Kayıtlar 6 saat geçerlidir.
+- Yeni sürüm yüklediğinde açık sekmeler kendini yeniler, süren oyun ve çizimler korunur.
 - Kaydın şifresi `ROOM_SECRET` ortam değişkenidir. Blueprint ile kurarsan Render kendisi üretir. Servisi elle kurduysan **Environment** sayfasından uzun, rastgele bir değerle ekle; yoksa yeniden başlatma sonrası odalar açılamaz.
 - Tek sunucu örneğiyle çalıştır. Birden çok örnek odaları birbirinden göremez.
 
@@ -33,11 +34,15 @@ Static Site olarak yükleme; oyun sunucu ister.
 
 - En az 4 kişi: her takımda bir şef ve en az bir ajan. Fazlası ajan ya da izleyici olur.
 - Başlayan takımın 9, diğerinin 8 kartı var. 7 kart tarafsız, 1 kart suikastçı.
-- Şef çizer (herkes canlı izler), kaç kart olduğunu seçer ve gönderir. Harf ve rakam çizmek yasaktır; bunu program değil rakip şef denetler.
+- Dört mod var: **Çizim**, **Sabotajlı çizim**, **Klasik** (şef tek kelime yazar) ve **Sabotajlı klasik**. Oda sahibi lobide seçer.
+- Klasikte tahtada kapalı duran kelimeler ve ekli halleri ipucu olamaz; sunucu reddeder. Gözden kaçan olursa rakip şef itiraz eder.
+- Çizim modunda şef çizer (herkes canlı izler), kaç kart olduğunu seçer ve gönderir. Harf ve rakam çizmek yasaktır; bunu program değil rakip şef denetler.
 - Ajanlar en fazla sayı + 1 kart açar. 0 ve ∞ sınırsız tahmin verir. En az bir kart açmadan tur bitirilemez.
 - Tarafsız ya da rakip kart turu bitirir. Suikastçı oyunu kaybettirir. Bütün kartları ilk açılan takım kazanır.
 - Doğru açılan her kart tahmin süresine 15 saniye ekler (lobiden değişir ya da kapanır).
 - Rakip şef çizimde harf ya da rakam görürse ipucu başına bir kez itiraz eder. Süre durur. Çizen şef kabul ederse ya da 20 saniye yanıt vermezse sıra geçer; reddederse oyun sürer.
+- Sabotajlı modlar: sırası olmayan takım, rakip şef ipucunu hazırlarken kalemini ya da tahtasını bozar. Her efekt 8 saniye sürer, ipucu başına kişi başı 1, takıma en çok 3 ve aynı efekt bir kez. Rakip ajanlar düşünürken ses atmak bedavadır, kişi başına 2 hak.
+- Sabotaj kasası: takım 2 puanla başlar, en çok 6 biriktirir. Kendi kartını açmak +1, ipucundaki sayının tamamını bilmek +1 ek, rakibin yanlış kart açması +1, tura en az 3 kart geride başlamak +1. Hafif efekt 1, ağır efekt 2 puan. Bütün sayılar `public/sabotage.js` dosyasında.
 - Skor oda boyunca birikir, oda sahibi lobide sıfırlar.
 - Çizim süresi dolarsa çizim olduğu gibi gönderilir (sayı seçilmediyse 1). Kâğıt boşsa sıra geçer.
 
@@ -55,6 +60,8 @@ Zorluk `data/zorluk/zor.txt` dosyasından gelir: oradaki kelimeler Kolay destede
 | `server.js` | Odalar, bağlantılar, süre |
 | `words.js` | Kelime dosyalarını okur |
 | `seal.js` | Oda kayıtlarını şifreler |
+| `public/sabotage.js` | Sabotaj listesi ve hakları |
+| `public/sabotage-ui.js` | Sabotaj paneli ve efektler |
 | `public/fx.js` | Ses efektleri |
 | `public/ops.js` | Çizim komutları, sunucu ve tarayıcı ortak kullanır |
 | `public/draw.js` | Tuval |

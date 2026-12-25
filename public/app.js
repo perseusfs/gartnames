@@ -7,7 +7,7 @@ const socket = io();
 const TEAM = { red: "Kırmızı", blue: "Mavi" };
 const other = t => (t === "red" ? "blue" : "red");
 const numText = n => (n === -1 ? "∞" : String(n));
-let S = null, code = null, categories = [], drawings = {}, shown = null, deadline = null, number = null, prev = {};
+let S = null, code = null, categories = [], drawings = JSON.parse(store(tab, "carry") || "{}"), shown = null, deadline = null, number = null, prev = {};
 
 const painter = new Painter($("canvas"), true);
 const pad = new Pad($("canvas"), m => {
@@ -39,6 +39,15 @@ async function enter(event, data) {
   history.replaceState(null, "", "?oda=" + code);
   return r;
 }
+store(tab, "carry", null);
+/* Sunucuya yeni sürüm yüklenmiş: çizimleri yanına alıp sayfayı bir kez yenile */
+socket.on("build", v => {
+  const own = document.querySelector("meta[name=build]").content;
+  if (v === own || store(tab, "built") === v) return;
+  store(tab, "built", v);
+  if (S) store(tab, "carry", JSON.stringify(drawings));
+  location.reload();
+});
 socket.on("connect", async () => {
   $("offline").hidden = true;
   const seat = JSON.parse(store(tab, "seat") || "null");
@@ -148,6 +157,7 @@ function btn(text, act, data, cls = "") {
 
 /* ---- çizim ekranı: genel ---- */
 const me = () => S.players.find(p => p.id === S.me) || {};
+const words = () => S.settings.clue === "word";
 const isHost = () => S.hostId === S.me;
 function render() {
   const lobby = S.phase === "lobby";
@@ -155,7 +165,7 @@ function render() {
   document.body.dataset.table = lobby ? "none" : S.phase === "over" ? S.winner : S.turn;
   if (lobby) { document.title = `Oda ${S.code}`; shown = null; renderLobby(); } else renderGame();
   // Ekran değişince ya da çizim sırası gelince sayfanın başına dön (telefonda kaydırılmış olabilir)
-  if (lobby !== prev.lobby || (pad.enabled && S.clue?.id !== prev.clue)) scrollTo(0, 0);
+  if (lobby !== prev.lobby || (isDrawer() && S.clue?.id !== prev.clue)) scrollTo(0, 0);
   prev = { lobby, clue: S.clue?.id };
 }
 
@@ -168,6 +178,7 @@ for (const id of ["drawTime", "guessTime"]) {
 for (const n of [0, 10, 15, 30]) $("bonus").append(new Option(n ? `+${n} saniye` : "Yok", n));
 $("bonus").onchange = e => ask("settings", { bonus: +e.target.value });
 $("level").onchange = e => ask("settings", { level: e.target.value });
+$("modes").onchange = e => ask("settings", { clue: e.target.value.replace("+", ""), sabotage: e.target.value.endsWith("+") });
 fetch("/api/categories").then(r => r.json()).then(list => {
   categories = list;
   for (const c of list) {
@@ -197,7 +208,7 @@ function renderLobby() {
   for (const t of ["red", "blue"]) {
     const sec = el("section", "lobby-team " + t);
     sec.append(el("h2", "", TEAM[t] + " takım"));
-    for (const [role, title, hint] of [["spy", "Şef", "Anahtarı görür, ipucunu çizer"], ["agent", "Ajanlar", "Çizime bakıp kartları açar"]]) {
+    for (const [role, title, hint] of [["spy", "Şef", "Anahtarı görür, ipucu verir"], ["agent", "Ajanlar", "İpucuna bakıp kartları açar"]]) {
       const people = S.players.filter(p => p.team === t && p.role === role), d = el("div", "role");
       const h = el("h3", "", title); h.append(el("small", "", hint)); d.append(h);
       const ul = el("ul"); people.forEach(p => ul.append(person(p, t))); d.append(ul);
@@ -217,6 +228,7 @@ function renderLobby() {
   $("lobbyScore").hidden = !(sc.red + sc.blue); $("lobbyScore").firstChild.textContent = scoreText();
   $("lobbyScore").lastElementChild.hidden = !isHost();
   $("bonus").value = S.settings.bonus; $("level").value = S.settings.level;
+  for (const r of $("modes").querySelectorAll("input")) r.checked = r.value === S.settings.clue + (S.settings.sabotage ? "+" : "");
   $("drawTime").value = S.settings.drawTime; $("guessTime").value = S.settings.guessTime;
   catInputs().forEach(i => { i.checked = S.settings.categories.includes(i.value); });
   if (document.activeElement !== $("custom")) $("custom").value = S.settings.custom.join(", ");
@@ -232,24 +244,25 @@ const cards = Array.from({ length: 25 }, (_, i) => {
   $("board").append(b);
   return b;
 });
+const isDrawer = () => S.phase === "drawing" && !S.held && !S.objection && me().team === S.turn && me().role === "spy";
 function renderGame() {
   const m = me(), over = S.phase === "over";
   const free = !S.held && !S.objection;
   const drawing = S.phase === "drawing" && !S.held && m.team === S.turn && m.role === "spy";
   const guessing = S.phase === "guessing" && free && m.team === S.turn && m.role === "agent";
-  $("game").classList.toggle("over", over); $("game").classList.toggle("drawing", drawing);
+  $("game").classList.toggle("over", over); $("game").classList.toggle("drawing", drawing); $("game").classList.toggle("words", words());
 
   renderTeam($("teamRed"), "red"); renderTeam($("teamBlue"), "blue"); renderMenu();
 
   const spyName = S.players.find(p => p.team === S.turn && p.role === "spy")?.name;
   $("status").textContent = over ? `${TEAM[S.winner]} takım kazandı`
     : S.objection ? "İtiraz var, oyun durdu"
-    : drawing ? "Çizim sırası sende"
+    : drawing ? (words() ? "İpucu sırası sende" : "Çizim sırası sende")
     : guessing ? "Tahmin sırası sizde"
-    : S.phase === "drawing" ? (spyName ? `${spyName} çiziyor` : `${TEAM[S.turn]} takımın şefi yok`)
+    : S.phase === "drawing" ? (spyName ? `${spyName} ${words() ? "ipucu düşünüyor" : "çiziyor"}` : `${TEAM[S.turn]} takımın şefi yok`)
     : `${TEAM[S.turn]} takım tahmin ediyor`;
   $("last").textContent = over ? (S.reason === "assassin" ? `${TEAM[other(S.winner)]} takım suikastçıyı buldu. ` : "") + (S.last || "")
-    : S.last || (drawing ? "Harf ve rakam çizmek yasak." : "");
+    : S.last || (drawing ? (words() ? "Tahtadaki kelimeler yasak." : "Harf ve rakam çizmek yasak.") : "");
   document.title = drawing || guessing ? "● Sıra sende" : `Gartnames ${S.code}`;
 
   S.cards.forEach((c, i) => {
@@ -268,7 +281,7 @@ function renderGame() {
   const a = $("actions"); a.replaceChildren();
   if (over) {
     a.append(el("p", "", scoreText()));
-    if (S.clues.length) a.append(btn("Çizimleri indir", "album"));
+    if (S.clues.length) a.append(btn(words() ? "İpuçlarını indir" : "Çizimleri indir", "album"));
     if (isHost()) a.append(btn("Tekrar oyna", "start", {}, "main"), btn("Lobiye dön", "lobby"));
   } else if (S.held || S.objection) {
     a.append(el("p", "", S.objection ? "İtiraz yanıtlanınca devam edilecek." : ""));
@@ -278,32 +291,38 @@ function renderGame() {
     if (pick) { a.firstChild.className = "picked"; a.append(btn("Kartı aç", "reveal", { card: pick.card }, "main")); }
     if (S.canPass) a.append(btn("Tahmini bitir", "pass"));
   } else if (S.phase === "guessing") {
-    a.append(el("p", "", S.guessesLeft === -1 ? "Sınırsız tahmin hakları var." : `${S.guessesLeft} tahmin hakları kaldı.`));
+    a.append(el("p", "", S.guessesLeft === -1 ? "Sınırsız tahmin hakları var." : `Kalan tahmin hakkı: ${S.guessesLeft}.`));
   } else {
-    a.append(el("p", "", drawing ? "Renkli kartları yalnızca şefler görür." : m.role === "spy" && m.team ? "Rakip şef çiziyor. Sıradaki ipucunu düşün." : "İpucu gönderilince tahmin başlar."));
+    a.append(el("p", "", drawing ? "Renkli kartları yalnızca şefler görür." : m.role === "spy" && m.team ? "Sıradaki ipucunu şimdiden düşün." : "İpucu gönderilince tahmin başlar."));
   }
 
-  if (S.canObject) { const b = btn("İtiraz et: harf ya da rakam var", "object"); b.id = "objectBtn"; a.append(b); syncObject(); }
+  if (S.canObject) { const b = btn(words() ? "İtiraz et: kurala aykırı" : "İtiraz et: harf ya da rakam var", "object"); b.id = "objectBtn"; a.append(b); syncObject(); }
   renderObjection();
 
-  if (drawing && prev.clue !== S.clue.id) number = S.clue.draft;
-  pad.enabled = drawing && !S.objection; if (!pad.enabled) pad.stop();
+  if (drawing && prev.clue !== S.clue.id) { number = S.clue.draft; $("wordInput").value = typed = ""; }
+  pad.enabled = drawing && !words() && !S.objection; if (!pad.enabled) pad.stop();
   $("tools").hidden = !drawing; if (drawing) syncSubmit();
-  paintPaper(); renderHistory();
+  paintPaper(); renderHistory(); renderSabotage();
 }
 // Düğme kâğıtta çizgi belirince çıkar; çizgiler durum yayınlamadan geldiği için burada denetlenir
-function syncObject() { const b = $("objectBtn"); if (b) b.hidden = !Ops.hasInk(drawings[S.clue?.id] || []); }
+function syncObject() { const b = $("objectBtn"); if (b) b.hidden = words() ? S.phase !== "guessing" : !Ops.hasInk(drawings[S.clue?.id] || []); }
 function renderObjection() {
   const o = S.objection, box = $("objection"); box.hidden = !o; box.replaceChildren();
   if (!o) return;
   const drawer = S.players.find(p => p.team === S.turn && p.role === "spy")?.name || "Şef";
-  box.append(el("p", "", o.mine ? `${o.by} itiraz etti: çizimde harf ya da rakam var.` : `${o.by} itiraz etti. ${drawer} yanıtlıyor…`));
+  box.append(el("p", "", o.mine ? `${o.by} itiraz etti: ${words() ? "ipucu kurala aykırı" : "çizimde harf ya da rakam var"}.` : `${o.by} itiraz etti. ${drawer} yanıtlıyor…`));
   if (o.mine) box.append(btn("Haklı, sıra geçsin", "accept"), btn("Yok, devam edelim", "refuse"));
 }
+const purses = {};
 function renderTeam(box, t) {
   const m = me(); box.replaceChildren();
   box.classList.toggle("active", t === (S.phase === "over" ? S.winner : S.turn));
   const n = el("strong", "", S.left[t]); n.setAttribute("aria-label", `${TEAM[t]} takımın ${S.left[t]} kartı kaldı`);
+  if (S.sab) {
+    const z = S.sab.purse[t], c = el("span", "purse", `⚡${z}`); c.title = `Sabotaj kasası: ${z}`; c.setAttribute("aria-label", c.title);
+    if (purses[t] !== undefined && z > purses[t]) c.classList.add("gain");
+    purses[t] = z; n.append(c);
+  } else delete purses[t];
   const ppl = el("div", "people"), spy = S.players.find(p => p.team === t && p.role === "spy");
   const line = el("div", "spy" + (spy && !spy.connected ? " away" : ""));
   line.append(el("small", "", "Şef "), el("span", "", spy ? spy.name : "yok")); ppl.append(line);
@@ -338,6 +357,14 @@ function paintPaper() {
   if (id !== undefined && shown !== id) { painter.replay(drawings[id] || []); shown = id; pad.stop(); }
   const n = S.clue ? S.clue.number : S.clues.at(-1)?.number;
   $("number").hidden = n == null; if (n != null) $("number").textContent = numText(n);
+  if (words()) {
+    const w = S.clue ? S.clue.word : S.clues.at(-1)?.word, giving = S.phase === "drawing" && $("game").classList.contains("drawing");
+    $("canvas").hidden = true; $("wordInput").hidden = !giving; $("wordInput").disabled = !!S.objection;
+    $("wordClue").hidden = !w; $("wordClue").textContent = w || ""; $("wordClue").style.setProperty("--len", Math.max(6, (w || "").length));
+    $("paperHint").hidden = giving || !!w; $("paperHint").textContent = "İpucu burada görünecek";
+    return;
+  }
+  $("canvas").hidden = false; $("wordInput").hidden = $("wordClue").hidden = true;
   const mine = S.phase === "drawing" && pad.enabled;
   $("paperHint").textContent = mine ? "Buraya çiz" : S.phase === "drawing" ? "Çizim burada canlı görünecek" : "";
   $("paperHint").hidden = !!(drawings[id]?.length) || S.phase !== "drawing";
@@ -362,9 +389,11 @@ function renderHistory() {
     const b = el("button", "past " + c.team); b.type = "button";
     b.setAttribute("aria-label", `${TEAM[c.team]} takımın ipucu, ${numText(c.number)} kart. Büyüt`);
     const cap = el("span", "cap"); cap.append(el("strong", "", numText(c.number)));
+    if (c.word) { b.disabled = true; b.classList.add("said"); b.setAttribute("aria-label", `${c.word}, ${numText(c.number)}`); cap.prepend(el("em", "", c.word)); }
     if (c.invalid) cap.append(el("i", "void", "geçersiz"));
     for (const g of c.guesses) cap.append(el("i", g.color, g.word));
-    b.append(thumb(c.id), cap); b.onclick = () => zoom(c); h.append(b);
+    if (!c.word) b.append(thumb(c.id));
+    b.append(cap); b.onclick = () => zoom(c); h.append(b);
   }
   h.scrollLeft = at;
 }
@@ -404,7 +433,12 @@ async function saveAlbum() {
   list.forEach((q, i) => {
     const x = gap + i % cols * (W + gap), y = top + Math.floor(i / cols) * (H + cap + gap);
     g.fillStyle = col(q.team); g.fillRect(x, y, W, H + cap);
-    g.imageSmoothingQuality = "high"; g.drawImage(thumbFull(q.id), x, y, W, H);
+    g.imageSmoothingQuality = "high"; 
+    if (q.word) {
+      g.fillStyle = "#fff"; g.fillRect(x, y, W, H); g.fillStyle = "#1b1b2f"; g.textAlign = "center";
+      font(800, 100); font(800, Math.min(100, 100 * (W - 50) / g.measureText(q.word.toLocaleUpperCase("tr")).width));
+      g.fillText(q.word.toLocaleUpperCase("tr"), x + W / 2, y + H / 2 + 32); g.textAlign = "left";
+    } else g.drawImage(thumbFull(q.id), x, y, W, H);
     g.fillStyle = "#fff"; font(800, 64); const n = numText(q.number); g.fillText(n, x + 14, y + H + 72);
     let tx = x + 30 + g.measureText(n).width, ty = y + H + 42; const x0 = tx;
     font(700, 27);
@@ -447,17 +481,30 @@ const undo = () => { if (pad.enabled && !pad.busy) pad.emit({ k: "u" }); };
     b.onclick = () => { number = n; socket.emit("number", { n }); syncSubmit(); }; nums.append(b);
   }
   const send = el("button", "btn main", "İpucunu gönder"); send.id = "submitBtn"; send.type = "button";
-  send.onclick = () => { pad.up(); ask("submit", { n: number }); };
+  send.onclick = sendClue;
   const bar = el("div", "bar"), give = el("div", "give");
+  colors.classList.add("draw-only"); bar.classList.add("draw-only");
   bar.append(kinds, sizes); give.append(el("span", "give-label", "Kaç kart?"), nums, send);
   $("tools").append(colors, bar, give); press();
 })();
+let typed = "";
+function sendClue() {
+  if (sab.fx === "kacan") return dodge();
+  if (number === null) return toast("Önce kaç kart olduğunu seç.");
+  pad.up(); ask("submit", { n: number, word: words() ? $("wordInput").value : undefined });
+}
+$("wordInput").oninput = e => {
+  const count = t => (t.match(/[aeâAEÂ]/g) || []).length;
+  if (sab.fx === "tus" && count(e.target.value) > count(typed)) { e.target.value = typed; e.target.classList.remove("jam"); void e.target.offsetWidth; e.target.classList.add("jam"); }
+  typed = e.target.value; syncSubmit();
+};
+$("wordInput").onkeydown = e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); if ($("wordInput").value.trim()) sendClue(); } };
 function syncSubmit() {
-  const ink = Ops.hasInk(drawings[S.clue?.id] || []);
+  const ink = words() ? !!$("wordInput").value.trim() : Ops.hasInk(drawings[S.clue?.id] || []);
   $("submitBtn").disabled = !ink || number === null;
-  $("submitBtn").title = !ink ? "Önce bir şey çiz" : number === null ? "Önce kaç kart olduğunu seç" : "";
+  $("submitBtn").title = !ink ? (words() ? "Önce ipucunu yaz" : "Önce bir şey çiz") : number === null ? "Önce kaç kart olduğunu seç" : "";
   $("tools").querySelectorAll(".num").forEach(b => b.setAttribute("aria-pressed", +b.dataset.n === number));
-  if (S.phase === "drawing") $("paperHint").hidden = !!drawings[S.clue.id]?.length;
+  if (S.phase === "drawing" && !words()) $("paperHint").hidden = !!drawings[S.clue.id]?.length;
 }
 addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && pad.enabled) { e.preventDefault(); undo(); } });
 

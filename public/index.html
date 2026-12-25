@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Gartnames</title>
   <meta name="description" content="İki takım, 25 kelime, çizilerek verilen ipuçları. Tarayıcıda oynanır, üyelik gerekmez.">
+  <meta name="build" content="%BUILD%">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Gartnames">
   <meta property="og:title" content="Gartnames: çiz, takımın bulsun">
@@ -53,11 +54,18 @@
     <p id="lobbyIdle" class="idle"></p>
     <section class="settings">
       <fieldset id="settings">
+        <h2 id="modeTitle">Oyun modu</h2>
+        <div class="modes" id="modes" role="radiogroup" aria-labelledby="modeTitle">
+          <label class="mode"><input type="radio" name="mode" value="draw"><span><b>✏️ Çizim</b>Şef ipucunu çizer.</span></label>
+          <label class="mode"><input type="radio" name="mode" value="draw+"><span><b>🙃 Sabotajlı çizim</b>Çizerken kalemi bozulur, düşünürken ses atılır.</span></label>
+          <label class="mode"><input type="radio" name="mode" value="word"><span><b>💬 Klasik</b>Şef tek kelime ve bir sayı yazar.</span></label>
+          <label class="mode"><input type="radio" name="mode" value="word+"><span><b>🌫️ Sabotajlı klasik</b>Yazarken tahtası karışır, düşünürken ses atılır.</span></label>
+        </div>
         <div class="times">
-          <label>Çizim süresi <select id="drawTime"></select></label>
+          <label>İpucu süresi <select id="drawTime"></select></label>
           <label>Tahmin süresi <select id="guessTime"></select></label>
           <label>Doğru kart ödülü <select id="bonus"></select></label>
-          <label>Kelime zorluğu <select id="level"><option value="easy">Kolay, çizmesi rahat</option><option value="mixed">Karışık</option><option value="hard">Zor, soyut kelimeler</option></select></label>
+          <label>Kelime zorluğu <select id="level"><option value="easy">Kolay, somut kelimeler</option><option value="mixed">Karışık</option><option value="hard">Zor, soyut kelimeler</option></select></label>
         </div>
         <div class="cats-head"><h2>Kelimeler</h2><span id="poolSize"></span><button type="button" class="link" id="catsAll">Hepsini seç</button><button type="button" class="link" id="catsNone">Hiçbirini seçme</button></div>
         <div id="cats" class="cats"></div>
@@ -83,17 +91,32 @@
       </details>
     </header>
     <section class="board-side">
-      <div id="board" class="board"></div>
+      <div class="board-wrap" id="boardWrap"><div id="board" class="board"></div><div id="noises" class="noises" aria-hidden="true"></div>
+        <svg id="catBoard" class="cat-walk" viewBox="0 0 220 150" aria-hidden="true">
+          <g fill="none" stroke="#1b1b2f" stroke-linecap="round" stroke-width="13"><path class="tail" d="M42 72C8 66 4 34 22 12" stroke-width="11"/><path class="leg a" d="M62 96v44"/><path class="leg b" d="M80 98v42"/><path class="leg b" d="M136 98v42"/><path class="leg a" d="M154 94v46"/></g>
+          <ellipse cx="104" cy="80" rx="68" ry="31" fill="#1b1b2f"/><circle cx="172" cy="54" r="29" fill="#1b1b2f"/><path d="M148 40l3-31 21 18zM176 26l21-17 2 32z" fill="#1b1b2f"/>
+          <circle cx="166" cy="52" r="6" fill="#ffc93c"/><circle cx="186" cy="52" r="6" fill="#ffc93c"/><path d="M166 48v8M186 48v8" stroke="#1b1b2f" stroke-width="2.500"/><path d="M173 63h7l-3.500 4z" fill="#ff8fc0"/>
+        </svg>
+      </div>
       <div id="actions" class="actions"></div>
     </section>
     <section class="draw-side">
       <div class="paper" id="paper">
         <canvas id="canvas" width="1600" height="1000"></canvas>
+        <svg id="cat" class="cat-walk" viewBox="0 0 220 150" aria-hidden="true">
+          <g fill="none" stroke="#1b1b2f" stroke-linecap="round" stroke-width="13"><path class="tail" d="M42 72C8 66 4 34 22 12" stroke-width="11"/><path class="leg a" d="M62 96v44"/><path class="leg b" d="M80 98v42"/><path class="leg b" d="M136 98v42"/><path class="leg a" d="M154 94v46"/></g>
+          <ellipse cx="104" cy="80" rx="68" ry="31" fill="#1b1b2f"/><circle cx="172" cy="54" r="29" fill="#1b1b2f"/><path d="M148 40l3-31 21 18zM176 26l21-17 2 32z" fill="#1b1b2f"/>
+          <circle cx="166" cy="52" r="6" fill="#ffc93c"/><circle cx="186" cy="52" r="6" fill="#ffc93c"/><path d="M166 48v8M186 48v8" stroke="#1b1b2f" stroke-width="2.500"/><path d="M173 63h7l-3.500 4z" fill="#ff8fc0"/>
+        </svg>
+        <div id="sabTag" class="sab-tag" role="status" hidden></div>
         <div id="number" class="number" hidden></div>
+        <input id="wordInput" class="word-input" maxlength="24" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Tek kelime yaz" aria-label="İpucu kelimesi" hidden>
+        <strong id="wordClue" class="word-clue" hidden></strong>
         <p id="paperHint" class="paper-hint"></p>
         <div id="objection" class="objection" role="alertdialog" aria-label="İtiraz" hidden></div>
       </div>
       <div id="tools" class="tools" hidden></div>
+      <section id="sabPanel" class="sab-panel" aria-label="Sabotaj" hidden></section>
       <div id="history" class="history"></div>
     </section>
   </main>
@@ -103,17 +126,21 @@
     <h2 id="helpTitle" tabindex="-1" autofocus>Nasıl oynanır?</h2>
     <p>En az dört kişi gerekir. Her takımda bir şef vardır, kalanlar ajandır. Kendi kartlarının hepsini önce açan takım kazanır.</p>
     <h3>Şefsen</h3>
-    <p>Kartların renklerini yalnızca şefler görür. Takımının birkaç kartını birden anlatan bir şey çiz, kaç kart olduğunu seç ve ipucunu gönder. Harf ve rakam çizmek yasak, ipucunu sözle anlatmak da.</p>
+    <p>Kartların renklerini yalnızca şefler görür. Takımının birkaç kartını birden anlatan bir ipucu ver, kaç kart olduğunu seç ve gönder.</p>
+    <p><b>Çizim modunda</b> ipucunu çizersin; harf ve rakam çizmek yasak. <b>Klasik modda</b> tek kelime yazarsın; tahtada duran kelimeler ve ekli halleri yasak.</p>
     <h3>Ajansan</h3>
-    <p>Çizime bakıp bir kart seç, sonra <b>Kartı aç</b>'a bas. Söylenen sayıdan bir fazla kart açabilirsin. En az bir kart açtıktan sonra tahmini bitirebilirsin.</p>
+    <p>İpucuna bakıp bir kart seç, sonra <b>Kartı aç</b>'a bas. Söylenen sayıdan bir fazla kart açabilirsin. En az bir kart açtıktan sonra tahmini bitirebilirsin.</p>
     <ul class="legend">
       <li><i class="chip mine"></i>Kendi rengin: devam et, süre de eklenir.</li>
       <li><i class="chip neutral"></i>Tarafsız: sıra rakibe geçer.</li>
       <li><i class="chip rival"></i>Rakibin rengi: kart ona yazılır, sıra geçer.</li>
       <li><i class="chip assassin"></i>Suikastçı: oyunu hemen kaybedersin.</li>
     </ul>
+    <h3>Sabotaj</h3>
+    <p>Yalnızca sabotajlı modlarda var. Rakip şef ipucunu hazırlarken kalemini ya da tahtasını boz. Efektler takımın ortak kasasındaki ⚡ puanla atılır, ipucu başına kişi başı bir efekt. Rakip ajanlar düşünürken ses atmak bedava, her birinizin iki hakkı var.</p>
+    <p><b>⚡ nasıl kazanılır?</b> Kendi kartını açınca +1, ipucundaki sayının tamamını bilince +1 daha, rakip yanlış kart açınca +1, tura en az üç kart geride başlayınca +1. Kasa en çok 6 tutar.</p>
     <h3>İtiraz</h3>
-    <p>Rakip şef çizimde harf ya da rakam görürse itiraz edebilir. Çizen şef kabul ederse sıra geçer.</p>
+    <p>Rakip şef kurala aykırı bir ipucu görürse itiraz edebilir. İpucunu veren şef kabul ederse sıra geçer.</p>
     <p class="fine">0 "bu ipucu bizim kartlarımızla ilgili değil", ∞ "önceki ipuçlarına da bakın" demektir. İkisinde de tahmin sınırsızdır.</p>
     <p class="fine">Üyelik ve reklam yok. Adın ve odan kendi tarayıcında saklanır; çizimler oda kapanınca sunucudan silinir.</p>
     <form method="dialog"><button class="btn">Kapat</button></form>
@@ -126,6 +153,8 @@
   <script src="/ops.js"></script>
   <script src="/draw.js"></script>
   <script src="/fx.js"></script>
+  <script src="/sabotage.js"></script>
   <script src="/app.js"></script>
+  <script src="/sabotage-ui.js"></script>
 </body>
 </html>
