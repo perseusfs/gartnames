@@ -9,7 +9,7 @@ const { loadCategories } = require("./words.js");
 const { seal, open } = require("./seal.js");
 
 const PORT = process.env.PORT || 3000;
-const LOBBY_GRACE = Number(process.env.LOBBY_GRACE) || 120_000;     // lobide kopan oyuncu bu sürede dönmezse listeden çıkar
+const LOBBY_GRACE = Number(process.env.LOBBY_GRACE) || 300_000;     // lobide kopan oyuncu bu sürede dönmezse listeden çıkar
 const HOST_GRACE = 15_000;       // oda sahibi bu sürede dönmezse yetki devredilir
 const EMPTY_ROOM_TTL = 15 * 60_000;
 const MAX_ROOMS = 500;
@@ -118,9 +118,13 @@ io.on("connection", socket => {
     const reply = typeof ack === "function" ? ack : () => {};
     try {
       const out = fn(data && typeof data === "object" ? data : {});
+      if (out instanceof Promise) out.then(done, fail); else done(out);
+    } catch (e) { fail(e); }
+    function done(out) {
       reply({ ok: true, ...out });
       if (!silent && room) { if (!event.startsWith("room:")) room.touched = true; broadcast(room); }
-    } catch (e) {
+    }
+    function fail(e) {
       if (!(e instanceof Rule)) console.error(event, e);
       reply({ ok: false, error: e instanceof Rule ? e.message : "Bir şey ters gitti, tekrar dene." });
     }
@@ -132,6 +136,11 @@ io.on("connection", socket => {
     detach(); clearTimeout(p.goneTimer); r.removePlayer(p.id);
     if (r.players.size) broadcast(r);
     else { clearTimeout(r.timer); clearTimeout(r.ttl); rooms.delete(r.code); }
+  }
+  /* Çizim birden kesilince (durdurma, itiraz, dondurma) yolda kalan çizgiler atılır; herkes aynı kâğıdı görsün */
+  function syncPaper() {
+    const r = room, c = r.clue;
+    if (c && !r.words && !r.missing.has(c.id)) setImmediate(() => io.to(r.code).emit("drawings", { [c.id]: c.ops }));
   }
   const inRoom = fn => d => { if (!room || !player) throw new Rule("Odadan düştün, sayfayı yenile."); return fn(d); };
 
@@ -179,10 +188,24 @@ io.on("connection", socket => {
     const known = r.byToken(token);
     // resume: aynı sekme yenilendi. Değilse yalnızca kopmuş bir koltuğa geri dönülür.
     if (known && (resume || !known.connected)) return attach(r, known);
-    if (typeof name !== "string" || !name.trim()) throw new Rule("Oturum bulunamadı.");
-    return attach(r, r.addPlayer(name));
+    const fresh = () => {
+      if (typeof name !== "string" || !name.trim()) throw new Rule("Oturum bulunamadı.");
+      return attach(r, r.addPlayer(name));
+    };
+    if (!known) return fresh();
+    // Aynı tarayıcı, koltuk hâlâ bağlı görünüyor: eski sekme gerçekten açık mı? Yanıt yoksa kapanmıştır, yeri geri verilir.
+    const old = io.sockets.sockets.get(known.socketId);
+    return new Promise((ok, no) => {
+      const go = f => { try { ok(f()); } catch (e) { no(e); } };
+      if (!old) return go(() => attach(r, known));
+      old.timeout(1500).emit("alive", err => {
+        if (!socket.connected || rooms.get(code) !== r) return no(new Rule("Bağlantı koptu, tekrar dene."));
+        go(err && r.players.get(known.id) === known ? () => attach(r, known) : fresh);
+      });
+    });
   });
   on("room:leave", leave);
+  on("room:away", detach); // geri tuşu: ana sayfaya döndü, koltuğu bir süre saklanır
   on("room:drawing", inRoom(({ id, ops }) => {
     if (room.restoreDrawing(id, ops)) io.to(room.code).emit("drawings", { [id]: room.drawings()[id] });
   }), true);
@@ -193,15 +216,17 @@ io.on("connection", socket => {
   on("shuffle", inRoom(() => room.shuffleTeams(player.id)));
   on("shield", inRoom(({ kind, clue }) => room.raise(player.id, kind, clue)));
   on("score", inRoom(() => room.resetScore(player.id)));
-  on("object", inRoom(() => room.object(player.id)));
+  on("object", inRoom(() => { room.object(player.id); syncPaper(); }));
   on("answer", inRoom(({ accept }) => room.answer(player.id, accept)));
-  on("sabotage", inRoom(({ type, clue }) => room.sabotage(player.id, type, clue)));
+  on("sabotage", inRoom(({ type, clue }) => { room.sabotage(player.id, type, clue); if (room.frozen) syncPaper(); }));
   on("noise", inRoom(({ type, clue }) => {
     const n = room.noise(player.id, type, clue);
     io.to(room.code).emit("noise", { type: n.type, by: n.by });
     return { left: n.left };
   }), true);
+  on("pause", inRoom(() => { room.pause(player.id); syncPaper(); }));
   on("skip", inRoom(() => room.skip(player.id)));
+  on("assign", inRoom(({ id, team, role }) => room.assign(player.id, id, team, role)));
   on("kick", inRoom(({ id }) => {
     room.host(player.id);
     const p = room.players.get(id);
@@ -213,15 +238,15 @@ io.on("connection", socket => {
   }));
 
   on("draw", inRoom(({ id, m }) => {
-    const had = room.effect, ok = room.draw(player.id, id, m);
-    if (room.effect !== had) broadcast(room); // aynadan dönen efekt ilk çizgiyle başladı
+    const had = room.effect, hadEnd = room.clue?.endless, ok = room.draw(player.id, id, m);
+    if (room.effect !== had || room.clue?.endless !== hadEnd) broadcast(room); // aynadan dönen efekt ilk çizgiyle başladı
     if (ok) socket.to(room.code).emit("draw", { id, m });
     else if (ok === false) { // sınır aşıldı: çizenin ekranını sunucuyla eşitle
       socket.emit("drawings", { [id]: room.clue.ops });
     }
   }), true);
-  on("number", inRoom(({ n }) => room.setDraft(player.id, n)), true);
-  on("submit", inRoom(({ n, word }) => room.submit(player.id, n, word)));
+  on("number", inRoom(({ n, plus }) => room.setDraft(player.id, n, plus)), true);
+  on("submit", inRoom(({ n, word, plus }) => room.submit(player.id, n, word, plus)));
   on("mark", inRoom(({ card }) => room.mark(player.id, card)));
   on("reveal", inRoom(({ card, clue }) => room.reveal(player.id, card, clue)));
   on("pass", inRoom(() => room.pass(player.id)));

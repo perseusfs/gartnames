@@ -1,17 +1,11 @@
 /* Oyun sonu: istatistikler, seri ve kupa */
 const teamSay = { red: "kırmızı", blue: "mavi" };
-/* Ölçülebilir unvanlar: [başlık, değer, gösterim, en az]. Eşitlikte herkes yazılır. */
+/* [başlık, değer, en az]. Eşitlikte herkes yazılır. */
 const LEADERS = [
-  ["En çok doğru kart", s => s.good, v => v, 1],
-  ["En uzun hatasız seri", s => s.best, v => `${v} kart`, 2],
-  ["En yüksek isabet", s => (s.good + s.wrong >= 3 ? Math.round(100 * s.good / (s.good + s.wrong)) : 0), v => `%${v}`, 1],
-  ["En çok yanlış kart", s => s.wrong, v => v, 1],
-  ["Suikastçıyı açan", s => s.killer, v => (v > 1 ? `${v} kez` : ""), 1],
-  ["En başarılı şef", s => (s.asked ? Math.round(100 * s.found / s.asked) : 0), v => `%${v} bulundu`, 1],
-  ["En hızlı karar", s => (s.good + s.wrong >= 2 ? -s.ms / (s.good + s.wrong) / 1000 : null), v => `${Math.max(1, Math.round(-v))} sn`, -Infinity],
-  ["En çok sabotaj atan", s => s.sab, v => v, 1],
-  ["En çok sabote edilen şef", s => s.hit, v => `${v} kez`, 1],
-  ["En çok ses atan", s => s.sound, v => v, 1]
+  ["En çok doğru kart", s => s.good, 1],
+  ["En çok yanlış kart", s => s.wrong, 1],
+  ["En uzun hatasız seri", s => s.best, 2],
+  ["En çok sabotaj", s => s.sab, 1]
 ];
 let statScope = "stats";
 function renderResults() {
@@ -22,24 +16,16 @@ function renderResults() {
   head.append(el("h2", "", statScope === "total" ? "Seri istatistikleri" : "Oyun istatistikleri"));
   if (S.total) { const b = el("button", "link", statScope === "total" ? "Bu oyunu göster" : "Tüm seriyi göster"); b.type = "button"; b.onclick = () => { statScope = statScope === "total" ? "stats" : "total"; renderResults(); }; head.append(b); }
   const lead = el("ul", "leaders");
-  for (const [title, val, fmt, min] of LEADERS) {
-    const vals = list.map(s => [s, val(s)]).filter(([, v]) => v !== null && v >= min);
+  for (const [title, val, min] of LEADERS) {
+    const vals = list.map(s => [s, val(s)]).filter(([, v]) => v >= min);
     if (!vals.length) continue;
     const top = Math.max(...vals.map(([, v]) => v)), who = vals.filter(([, v]) => v === top).map(([s]) => s);
     const li = el("li"); li.append(el("small", "", title));
     const names = el("b"); who.forEach((s, i) => { if (i) names.append(", "); names.append(el("span", s.team, s.name)); });
-    li.append(names, el("em", "", fmt(top))); lead.append(li);
+    li.append(names, el("em", "", top)); lead.append(li);
   }
   if (!lead.children.length) lead.append(el("li", "", "Bu oyunda hiç kart açılmadı."));
-  const wrap = el("div", "table-wrap"), t = el("table"), tr = el("tr"); wrap.append(t);
-  for (const h of ["Oyuncu", "Doğru", "Yanlış", "Hatasız seri", "İpucu isabeti", "Sabotaj"]) { const th = el("th", "", h); th.scope = "col"; tr.append(th); }
-  t.append(tr);
-  for (const s of [...list].sort((a, b) => b.good - a.good || a.wrong - b.wrong)) {
-    const r = el("tr"), n = el("td"); n.append(el("span", s.team, s.name)); r.append(n);
-    for (const v of [s.good, s.wrong, s.best, s.asked ? `${s.found}/${s.asked}` : "–", s.sab]) r.append(el("td", "", v));
-    t.append(r);
-  }
-  box.append(lead); if (list.length) box.append(wrap);
+  box.append(lead);
 }
 const seriesNeed = () => Math.floor(S.settings.series / 2) + 1;
 /* Takım başlığında seri noktaları */

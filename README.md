@@ -43,10 +43,13 @@ Static Site olarak yükleme; oyun sunucu ister.
 - Rakip şef çizimde harf ya da rakam görürse ipucu başına bir kez itiraz eder. Süre durur. Çizen şef kabul ederse ya da 20 saniye yanıt vermezse sıra geçer; reddederse oyun sürer.
 - Sabotajlı modlar: sırası olmayan takım, rakip şef ipucunu hazırlarken kalemini ya da tahtasını bozar. Her efekt 12 saniye sürer, ipucu başına kişi başı 1, takıma en çok 3 ve aynı efekt bir kez. Rakip ajanlar düşünürken ses atmak bedavadır, kişi başına 3 hak.
 - Rakip ajanlar düşünürken ekranları da bozulur (takıma en çok 2 efekt). Sırası olan takım kalkan (2 puan, ilk sabotajı yok eder) ya da ayna (3 puan, rakibin sıradaki turuna yollar) kurabilir.
-- Sabotaj kasası: takım 2 puanla başlar, en çok 6 biriktirir. Kendi kartını açmak +1, ipucundaki sayının tamamını bilmek +1 ek, rakibin yanlış kart açması +1, tura en az 3 kart geride başlamak +1. Hafif efekt 1, ağır efekt 2 puan. "Süreyi sil" 5 puandır, rakip şefin kalan süresini 5 saniyeye indirir. Bütün sayılar `public/sabotage.js` dosyasında.
+- ∞ işaretli efektler (3 puan) o aşama bitene kadar sürer; aşama başına bir tane atılır, üstüne süreli bir efekt binebilir. Hangileri olduğu `public/sabotage.js` içinde `endless: true` ile işaretli.
+- **+N:** şef, önceki ipuçlarından bilinemeyen kartları ekler ("hayvan 3 +2"). Tahmin hakkı 3 + 2 + 1 olur.
+- Oda sahibi oyunu durdurup sürdürebilir. Bağlantısı kopan şefin yeri 5 dakika saklanır; oda sahibi beklemeden başkasını şef yapabilir. Oda sahibi lobide ve menüde herkese rol verebilir.
+- Sabotaj kasası: takım 2 puanla başlar, en çok 6 biriktirir. Kendi kartını açmak +1, ipucundaki sayının tamamını bilmek +1 ek, rakibin yanlış kart açması +1, tura en az 3 kart geride başlamak +1. Süreli efektler 1 ya da 2 puan. "Süreyi sil" 5 puandır, rakip şefin kalan süresini 5 saniyeye indirir. "Şefi dondur" 6 puandır, şef 10 saniye çizemez, yazamaz, gönderemez; süre işler. Bütün sayılar `public/sabotage.js` dosyasında.
 - Seri 1, 3, 5 ya da 7 oyunluktur; yarıdan fazlasını alan kupayı kazanır. Seride başlayan takım her oyunda değişir. Tek oyunda skor oda boyunca birikir.
 - Şef isteğe göre her oyunda değişir: takımda en az şeflik yapan sıradaki şeftir. "Takımları karıştır" da aynı kurala uyar ve seriyi sıfırlar.
-- Oyun sonunda ölçülebilir istatistikler çıkar: doğru, yanlış, hatasız seri, isabet, süre, sabotaj.
+- Oyun sonunda dört istatistik çıkar: en çok doğru, en çok yanlış, en uzun hatasız seri, en çok sabotaj.
 - Çizim süresi dolarsa çizim olduğu gibi gönderilir (sayı seçilmediyse 1). Kâğıt boşsa sıra geçer.
 
 ## Yayıncı ayarı

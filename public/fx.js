@@ -1,7 +1,6 @@
 /* Kısa ses efektleri: dosya yok, tarayıcıda üretilir. */
 const Fx = (() => {
-  let ctx = null, master = null, noise = null, muted = false, level = .7;
-  try { muted = localStorage.getItem("muted") === "1"; const v = parseFloat(localStorage.getItem("level")); if (v >= 0 && v <= 1) level = v; } catch { /* depolama kapalı */ }
+  let ctx = null, master = null, noise = null;
   // Tarayıcılar ses için önce bir dokunuş ister
   addEventListener("pointerdown", () => {
     const A = window.AudioContext || window.webkitAudioContext;
@@ -11,7 +10,7 @@ const Fx = (() => {
       // Yüksek ses patlamasın diye çıkışta sınırlayıcı var
       const lim = ctx.createDynamicsCompressor();
       lim.threshold.value = -9; lim.knee.value = 6; lim.ratio.value = 14; lim.attack.value = .002; lim.release.value = .12;
-      master = ctx.createGain(); master.gain.value = level * 4; master.connect(lim).connect(ctx.destination);
+      master = ctx.createGain(); master.gain.value = 2.8; master.connect(lim).connect(ctx.destination);
     }
     if (ctx.state === "suspended") ctx.resume();
   }, { capture: true });
@@ -52,6 +51,7 @@ const Fx = (() => {
     alkis: () => { for (let i = 0; i < 75; i++) hiss(Math.random() * 1.9, .035 + Math.random() * .03, .1 + Math.random() * .16, ["bandpass", 1000 + Math.random() * 1500], 1.3); },
     trombon: () => { for (const [s, f, l] of [[0, 311, .34], [.4, 294, .34], [.8, 277, .34], [1.2, 262, 1.15]]) voice([[0, f * .96], [.06, f], [l, f * (l > 1 ? .93 : .99)]], { at: s, vol: .3, filter: ["lowpass", 900], q: 2.5, wob: l > 1 ? 9 : 2, wobHz: 6 }); },
     yay: () => { const p = [[0, 150]]; for (let i = 1; i < 26; i++) p.push([i * .045, 230 + (i % 2 ? 1 : -1) * 170 * (1 - i / 26)]); voice(p, { type: "triangle", vol: .4 }); },
+    freeze: () => { [1900, 1500, 2300, 1200].forEach((f, i) => note(f, i * .07, .5, { type: "sine", vol: .1, to: f * .8 })); hiss(0, .9, .12, ["highpass", 5200]); note(140, .25, .7, { vol: .14, to: 60 }); },
     wipe: () => { voice([[0, 1400], [.7, 90]], { vol: .16, filter: ["lowpass", 2000] }); for (let i = 0; i < 5; i++) note(1000, .75 + i * .11, .06, { type: "square", vol: .08 }); },
     shield: () => { note(880, 0, .5, { vol: .14 }); note(1320, .02, .6, { vol: .1 }); note(1760, .05, .7, { type: "sine", vol: .08 }); },
     cup: () => { [523, 523, 523, 659, 784, 659, 784, 1047].forEach((f, i) => { const at = [0, .13, .26, .39, .62, .85, .98, 1.12][i]; note(f, at, i === 7 ? 1.1 : .2, { vol: .17 }); note(f / 2, at, i === 7 ? 1.1 : .2, { type: "sawtooth", vol: .05 }); }); },
@@ -76,10 +76,6 @@ const Fx = (() => {
     tick: () => note(1000, 0, .05, { vol: .14 })
   };
   return {
-    play(name, delay = 0) { if (delay) return void setTimeout(() => this.play(name), delay); if (ctx && ctx.state === "running" && !muted) S[name](); },
-    get muted() { return muted; },
-    get level() { return level; },
-    set level(v) { level = Math.min(1, Math.max(0, v)); if (master) master.gain.value = level * 4; try { localStorage.setItem("level", level); } catch { /* yoksay */ } },
-    toggle() { muted = !muted; try { localStorage.setItem("muted", muted ? "1" : "0"); } catch { /* yoksay */ } if (!muted) this.play("clue"); }
+    play(name, delay = 0) { if (delay) return void setTimeout(() => this.play(name), delay); if (ctx && ctx.state === "running") S[name](); },
   };
 })();
