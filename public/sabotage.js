@@ -9,6 +9,8 @@
     CAP: 6,              // kasa en çok bu kadar tutar
     BEHIND: 3,           // tura bu kadar kart geride başlayan +1 alır
     PER_CLUE: 3,         // bir ipucuna takımın atabileceği en çok efekt
+    PER_GUESS: 2,        // düşünme aşamasında takımın atabileceği en çok efekt
+    SHIELD: { kalkan: { icon: "🛡️", name: "Kalkan", cost: 2 }, ayna: { icon: "🪞", name: "Ayna", cost: 3 } },
     PER_PLAYER: 1,       // bir ipucuna kişi başına efekt
     WARMUP: 5000,        // kelimeli modda şefe tanınan ilk rahat süre
     SOUNDS: 2,           // bir düşünme aşamasında kişi başına ses
@@ -30,6 +32,16 @@
       kacan:   { cost: 2, icon: "🏃", name: "Kaçan düğme", said: "gönder düğmesini kaçırdı" },
       sis:     { cost: 2, icon: "🌫️", name: "Sis", said: "tahtaya sis indirdi" },
       renksiz: { cost: 2, icon: "🫥", name: "Silinen renkler", said: "kart renklerini sildi" },
+      takla:   { cost: 1, icon: "🌀", name: "Ters tahta", said: "tahtayı baş aşağı çevirdi" },
+      deprem:  { cost: 1, icon: "🫨", name: "Deprem", said: "tahtayı salladı" },
+      kedi:    { cost: 1, icon: "🐈‍⬛", name: "Kedi", said: "kediyi tahtaya saldı" }
+    },
+    agent: { // düşünen ajanların ekranını bozar
+      karisik: { cost: 2, icon: "🔀", name: "Karışan kartlar", said: "kartların yerini karıştırdı" },
+      fener:   { cost: 2, icon: "🔦", name: "Fener", said: "ışıkları söndürdü" },
+      sis:     { cost: 2, icon: "🌫️", name: "Sis", said: "tahtaya sis indirdi" },
+      sesli:   { cost: 1, icon: "🔤", name: "Eksik harfler", said: "sesli harfleri sildi" },
+      ortu:    { cost: 1, icon: "🙈", name: "Örtülen ipucu", said: "ipucunun üstünü örttü" },
       takla:   { cost: 1, icon: "🌀", name: "Ters tahta", said: "tahtayı baş aşağı çevirdi" },
       deprem:  { cost: 1, icon: "🫨", name: "Deprem", said: "tahtayı salladı" },
       kedi:    { cost: 1, icon: "🐈‍⬛", name: "Kedi", said: "kediyi tahtaya saldı" }

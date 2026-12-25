@@ -24,9 +24,8 @@
 <body data-table="none">
   <main id="welcome" class="welcome">
     <div class="demo" aria-hidden="true">
-      <canvas id="demo" width="1600" height="1000" hidden></canvas>
-      <img src="/img/acilis.png" alt="" style="width:100%;display:block;border-radius:4px">
-      <div class="demo-cards"><span data-c="blue">deniz</span><span>balık</span><span data-c="blue">yunus</span></div>
+      <canvas id="demo" width="1600" height="1000"></canvas>
+      <div class="demo-cards"><span data-c="blue">deniz</span><span>çekiç</span><span data-c="blue">güneş</span></div>
     </div>
     <form id="entry" class="entry">
       <h1>Gartnames</h1>
@@ -51,6 +50,7 @@
       <button class="btn quiet" data-act="leave">Odadan çık</button>
     </header>
     <div id="lobbyTeams" class="lobby-teams"></div>
+    <button type="button" class="btn" id="shuffleBtn" data-act="shuffle">🔀 Takımları karıştır</button>
     <p id="lobbyScore" class="score-line"><span></span> <button type="button" class="link" data-act="score">Skoru sıfırla</button></p>
     <p id="lobbyIdle" class="idle"></p>
     <section class="settings">
@@ -63,6 +63,8 @@
           <label class="mode"><input type="radio" name="mode" value="word+"><span><b>🌫️ Sabotajlı klasik</b>Yazarken tahtası karışır, düşünürken ses atılır.</span></label>
         </div>
         <div class="times">
+          <label>Kaç oyunluk seri? <select id="series"><option value="1">Tek oyun</option><option value="3">3 oyun, 2 alan kazanır</option><option value="5">5 oyun, 3 alan kazanır</option><option value="7">7 oyun, 4 alan kazanır</option></select></label>
+          <label>Şef <select id="rotate"><option value="1">Her oyunda değişsin</option><option value="0">Aynı kalsın</option></select></label>
           <label>İpucu süresi <select id="drawTime"></select></label>
           <label>Tahmin süresi <select id="guessTime"></select></label>
           <label>Doğru kart ödülü <select id="bonus"></select></label>
@@ -116,6 +118,7 @@
         <p id="paperHint" class="paper-hint"></p>
         <div id="objection" class="objection" role="alertdialog" aria-label="İtiraz" hidden></div>
       </div>
+      <section id="results" class="results" aria-label="İstatistikler" hidden></section>
       <div id="tools" class="tools" hidden></div>
       <section id="sabPanel" class="sab-panel" aria-label="Sabotaj" hidden></section>
       <div id="history" class="history"></div>
@@ -123,6 +126,12 @@
   </main>
 
   <dialog id="zoom"><canvas width="1600" height="1000"></canvas><p></p><form method="dialog"><button type="button" class="btn" id="saveOne">Resmi indir</button><button class="btn">Kapat</button></form></dialog>
+  <dialog id="cup" class="cup" aria-labelledby="cupTitle">
+    <div class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <svg viewBox="0 0 200 200" width="190" height="190" aria-hidden="true"><path d="M52 42H22c0 40 14 58 44 60M148 42h30c0 40-14 58-44 60" fill="none" stroke="#e0a800" stroke-width="13" stroke-linecap="round"/><path d="M48 24h104c0 62-14 98-52 104-38-6-52-42-52-104z" fill="#ffc93c"/><path d="M66 38c2 36 8 58 20 70" fill="none" stroke="#fff3cd" stroke-width="9" stroke-linecap="round"/><path d="M91 126h18v26H91z" fill="#e0a800"/><path d="M62 152h76v28H62z" fill="#1b1b2f"/></svg>
+    <h2 id="cupTitle"></h2><p id="cupText"></p><p id="cupNames" class="cup-names"></p>
+    <form method="dialog"><button class="btn">İstatistiklere bak</button></form>
+  </dialog>
   <dialog id="help" class="help" aria-labelledby="helpTitle">
     <h2 id="helpTitle" tabindex="-1" autofocus>Nasıl oynanır?</h2>
     <p>En az dört kişi gerekir. Her takımda bir şef vardır, kalanlar ajandır. Kendi kartlarının hepsini önce açan takım kazanır.</p>
@@ -138,8 +147,11 @@
       <li><i class="chip assassin"></i>Suikastçı: oyunu hemen kaybedersin.</li>
     </ul>
     <h3>Sabotaj</h3>
-    <p>Yalnızca sabotajlı modlarda var. Rakip şef ipucunu hazırlarken kalemini ya da tahtasını boz. Efektler takımın ortak kasasındaki ⚡ puanla atılır, ipucu başına kişi başı bir efekt. Rakip ajanlar düşünürken ses atmak bedava, her birinizin iki hakkı var.</p>
+    <p>Yalnızca sabotajlı modlarda var. Rakip şef ipucunu hazırlarken kalemini ya da tahtasını boz. Efektler takımın ortak kasasındaki ⚡ puanla atılır, ipucu başına kişi başı bir efekt. Rakip ajanlar düşünürken de ekranlarını bozabilirsin; ses atmak bedava, her birinizin iki hakkı var.</p>
+    <p><b>Kalkan ve ayna:</b> Sıra sizdeyken kasadan ödeyip önlem alabilirsiniz. 🛡️ Kalkan gelecek ilk sabotajı boşa düşürür, 🪞 ayna rakibin sıradaki turuna geri yollar. Rakip kurduğunuzu görmez. O ipucunda sabotaj gelmezse puan yanar.</p>
     <p><b>⚡ nasıl kazanılır?</b> Kendi kartını açınca +1, ipucundaki sayının tamamını bilince +1 daha, rakip yanlış kart açınca +1, tura en az üç kart geride başlayınca +1. Kasa en çok 6 tutar.</p>
+    <h3>Seri</h3>
+    <p>Oda sahibi 1, 3, 5 ya da 7 oyunluk seri seçer. Yarıdan fazlasını alan takım kupayı kaldırır.</p>
     <h3>İtiraz</h3>
     <p>Rakip şef kurala aykırı bir ipucu görürse itiraz edebilir. İpucunu veren şef kabul ederse sıra geçer.</p>
     <p class="fine">0 "bu ipucu bizim kartlarımızla ilgili değil", ∞ "önceki ipuçlarına da bakın" demektir. İkisinde de tahmin sınırsızdır.</p>
@@ -156,6 +168,7 @@
   <script src="/fx.js"></script>
   <script src="/sabotage.js"></script>
   <script src="/app.js"></script>
+  <script src="/results.js"></script>
   <script src="/sabotage-ui.js"></script>
 </body>
 </html>

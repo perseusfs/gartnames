@@ -29,6 +29,8 @@ const Fx = (() => {
   }
   function thump(at, freq, vol, len = .14) { note(freq, at, len, { type: "sine", vol, to: freq * .45 }); }
   const S = {
+    shield: () => { note(880, 0, .5, { vol: .14 }); note(1320, .02, .6, { vol: .1 }); note(1760, .05, .7, { type: "sine", vol: .08 }); },
+    cup: () => { [523, 523, 523, 659, 784, 659, 784, 1047].forEach((f, i) => { const at = [0, .13, .26, .39, .62, .85, .98, 1.12][i]; note(f, at, i === 7 ? 1.1 : .2, { vol: .17 }); note(f / 2, at, i === 7 ? 1.1 : .2, { type: "sawtooth", vol: .05 }); }); },
     zap: () => { note(1200, 0, .3, { type: "square", vol: .05, to: 120 }); note(90, .08, .3, { type: "sawtooth", vol: .08, to: 50 }); },
     korna: () => { for (const [at, len] of [[0, .14], [.2, .14], [.4, .75]]) for (const f of [415, 419, 523]) voice([[0, f], [len, f * .985]], { at, vol: .07, filter: ["lowpass", 2600] }); },
     sinek: () => { voice([[0, 205], [.5, 240], [1, 190], [1.6, 262], [2.2, 180], [2.6, 215]], { vol: .13, wob: 14, wobHz: 23, filter: ["bandpass", 900], q: .8 }); voice([[0, 208], [.5, 243], [1, 193], [1.6, 266], [2.2, 183], [2.6, 219]], { vol: .08, wob: 9, wobHz: 31 }); },

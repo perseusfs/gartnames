@@ -42,8 +42,11 @@ Static Site olarak yükleme; oyun sunucu ister.
 - Doğru açılan her kart tahmin süresine 15 saniye ekler (lobiden değişir ya da kapanır).
 - Rakip şef çizimde harf ya da rakam görürse ipucu başına bir kez itiraz eder. Süre durur. Çizen şef kabul ederse ya da 20 saniye yanıt vermezse sıra geçer; reddederse oyun sürer.
 - Sabotajlı modlar: sırası olmayan takım, rakip şef ipucunu hazırlarken kalemini ya da tahtasını bozar. Her efekt 8 saniye sürer, ipucu başına kişi başı 1, takıma en çok 3 ve aynı efekt bir kez. Rakip ajanlar düşünürken ses atmak bedavadır, kişi başına 2 hak.
+- Rakip ajanlar düşünürken ekranları da bozulur (takıma en çok 2 efekt). Sırası olan takım kalkan (2 puan, ilk sabotajı yok eder) ya da ayna (3 puan, rakibin sıradaki turuna yollar) kurabilir.
 - Sabotaj kasası: takım 2 puanla başlar, en çok 6 biriktirir. Kendi kartını açmak +1, ipucundaki sayının tamamını bilmek +1 ek, rakibin yanlış kart açması +1, tura en az 3 kart geride başlamak +1. Hafif efekt 1, ağır efekt 2 puan. Bütün sayılar `public/sabotage.js` dosyasında.
-- Skor oda boyunca birikir, oda sahibi lobide sıfırlar.
+- Seri 1, 3, 5 ya da 7 oyunluktur; yarıdan fazlasını alan kupayı kazanır. Seride başlayan takım her oyunda değişir. Tek oyunda skor oda boyunca birikir.
+- Şef isteğe göre her oyunda değişir: takımda en az şeflik yapan sıradaki şeftir. "Takımları karıştır" da aynı kurala uyar ve seriyi sıfırlar.
+- Oyun sonunda ölçülebilir istatistikler çıkar: doğru, yanlış, hatasız seri, isabet, süre, sabotaj.
 - Çizim süresi dolarsa çizim olduğu gibi gönderilir (sayı seçilmediyse 1). Kâğıt boşsa sıra geçer.
 
 ## Kelimeler
@@ -51,6 +54,10 @@ Static Site olarak yükleme; oyun sunucu ister.
 `data/` içindeki her `.txt` bir kategoridir, her satır bir kelime. Yeni dosya eklersen lobide kendiliğinden görünür; görünen adını `words.js` içindeki `LABELS` listesine yazabilirsin.
 
 Zorluk `data/zorluk/zor.txt` dosyasından gelir: oradaki kelimeler Kolay destede çıkmaz, Zor destede yalnızca onlar çıkar. Listeyi kendine göre düzenleyebilirsin.
+
+## Açılış resmi
+
+`public/img/acilis.png` (ya da jpg, webp) koyarsan açılışta örnek çizim yerine o görünür. HTML değiştirmek gerekmez.
 
 ## Dosyalar
 
@@ -62,6 +69,7 @@ Zorluk `data/zorluk/zor.txt` dosyasından gelir: oradaki kelimeler Kolay destede
 | `seal.js` | Oda kayıtlarını şifreler |
 | `public/sabotage.js` | Sabotaj listesi ve hakları |
 | `public/sabotage-ui.js` | Sabotaj paneli ve efektler |
+| `public/results.js` | İstatistik, seri ve kupa |
 | `public/fx.js` | Ses efektleri |
 | `public/ops.js` | Çizim komutları, sunucu ve tarayıcı ortak kullanır |
 | `public/draw.js` | Tuval |

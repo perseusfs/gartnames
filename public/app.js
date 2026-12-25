@@ -139,7 +139,9 @@ const acts = {
   async leave() { await ask("room:leave"); store(disk, "seat:" + code, null); goHome(); },
   start: () => ask("start"), lobby: () => ask("lobby"), skip: () => ask("skip"), pass: () => ask("pass"),
   help: () => { $("help").showModal(); $("help").scrollTop = 0; },
-  score: () => ask("score"), object: () => ask("object"), mute: () => { Fx.toggle(); if (S.phase !== "lobby") renderMenu(); },
+  score: () => ask("score"),
+  shuffle: () => { if (S.settings.series > 1 && S.score.red + S.score.blue && !confirm("Takımlar değişince seri skoru sıfırlanır. Karıştıralım mı?")) return; ask("shuffle"); },
+  object: () => ask("object"), mute: () => { Fx.toggle(); if (S.phase !== "lobby") renderMenu(); },
   accept: () => ask("answer", { accept: true }), refuse: () => ask("answer", { accept: false }), album: () => saveAlbum(),
   watch: () => ask("seat", { team: null }),
   seat: d => ask("seat", { team: d.team, role: d.role }),
@@ -177,6 +179,8 @@ for (const id of ["drawTime", "guessTime"]) {
 }
 for (const n of [0, 10, 15, 30]) $("bonus").append(new Option(n ? `+${n} saniye` : "Yok", n));
 $("bonus").onchange = e => ask("settings", { bonus: +e.target.value });
+$("series").onchange = e => ask("settings", { series: +e.target.value });
+$("rotate").onchange = e => ask("settings", { rotate: e.target.value === "1" });
 $("level").onchange = e => ask("settings", { level: e.target.value });
 $("modes").onchange = e => ask("settings", { clue: e.target.value.replace("+", ""), sabotage: e.target.value.endsWith("+") });
 fetch("/api/categories").then(r => r.json()).then(list => {
@@ -227,6 +231,8 @@ function renderLobby() {
   const sc = S.score;
   $("lobbyScore").hidden = !(sc.red + sc.blue); $("lobbyScore").firstChild.textContent = scoreText();
   $("lobbyScore").lastElementChild.hidden = !isHost();
+  $("shuffleBtn").hidden = !isHost(); $("shuffleBtn").disabled = S.players.filter(p => p.connected).length < 4;
+  $("series").value = S.settings.series; $("rotate").value = S.settings.rotate ? "1" : "0";
   $("bonus").value = S.settings.bonus; $("level").value = S.settings.level;
   for (const r of $("modes").querySelectorAll("input")) r.checked = r.value === S.settings.clue + (S.settings.sabotage ? "+" : "");
   $("drawTime").value = S.settings.drawTime; $("guessTime").value = S.settings.guessTime;
@@ -236,7 +242,6 @@ function renderLobby() {
 }
 
 /* ---- oyun ---- */
-const scoreText = () => `Skor: Kırmızı ${S.score.red}, Mavi ${S.score.blue}`;
 const cards = Array.from({ length: 25 }, (_, i) => {
   const b = el("button", "card"); b.type = "button";
   b.append(el("span", "word"), el("span", "who"), el("span", "cover"));
@@ -271,7 +276,7 @@ function renderGame() {
     b.className = ["card", spin, c.color || "", c.revealed ? "open" : "", !c.revealed && c.color ? "key" : "", mine ? "mine" : ""].join(" ");
     b.disabled = !guessing || c.revealed;
     b.setAttribute("aria-pressed", mine);
-    b.firstChild.textContent = c.word;
+    b.firstChild.textContent = wordText(c.word);
     b.style.setProperty("--len", Math.max(6, ...c.word.split(" ").map(w => w.length)));
     b.lastChild.textContent = c.word; b.children[1].textContent = marks.map(x => x.name).join(", ");
     const cn = c.color && { red: "kırmızı", blue: "mavi", neutral: "tarafsız", assassin: "suikastçı" }[c.color];
@@ -280,9 +285,9 @@ function renderGame() {
 
   const a = $("actions"); a.replaceChildren();
   if (over) {
-    a.append(el("p", "", scoreText()));
+    a.append(el("p", "", (S.champion ? "Seri bitti. " : "") + scoreText() + "." + (S.next?.length ? ` Sıradaki şefler: ${S.next.join(" ve ")}.` : "")));
     if (S.clues.length) a.append(btn(words() ? "İpuçlarını indir" : "Çizimleri indir", "album"));
-    if (isHost()) a.append(btn("Tekrar oyna", "start", {}, "main"), btn("Lobiye dön", "lobby"));
+    if (isHost()) a.append(btn(S.champion ? "Yeni seri" : S.settings.series > 1 ? "Sıradaki oyun" : "Tekrar oyna", "start", {}, "main"), btn("Lobiye dön", "lobby"));
   } else if (S.held || S.objection) {
     a.append(el("p", "", S.objection ? "İtiraz yanıtlanınca devam edilecek." : ""));
   } else if (guessing) {
@@ -302,7 +307,7 @@ function renderGame() {
   if (drawing && prev.clue !== S.clue.id) { number = S.clue.draft; $("wordInput").value = typed = ""; }
   pad.enabled = drawing && !words() && !S.objection; if (!pad.enabled) pad.stop();
   $("tools").hidden = !drawing; if (drawing) syncSubmit();
-  paintPaper(); renderHistory(); renderSabotage();
+  paintPaper(); renderHistory(); renderSabotage(); renderResults(); maybeCup();
 }
 // Düğme kâğıtta çizgi belirince çıkar; çizgiler durum yayınlamadan geldiği için burada denetlenir
 function syncObject() { const b = $("objectBtn"); if (b) b.hidden = words() ? S.phase !== "guessing" : !Ops.hasInk(drawings[S.clue?.id] || []); }
@@ -323,6 +328,7 @@ function renderTeam(box, t) {
     if (purses[t] !== undefined && z > purses[t]) c.classList.add("gain");
     purses[t] = z; n.append(c);
   } else delete purses[t];
+  const pip = pips(t); if (pip) n.append(pip);
   const ppl = el("div", "people"), spy = S.players.find(p => p.team === t && p.role === "spy");
   const line = el("div", "spy" + (spy && !spy.connected ? " away" : ""));
   line.append(el("small", "", "Şef "), el("span", "", spy ? spy.name : "yok")); ppl.append(line);

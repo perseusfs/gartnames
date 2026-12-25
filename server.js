@@ -42,7 +42,12 @@ app.use((_q, res, next) => {
 });
 // Bağlantı önizlemesi (WhatsApp, Discord) resmin tam adresini ister; alan adı istekten alınır
 const PUBLIC = path.join(__dirname, "public");
-const INDEX = fs.readFileSync(path.join(PUBLIC, "index.html"), "utf8").replace("%BUILD%", BUILD);
+const INDEX = fs.readFileSync(path.join(PUBLIC, "index.html"), "utf8").replace("%BUILD%", BUILD)
+  .replace(/<canvas id="demo"[\s\S]*?<\/div>\n/, own => {
+    // public/img/acilis.png (jpg, webp) varsa açılışta örnek çizim yerine o görünür
+    const file = ["png", "jpg", "jpeg", "webp"].map(x => `acilis.${x}`).find(f => fs.existsSync(path.join(PUBLIC, "img", f)));
+    return file ? `<canvas id="demo" width="1600" height="1000" hidden></canvas>\n      <img src="/img/${file}" alt="">\n` : own;
+  });
 app.get(["/", "/index.html"], (req, res) => {
   const host = /^[\w.:-]+$/.test(req.get("host") || "") ? req.get("host") : "localhost";
   res.set("Cache-Control", "no-cache").type("html").send(INDEX.replaceAll("%ORIGIN%", `${req.protocol === "https" ? "https" : "http"}://${host}`));
@@ -185,6 +190,8 @@ io.on("connection", socket => {
   on("settings", inRoom(d => room.configure(player.id, d)));
   on("start", inRoom(() => room.start(player.id)));
   on("lobby", inRoom(() => room.toLobby(player.id)));
+  on("shuffle", inRoom(() => room.shuffleTeams(player.id)));
+  on("shield", inRoom(({ kind, clue }) => room.raise(player.id, kind, clue)));
   on("score", inRoom(() => room.resetScore(player.id)));
   on("object", inRoom(() => room.object(player.id)));
   on("answer", inRoom(({ accept }) => room.answer(player.id, accept)));
@@ -206,7 +213,8 @@ io.on("connection", socket => {
   }));
 
   on("draw", inRoom(({ id, m }) => {
-    const ok = room.draw(player.id, id, m);
+    const had = room.effect, ok = room.draw(player.id, id, m);
+    if (room.effect !== had) broadcast(room); // aynadan dönen efekt ilk çizgiyle başladı
     if (ok) socket.to(room.code).emit("draw", { id, m });
     else if (ok === false) { // sınır aşıldı: çizenin ekranını sunucuyla eşitle
       socket.emit("drawings", { [id]: room.clue.ops });
