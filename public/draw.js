@@ -23,6 +23,7 @@ class Painter {
   }
   /* Listeye yeni eklenmiş komutu ekrana yansıtır */
   live(ops, m) {
+    if (m.k === "u" && ops.some(o => o.r)) this.src = null; // aradan çıkarılmış olabilir, saklananlar geçersiz
     if (m.k === "u" || m.k === "c") return this.replay(ops);
     const o = ops[ops.length - 1];
     this.op(o, m.k === "m" ? o.p.length - m.p.length : 0);
@@ -33,7 +34,8 @@ class Painter {
     const g = this.g, k = this.k, p = o.p;
     g.strokeStyle = Ops.COLORS[o.c]; g.lineWidth = Ops.SIZES[o.s] * k;
     // Her parça ayrı çizilir: canlı gelen çizgiyle sonradan yeniden çizilen aynı pikselleri verir
-    const seg = (x0, y0, x1, y1) => { g.beginPath(); g.moveTo(x0 * k, y0 * k); g.lineTo(x1 * k, y1 * k); g.stroke(); };
+    const one = (x0, y0, x1, y1) => { g.beginPath(); g.moveTo(x0 * k, y0 * k); g.lineTo(x1 * k, y1 * k); g.stroke(); };
+    const seg = o.y ? (x0, y0, x1, y1) => { one(x0, y0, x1, y1); one(Ops.W - x0, y0, Ops.W - x1, y1); } : one; // simetri
     if (!from) seg(p[0], p[1], p[0] + .01, p[1]);
     for (let i = Math.max(2, from); i < p.length; i += 2) seg(p[i - 2], p[i - 1], p[i], p[i + 1]);
   }
@@ -76,7 +78,7 @@ class Pad {
   constructor(canvas, emit) {
     this.cv = canvas; this.emit = emit; this.enabled = false;
     this.tool = "pen"; this.color = 0; this.size = 1; this.pid = null; this.buf = [];
-    this.fx = new Set(); this.angle = 0; // rakibin sabotajı, sabotage-ui.js ayarlar
+    this.fx = new Set(); this.angle = this.slide = 0; this.rival = false; // rakibin sabotajı, sabotage-ui.js ayarlar
     canvas.addEventListener("pointerdown", e => this.down(e));
     canvas.addEventListener("pointermove", e => this.move(e));
     for (const t of ["pointerup", "pointercancel", "lostpointercapture"]) canvas.addEventListener(t, e => this.up(e));
@@ -85,7 +87,7 @@ class Pad {
   pt(e) {
     // Ölçü kâğıttan alınır: tuval dönüyor olabilir, kâğıt sabittir
     const r = this.cv.parentElement.getBoundingClientRect(), c = Math.cos(this.angle), s = Math.sin(this.angle);
-    const dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2;
+    const dx = e.clientX - r.left - r.width / 2 - this.slide * r.width, dy = e.clientY - r.top - r.height / 2;
     let x = (dx * c + dy * s) / r.width * Ops.W, y = (dy * c - dx * s) / r.height * Ops.H; // merkeze göre
     if (this.fx.has("ters")) { x = -x; y = -y; }
     if (this.fx.has("titrek")) { x += (Math.random() - .5) * 34; y += (Math.random() - .5) * 34; }
@@ -97,31 +99,38 @@ class Pad {
     if (list.length === this.fx.size && list.every(x => this.fx.has(x))) return;
     this.flush(); this.fx = new Set(list); this.split = this.busy;
   }
-  get ink() {
-    if (!this.fx.has("renk")) return this.color;
-    let c; do c = Math.floor(Math.random() * Ops.COLORS.length); while (c === 2 || c === this.color);
-    return c;
+  /* Yarım kâğıt: kapalı tarafta kalem işlemez */
+  covered(e) {
+    if (!this.fx.has("yarim")) return false;
+    const r = this.cv.parentElement.getBoundingClientRect();
+    return (e.clientX < r.left + r.width / 2) === (this.half === "left");
   }
+  // "Kalem silgi oldu": kalem siler, silgi çizer
+  get erasing() { return !this.rival &&  (this.tool === "eraser") !== this.fx.has("silgi"); }
+  // Tek renk: rakip ne bıraktıysa o
+  get ink() { return this.rival ? 0 : this.fx.has("tekrenk") ? this.only : this.color; }
   begin(p) {
     this.lastPt = p; this.run = 0; this.split = false;
-    this.emit({ k: "b", c: this.tool === "eraser" ? 2 : this.ink, s: this.fx.has("dev") ? Ops.SIZES.length - 1 : this.size, p });
+    this.emit({ k: "b", c: this.erasing ? 2 : this.ink, s: this.rival ? 2 : this.fx.has("dev") ? Ops.SIZES.length - 1 : this.size, p, ...(this.fx.has("titrek") && { j: 1 }), ...(this.fx.has("simetri") && { y: 1 }) });
   }
   down(e) {
     if (!this.enabled || this.busy || e.button) return;
     e.preventDefault();
-    const p = this.pt(e);
-    if (this.tool === "fill") {
+    const p = this.pt(e), hidden = this.covered(e);
+    if (this.tool === "fill" && !this.rival) {
+      if (hidden) return;
       return this.emit({ k: "f", c: this.ink, p: [Math.min(Ops.W - 1, Math.max(0, p[0])), Math.min(Ops.H - 1, Math.max(0, p[1]))] });
     }
     this.pid = e.pointerId;
     this.cv.setPointerCapture(e.pointerId);
-    this.begin(p);
+    if (hidden) this.split = true; else this.begin(p); // kapalı tarafta başladıysa açık tarafa geçince çizer
     this.timer = setInterval(() => this.flush(), 40);
   }
   move(e) {
     if (e.pointerId !== this.pid) return;
     const list = e.getCoalescedEvents?.() || [];
     for (const c of list.length ? list : [e]) {
+      if (this.covered(c)) { if (!this.split) { this.flush(); this.split = true; } continue; }
       const p = this.pt(c);
       if (this.split) { this.begin(p); continue; }
       const step = Math.abs(p[0] - this.lastPt[0]) + Math.abs(p[1] - this.lastPt[1]);

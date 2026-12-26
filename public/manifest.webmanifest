@@ -1,12 +1,12 @@
 {
   "name": "Gartnames",
   "short_name": "Gartnames",
-  "description": "İki takım, 25 kelime, çizilerek verilen ipuçları. Tarayıcıda oynanır, üyelik gerekmez.",
+  "description": "İki takım, çizilerek verilen ipuçları, bol sabotaj. Tarayıcıda oynanır, üyelik gerekmez.",
   "lang": "tr",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#3b2a55",
-  "theme_color": "#3b2a55",
+  "background_color": "#12382f",
+  "theme_color": "#12382f",
   "icons": [
     {
       "src": "/img/simge-192.png",

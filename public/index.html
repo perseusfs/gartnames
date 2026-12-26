@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Gartnames</title>
-  <meta name="description" content="İki takım, 25 kelime, çizilerek verilen ipuçları. Tarayıcıda oynanır, üyelik gerekmez.">
+  <meta name="description" content="İki takım, çizilerek verilen ipuçları, bol sabotaj. Tarayıcıda oynanır, üyelik gerekmez.">
   <meta name="build" content="%BUILD%">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Gartnames">
   <meta property="og:title" content="Gartnames: çiz, takımın bulsun">
-  <meta property="og:description" content="İki takım, 25 kelime, çizilerek verilen ipuçları. Tarayıcıda oynanır, üyelik gerekmez.">
+  <meta property="og:description" content="İki takım, çizilerek verilen ipuçları, bol sabotaj. Tarayıcıda oynanır, üyelik gerekmez.">
   <meta property="og:image" content="%ORIGIN%/img/onizleme.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -17,8 +17,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/img/simge-180.png">
-  <meta name="theme-color" content="#3b2a55">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%233b2a55'/><path d='M7 21c4-12 7-12 8-5s4 6 10-6' fill='none' stroke='%23ffc93c' stroke-width='4' stroke-linecap='round'/></svg>">
+  <meta name="theme-color" content="#12382f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2312382f'/><rect x='22' y='14' width='56' height='72' rx='9' fill='%23f1f3ee'/><path d='M33 62c6-28 14-28 17-10s8 9 18-17' fill='none' stroke='%23b5322f' stroke-width='9' stroke-linecap='round'/></svg>">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body data-table="none">
@@ -29,7 +29,7 @@
     </div>
     <form id="entry" class="entry">
       <h1>Gartnames</h1>
-      <p>Şef çizer, takımı doğru kartları bulur. Harf ve rakam çizmek yasak.</p>
+      <p>Şef ipucunu çizer ya da yazar, takımı doğru kartları bulur. Rakip de boş durmaz.</p>
       <label for="name">Adın</label>
       <input id="name" maxlength="16" autocomplete="nickname" required>
       <div id="joinBox">
@@ -46,39 +46,52 @@
 
   <main id="lobby" class="lobby" hidden>
     <header class="lobby-head">
-      <div><h1>Oda <span id="lobbyCode"></span> <button type="button" class="btn tiny" id="hideBtn" data-act="hide"></button></h1><p id="lobbyHint"></p></div>
-      <button class="btn" data-act="invite">Davet bağlantısını kopyala</button>
+      <h1>Gartnames</h1>
+      <p class="code-line">Oda <b id="lobbyCode"></b> <button type="button" class="link" id="hideBtn" data-act="hide"></button></p>
       <button class="btn quiet" data-act="help">Nasıl oynanır?</button>
       <button class="btn quiet" data-act="leave">Odadan çık</button>
+      <button class="btn" data-act="invite"><i data-ic="copy"></i>Davet bağlantısını kopyala</button>
     </header>
-    <div id="lobbyTeams" class="lobby-teams"></div>
-    <button type="button" class="btn" id="shuffleBtn" data-act="shuffle">🔀 Takımları karıştır</button>
-    <p id="lobbyScore" class="score-line"><span></span> <button type="button" class="link" data-act="score">Skoru sıfırla</button></p>
-    <p id="lobbyIdle" class="idle"></p>
-    <section class="settings">
-      <fieldset id="settings">
-        <h2 id="modeTitle">Oyun modu</h2>
-        <div class="modes" id="modes" role="radiogroup" aria-labelledby="modeTitle">
-          <label class="mode"><input type="radio" name="mode" value="draw"><span><b>✏️ Çizim</b>Şef ipucunu çizer.</span></label>
-          <label class="mode"><input type="radio" name="mode" value="draw+"><span><b>🙃 Sabotajlı çizim</b>Çizerken kalemi bozulur, düşünürken ses atılır.</span></label>
-          <label class="mode"><input type="radio" name="mode" value="word"><span><b>💬 Klasik</b>Şef tek kelime ve bir sayı yazar.</span></label>
-          <label class="mode"><input type="radio" name="mode" value="word+"><span><b>🌫️ Sabotajlı klasik</b>Yazarken tahtası karışır, düşünürken ses atılır.</span></label>
-        </div>
-        <div class="times">
-          <label>Kaç oyunluk seri? <select id="series"><option value="1">Tek oyun</option><option value="3">3 oyun, 2 alan kazanır</option><option value="5">5 oyun, 3 alan kazanır</option><option value="7">7 oyun, 4 alan kazanır</option></select></label>
-          <label>Şef <select id="rotate"><option value="1">Her oyunda değişsin</option><option value="0">Aynı kalsın</option></select></label>
-          <label>İpucu süresi <select id="drawTime"></select></label>
-          <label>Tahmin süresi <select id="guessTime"></select></label>
-          <label>Doğru kart ödülü <select id="bonus"></select></label>
-          <label>Kelime zorluğu <select id="level"><option value="easy">Kolay, somut kelimeler</option><option value="mixed">Karışık</option><option value="hard">Zor, soyut kelimeler</option></select></label>
-        </div>
-        <div class="cats-head"><h2>Kelimeler</h2><span id="poolSize"></span><button type="button" class="link" id="catsAll">Hepsini seç</button><button type="button" class="link" id="catsNone">Hiçbirini seçme</button></div>
-        <div id="cats" class="cats"></div>
-        <label for="custom">Kendi kelimeleriniz (virgülle ya da alt alta)</label>
-        <textarea id="custom" rows="2" maxlength="12000" placeholder="halı saha, kanka, vapur çayı"></textarea>
+    <div class="lobby-grid">
+      <div class="lobby-left">
+        <div id="lobbyTeams" class="lobby-teams"></div>
+        <p id="lobbyIdle" class="idle"></p>
+        <p id="lobbyScore" class="score-line"><span></span> <button type="button" class="link" data-act="score">Skoru sıfırla</button></p>
+        <section id="chaosNote" class="chaos-note" hidden><h2>Kaos'ta herkese bir rol çıkar</h2><ul id="roleList" class="role-list"></ul></section>
+      </div>
+      <fieldset id="settings" class="settings">
+        <section class="box">
+          <h2 id="modeTitle">Oyun modu</h2>
+          <div class="seg wide" role="radiogroup" aria-label="İpucu türü" id="clueSeg">
+            <label><input type="radio" name="clue" value="draw"><span><i data-ic="pencil"></i>Çizimli</span></label><label><input type="radio" name="clue" value="word"><span><i data-ic="word"></i>Kelimeli</span></label>
+          </div>
+          <div class="tiers" role="radiogroup" aria-labelledby="modeTitle" id="tiers">
+            <label><input type="radio" name="tier" value="plain"><span><b>Sade</b>25 kart. Bildiğiniz oyun.</span></label>
+            <label><input type="radio" name="tier" value="sab"><span><b>Sabotajlı</b>25 kart. Rakibin ekranını boz.</span></label>
+            <label><input type="radio" name="tier" value="chaos"><span><b>Kaos</b>36 kart. Sabotaj, bomba ve roller.</span></label>
+          </div>
+        </section>
+        <section class="box rows">
+          <div class="set"><span>İpucu süresi</span><div class="seg" role="radiogroup" data-set="drawTime"><label><input type="radio" name="drawTime" value="60"><span>60</span></label><label><input type="radio" name="drawTime" value="90"><span>90</span></label><label><input type="radio" name="drawTime" value="120"><span>120</span></label><label><input type="radio" name="drawTime" value="180"><span>180</span></label><label><input type="radio" name="drawTime" value="0"><span>∞</span></label></div></div>
+          <div class="set" id="inkRow"><span>Mürekkep</span><div class="seg" role="radiogroup" data-set="ink"><label><input type="radio" name="ink" value="az"><span>Az</span></label><label><input type="radio" name="ink" value="normal"><span>Normal</span></label><label><input type="radio" name="ink" value="sinirsiz"><span>Sınırsız</span></label></div></div>
+          <div class="set"><span>Seri</span><div class="seg" role="radiogroup" data-set="series"><label><input type="radio" name="series" value="1"><span>1</span></label><label><input type="radio" name="series" value="3"><span>3</span></label><label><input type="radio" name="series" value="5"><span>5</span></label><label><input type="radio" name="series" value="7"><span>7</span></label></div></div>
+          <details class="more" id="more"><summary>Kelimeler ve diğer ayarlar</summary>
+            <div class="times">
+              <label>Şef <select id="rotate"><option value="1">Her oyunda değişsin</option><option value="0">Aynı kalsın</option></select></label>
+              <label>Tahmin süresi <select id="guessTime"></select></label>
+              <label>Doğru kart ödülü <select id="bonus"></select></label>
+              <label>Kelime zorluğu <select id="level"><option value="easy">Kolay, somut kelimeler</option><option value="mixed">Karışık</option><option value="hard">Zor, soyut kelimeler</option></select></label>
+            </div>
+            <div class="cats-head"><h3>Kelimeler</h3><button type="button" class="link" id="catsAll">Hepsini seç</button><button type="button" class="link" id="catsNone">Hiçbirini seçme</button></div>
+            <div id="cats" class="cats"></div>
+            <label for="custom">Kendi kelimeleriniz (virgülle ya da alt alta)</label>
+            <textarea id="custom" rows="2" maxlength="12000" placeholder="halı saha, kanka, vapur çayı"></textarea>
+          </details>
+          <span id="poolSize"></span>
+        </section>
       </fieldset>
-      <button class="btn main big" id="startBtn" data-act="start">Oyunu başlat</button>
-    </section>
+    </div>
+    <footer class="lobby-foot"><p id="lobbyHint"></p><button type="button" class="btn" id="shuffleBtn" data-act="shuffle">Takımları karıştır</button><button class="btn main big" id="startBtn" data-act="start">Oyunu başlat</button></footer>
   </main>
 
   <main id="game" class="game" hidden>
@@ -96,8 +109,9 @@
       </details>
     </header>
     <section class="board-side">
-      <div class="board-wrap" id="boardWrap"><div id="board" class="board"></div><div id="noises" class="noises" aria-hidden="true"></div>
+      <div class="board-wrap" id="boardWrap"><div id="board" class="board"></div>
       <div id="pauseCover" class="pause-cover" hidden><strong>Oyun durdu</strong><button type="button" class="btn main" id="pauseGo" data-act="pause">Devam et</button></div>
+        <div id="herdBoard" class="herd" aria-hidden="true"></div>
         <svg id="catBoard" class="cat-walk" viewBox="0 0 220 150" aria-hidden="true">
           <g fill="none" stroke="#1b1b2f" stroke-linecap="round" stroke-width="13"><path class="tail" d="M42 72C8 66 4 34 22 12" stroke-width="11"/><path class="leg a" d="M62 96v44"/><path class="leg b" d="M80 98v42"/><path class="leg b" d="M136 98v42"/><path class="leg a" d="M154 94v46"/></g>
           <ellipse cx="104" cy="80" rx="68" ry="31" fill="#1b1b2f"/><circle cx="172" cy="54" r="29" fill="#1b1b2f"/><path d="M148 40l3-31 21 18zM176 26l21-17 2 32z" fill="#1b1b2f"/>
@@ -109,11 +123,14 @@
     <section class="draw-side">
       <div class="paper" id="paper">
         <canvas id="canvas" width="1600" height="1000"></canvas>
+        <canvas id="mosaic" class="mosaic" aria-hidden="true" hidden></canvas>
         <svg id="cat" class="cat-walk" viewBox="0 0 220 150" aria-hidden="true">
           <g fill="none" stroke="#1b1b2f" stroke-linecap="round" stroke-width="13"><path class="tail" d="M42 72C8 66 4 34 22 12" stroke-width="11"/><path class="leg a" d="M62 96v44"/><path class="leg b" d="M80 98v42"/><path class="leg b" d="M136 98v42"/><path class="leg a" d="M154 94v46"/></g>
           <ellipse cx="104" cy="80" rx="68" ry="31" fill="#1b1b2f"/><circle cx="172" cy="54" r="29" fill="#1b1b2f"/><path d="M148 40l3-31 21 18zM176 26l21-17 2 32z" fill="#1b1b2f"/>
           <circle cx="166" cy="52" r="6" fill="#ffc93c"/><circle cx="186" cy="52" r="6" fill="#ffc93c"/><path d="M166 48v8M186 48v8" stroke="#1b1b2f" stroke-width="2.500"/><path d="M173 63h7l-3.500 4z" fill="#ff8fc0"/>
         </svg>
+        <div id="herdPaper" class="herd" aria-hidden="true"></div>
+        <div id="half" class="half" hidden>Bu taraf kapalı</div>
         <div id="sabTag" class="sab-tag" role="status" hidden></div>
         <div id="number" class="number" hidden></div>
         <input id="wordInput" class="word-input" maxlength="24" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Tek kelime yaz" aria-label="İpucu kelimesi" hidden>
@@ -123,6 +140,8 @@
       </div>
       <section id="results" class="results" aria-label="İstatistikler" hidden></section>
       <div id="tools" class="tools" hidden></div>
+      <div id="tabs" class="tabs" hidden><button type="button" data-tab="sab">Sabotaj</button><button type="button" data-tab="board">Tahta</button></div>
+      <section id="perk" class="perk" aria-label="Rolün" hidden></section>
       <section id="sabPanel" class="sab-panel" aria-label="Sabotaj" hidden></section>
       <div id="history" class="history"></div>
     </section>
@@ -141,28 +160,36 @@
     <p>En az dört kişi gerekir. Her takımda bir şef vardır, kalanlar ajandır. Kendi kartlarının hepsini önce açan takım kazanır.</p>
     <h3>Şefsen</h3>
     <p>Kartların renklerini yalnızca şefler görür. Takımının birkaç kartını birden anlatan bir ipucu ver, kaç kart olduğunu seç ve gönder.</p>
-    <p><b>+N:</b> Takımın önceki ipuçlarından bilemediği kartlar varsa ekle. "Hayvan 3 +2", bu ipucundan 3, eskilerden 2 kart demek; tahmin hakkı da o kadar artar.</p>
-    <p><b>Çizim modunda</b> ipucunu çizersin; harf ve rakam çizmek yasak. <b>Klasik modda</b> tek kelime yazarsın; tahtada duran kelimeler ve ekli halleri yasak.</p>
+    <p><b>Çizimli modda</b> ipucunu çizersin, harf ve rakam yasak. Mürekkebin sınırlıdır: geri alınca geri gelir, silgiyle silince gelmez. <b>Kelimeli modda</b> tek kelime yazarsın, tahtada duran kelimeler ve ekli halleri yasak.</p>
+    <p><b>+N:</b> Takımın önceki ipuçlarından bilemediği kartlar varsa ekle. "Hayvan 3 +2", bu ipucundan 3, eskilerden 2 kart demek.</p>
     <h3>Ajansan</h3>
-    <p>İpucuna bakıp istediğin kadar kart işaretle, takımın da görür. Emin olunca kartın köşesindeki <b>✓</b> ile aç. Söylenen sayıdan bir fazla kart açabilirsin. En az bir kart açtıktan sonra tahmini bitirebilirsin.</p>
+    <p>İstediğin kadar kart işaretle, takımın da görür. Emin olunca kartın köşesindeki <b>✓</b> ile aç. Söylenen sayıdan bir fazla kart açabilirsin.</p>
     <ul class="legend">
       <li><i class="chip mine"></i>Kendi rengin: devam et, süre de eklenir.</li>
       <li><i class="chip neutral"></i>Tarafsız: sıra rakibe geçer.</li>
       <li><i class="chip rival"></i>Rakibin rengi: kart ona yazılır, sıra geçer.</li>
-      <li><i class="chip assassin"></i>Suikastçı: oyunu hemen kaybedersin.</li>
+      <li><i class="chip assassin"></i>Siyah: oyunu hemen kaybedersin.</li>
     </ul>
-    <h3>Sabotaj</h3>
-    <p>Yalnızca sabotajlı modlarda var. Rakip şef ipucunu hazırlarken kalemini ya da tahtasını boz. Efektler takımın ortak kasasındaki ⚡ puanla atılır, ipucu başına kişi başı bir efekt. ∞ işaretli efektler 3 puandır ve o aşama bitene kadar sürer, diğerleri 12 saniyede geçer. Rakip ajanlar düşünürken de ekranlarını bozabilirsin; ses atmak bedava, her birinizin üç hakkı var.</p>
-    <p><b>Kalkan ve ayna:</b> Sıra sizdeyken kasadan ödeyip önlem alabilirsiniz. 🛡️ Kalkan gelecek ilk sabotajı boşa düşürür, 🪞 ayna rakibin sıradaki turuna geri yollar. Rakip kurduğunuzu görmez. O ipucunda sabotaj gelmezse puan yanar.</p>
-    <p><b>⚡ nasıl kazanılır?</b> Kendi kartını açınca +1, ipucundaki sayının tamamını bilince +1 daha, rakip yanlış kart açınca +1, tura en az üç kart geride başlayınca +1. Kasa en çok 6 tutar. ⏱️ Süreyi sil 5 puana rakip şefin kalan süresini 5 saniyeye indirir, 🧊 Şefi dondur 6 puana onu 10 saniye kilitler.</p>
-    <h3>Seri</h3>
-    <p>Oda sahibi 1, 3, 5 ya da 7 oyunluk seri seçer. Yarıdan fazlasını alan takım kupayı kaldırır.</p>
-    <h3>İtiraz</h3>
-    <p>Rakip şef kurala aykırı bir ipucu görürse itiraz edebilir. İpucunu veren şef kabul ederse sıra geçer.</p>
+    <h3>Sabotajlı ve Kaos modları</h3>
+    <p><b>Kasa:</b> Doğru kart +1, ipucundaki sayının tamamını bilmek +1, rakibin yanlış kartı +1, tura üç kart geride başlamak +1. Kasa en çok 8 tutar.</p>
+    <p><b>Sabotaj:</b> Sıra rakipteyken her ipucunda sana rastgele 6 sabotaj çıkar, birini atarsın. Kalıcı olanlar o aşama bitene kadar sürer. 6 ve 7 puanlıklar hep açıktır.</p>
+    <p><b>Kalkan ve ayna:</b> Sıra sizdeyken alırsınız, rakip görmez. Kalkan ilk sabotajı boşa düşürür, ayna rakibe geri yollar. Sabotaj gelmezse puan yanar.</p>
+    <div id="helpSab" class="help-list"></div>
+    <h3>Yalnızca Kaos'ta</h3>
+    <p><b>Bomba, 4 puan:</b> Sırasını bekleyen şef, tarafsız bir karta gizlice koyar. Kim açarsa sonraki ipucu sırasını kaybeder, kendi takımı da olabilir.</p>
+    <p><b>Can yeleği, 8 puan, bir kez:</b> Siyah kart açılınca oyun bitmez, yalnızca sıra geçer. Önceden alınmalıdır.</p>
+    <p><b>Takas, 4 puan, bir kez:</b> Sırası gelen şef, bir kartını tarafsız bir kartla değiştirir.</p>
+    <p><b>Riskli tahmin:</b> Sayı bittikten sonraki ek kart doğruysa size 2 puan, yanlışsa rakibe 2 puan.</p>
+    <p><b>Roller:</b> Oyun başında herkese biri çıkar, herkes görür, oyunda bir kez kullanılır.</p>
+    <div id="helpRoles" class="help-list"></div>
+    <h3>Seri ve itiraz</h3>
+    <p>Oda sahibi 1, 3, 5 ya da 7 oyunluk seri seçer, yarıdan fazlasını alan kupayı kaldırır. Rakip şef kurala aykırı bir ipucu görürse itiraz edebilir; ipucunu veren şef kabul ederse sıra geçer.</p>
     <p class="fine">0 "bu ipucu bizim kartlarımızla ilgili değil", ∞ "önceki ipuçlarına da bakın" demektir. İkisinde de tahmin sınırsızdır.</p>
     <p class="fine">Üyelik ve reklam yok. Adın ve odan kendi tarayıcında saklanır; çizimler oda kapanınca sunucudan silinir.</p>
     <form method="dialog"><button class="btn">Kapat</button></form>
   </dialog>
+  <div id="noises" class="noises" aria-hidden="true"></div>
+  <div id="perkCard" class="perk-card" role="status" hidden></div>
   <div id="banner" class="banner" aria-hidden="true"></div>
   <div id="toast" class="toast" role="alert" hidden></div>
   <div id="offline" class="offline" hidden>Bağlantı koptu, yeniden bağlanılıyor…</div>
@@ -172,6 +199,8 @@
   <script src="/draw.js"></script>
   <script src="/fx.js"></script>
   <script src="/sabotage.js"></script>
+  <script src="/roles.js"></script>
+  <script src="/icons.js"></script>
   <script src="/app.js"></script>
   <script src="/results.js"></script>
   <script src="/sabotage-ui.js"></script>

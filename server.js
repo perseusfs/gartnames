@@ -140,7 +140,10 @@ io.on("connection", socket => {
   /* Çizim birden kesilince (durdurma, itiraz, dondurma) yolda kalan çizgiler atılır; herkes aynı kâğıdı görsün */
   function syncPaper() {
     const r = room, c = r.clue;
-    if (c && !r.words && !r.missing.has(c.id)) setImmediate(() => io.to(r.code).emit("drawings", { [c.id]: c.ops }));
+    if (c && !r.words && !r.missing.has(c.id)) setImmediate(() => {
+      // drawn: bu oyuncudan işlenen son çizgi komutu. Tarayıcı, sonrasını kopyanın üstüne yeniden ekler.
+      for (const p of r.players.values()) if (p.socketId) io.to(p.socketId).emit("drawings", { [c.id]: c.ops }, p.drawn || 0);
+    });
   }
   const inRoom = fn => d => { if (!room || !player) throw new Rule("Odadan düştün, sayfayı yenile."); return fn(d); };
 
@@ -153,7 +156,7 @@ io.on("connection", socket => {
     }
     room = r; player = p;
     clearTimeout(p.goneTimer); clearTimeout(r.ttl);
-    p.socketId = socket.id; p.connected = true;
+    p.socketId = socket.id; p.connected = true; p.drawn = 0;
     socket.join(r.code);
     const host = r.players.get(r.hostId);
     if (!host || (!host.connected && Date.now() - host.goneAt > HOST_GRACE)) r.passHost();
@@ -218,7 +221,11 @@ io.on("connection", socket => {
   on("score", inRoom(() => room.resetScore(player.id)));
   on("object", inRoom(() => { room.object(player.id); syncPaper(); }));
   on("answer", inRoom(({ accept }) => room.answer(player.id, accept)));
-  on("sabotage", inRoom(({ type, clue }) => { room.sabotage(player.id, type, clue); if (room.frozen) syncPaper(); }));
+  on("sabotage", inRoom(({ type, clue, at }) => { room.sabotage(player.id, type, clue, at); if (room.phase === "drawing") syncPaper(); }));
+  on("bomb", inRoom(({ card, clue }) => room.bomb(player.id, card, clue)));
+  on("vest", inRoom(({ clue }) => room.vest(player.id, clue)));
+  on("swap", inRoom(({ mine, neutral, clue }) => room.swap(player.id, mine, neutral, clue)));
+  on("perk", inRoom(({ card, clue }) => room.perk(player.id, clue, card)));
   on("noise", inRoom(({ type, clue }) => {
     const n = room.noise(player.id, type, clue);
     io.to(room.code).emit("noise", { type: n.type, by: n.by });
@@ -237,12 +244,13 @@ io.on("connection", socket => {
     if (s) { s.emit("bye", "Oda sahibi seni odadan çıkardı."); s.disconnect(true); }
   }));
 
-  on("draw", inRoom(({ id, m }) => {
+  on("draw", inRoom(({ id, m, n }) => {
+    if (Number.isInteger(n)) player.drawn = n;
     const had = room.effect, hadEnd = room.clue?.endless, ok = room.draw(player.id, id, m);
-    if (room.effect !== had || room.clue?.endless !== hadEnd) broadcast(room); // aynadan dönen efekt ilk çizgiyle başladı
+    if (room.effect !== had || room.clue?.endless !== hadEnd) { broadcast(room); syncPaper(); } // aynadan dönen efekt ilk çizgiyle başladı
     if (ok) socket.to(room.code).emit("draw", { id, m });
-    else if (ok === false) { // sınır aşıldı: çizenin ekranını sunucuyla eşitle
-      socket.emit("drawings", { [id]: room.clue.ops });
+    else if (id === room.clue?.id && !room.words) { // geç kaldı, mürekkep bitti ya da sınır aşıldı: çizenin ekranını sunucuyla eşitle
+      socket.emit("drawings", { [id]: room.clue.ops }, player.drawn || 0);
     }
   }), true);
   on("number", inRoom(({ n, plus }) => room.setDraft(player.id, n, plus)), true);

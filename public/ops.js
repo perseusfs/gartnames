@@ -22,7 +22,11 @@
      b: çizgi başlat, m: çizgiyi sürdür, f: doldur, c: temizle, u: geri al */
   function apply(ops, m) {
     if (!m || typeof m !== "object") return false;
-    if (m.k === "u") { return ops.length ? (ops.pop(), true) : false; }
+    if (m.k === "u") { // rakibin çizdikleri geri alınmaz
+      let i = ops.length - 1;
+      while (i >= 0 && ops[i].r) i--;
+      return i >= 0 ? (ops.splice(i, 1), true) : false;
+    }
     if (m.k === "m") {
       const last = ops[ops.length - 1];
       if (!last || last.k !== "s" || !validPoints(m.p, LIMITS.chunk)) return false;
@@ -35,7 +39,7 @@
     if (!int(m.c, COLORS.length) || !validPoints(m.p, 2)) return false;
     if (m.k === "b") {
       if (!int(m.s, SIZES.length)) return false;
-      ops.push({ k: "s", c: m.c, s: m.s, p: [m.p[0], m.p[1]] });
+      ops.push({ k: "s", c: m.c, s: m.s, p: [m.p[0], m.p[1]], ...flags(m) });
       return true;
     }
     if (m.k === "f") {
@@ -52,9 +56,31 @@
     for (const o of list) {
       if (!o || typeof o !== "object") return null;
       if (o.k !== "s") { if (!apply(out, o.k === "f" ? { k: "f", c: o.c, p: o.p } : { k: o.k === "c" ? "c" : "?" })) return null; continue; }
-      if (!Array.isArray(o.p) || !apply(out, { k: "b", c: o.c, s: o.s, p: o.p.slice(0, 2) })) return null;
+      if (!Array.isArray(o.p) || !apply(out, { k: "b", c: o.c, s: o.s, p: o.p.slice(0, 2), ...flags(o) })) return null;
       for (let i = 2; i < o.p.length; i += LIMITS.chunk) if (!apply(out, { k: "m", p: o.p.slice(i, i + LIMITS.chunk) })) return null;
     }
+    return out;
+  }
+  /* r: rakibin çizdiği, j: titreyen elle, y: aynasıyla birlikte */
+  const flags = m => ({ ...(m.r && { r: 1 }), ...(m.j && { j: 1 }), ...(m.y && { y: 1 }) });
+  /* ---- mürekkep ---- çizginin uzunluğu kadar harcanır. Beyaz ve rakibin çizdiği bedava, geri alınca geri gelir. */
+  const INK = { az: 2800, normal: 4500, sinirsiz: 0 };
+  function cost(o) {
+    if (o.r || o.c === 2 || o.k === "c") return 0;
+    if (o.k === "f") return 200;
+    let n = 0;
+    for (let i = 2; i < o.p.length; i += 2) n += Math.hypot(o.p[i] - o.p[i - 2], o.p[i + 1] - o.p[i - 1]);
+    return 12 + n * (o.j ? .35 : 1);
+  }
+  const inkUsed = ops => ops.reduce((n, o) => n + cost(o), 0);
+  /* Kalan mürekkep. lost: dökülen (doldurulduysa eksi) */
+  const inkLeft = (ops, limit, lost = 0) => (limit ? Math.max(0, Math.min(limit, limit - lost - inkUsed(ops))) : Infinity);
+  /* Leke: birkaç kalın noktadan oluşur */
+  function splat(x, y, rnd = Math.random) {
+    const near = (v, max, r) => Math.max(0, Math.min(max, Math.round(v + (rnd() - .5) * r))), out = [], p = [x, y];
+    for (let i = 0; i < 9; i++) p.push(near(x, W, 78), near(y, H, 78));
+    out.push({ k: "s", c: 0, s: 3, p, r: 1 });
+    for (let i = 0; i < 4; i++) out.push({ k: "s", c: 0, s: 2, p: [near(x, W, 230), near(y, H, 200)], r: 1 });
     return out;
   }
   function coords(ops) { let n = 0; for (const o of ops) if (o.p) n += o.p.length; return n; }
@@ -64,6 +90,6 @@
     while (i > 0 && ops[i - 1].k !== "c") i--;
     return ops.slice(i);
   }
-  const hasInk = ops => visible(ops).some(o => COLORS[o.c] !== "#ffffff");
-  return { W, H, COLORS, SIZES, LIMITS, apply, rebuild, visible, hasInk };
+  const hasInk = ops => visible(ops).some(o => !o.r && o.k !== "c" && COLORS[o.c] !== "#ffffff");
+  return { W, H, COLORS, SIZES, LIMITS, INK, apply, rebuild, visible, hasInk, inkUsed, inkLeft, splat };
 });
