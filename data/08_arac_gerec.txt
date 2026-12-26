@@ -1,7 +1,6 @@
 çekiç
 tornavida
 pense
-anahtar
 testere
 matkap
 mengene
@@ -12,7 +11,6 @@ tırmık
 tırpan
 orak
 makas
-bıçak
 cetvel
 pergel
 kalem
@@ -35,5 +33,108 @@ lokma
 rulet
 su terazisi
 el arabası
-kova
 hortum
+balyoz
+kereste
+pompa
+tokmak
+zımba
+örs
+termometre
+dürbün
+çakı
+kazma
+çapa
+bahçe makası
+bahçe hortumu
+fıskiye
+çim biçme makinesi
+el feneri
+fener
+meşale
+gaz lambası
+çakmak taşı
+maşrapa
+zincir
+asma kilit
+kanca
+çengel
+makara
+yay
+koli bandı
+bant
+yapıştırıcı
+silikon
+tutkal
+boya rulosu
+sprey boya
+duvar boyası
+çimento
+beton
+tuğla
+kum torbası
+su pompası
+boru
+boru anahtarı
+ingiliz anahtarı
+yıldız tornavida
+elektrikli matkap
+matkap ucu
+kaynak makinesi
+kaynak maskesi
+baret
+iş eldiveni
+şerit metre
+metre
+terazi
+tartı
+baskül
+kronometre
+kum saati
+güneş saati
+büyüteç
+maket bıçağı
+jilet
+ustura
+neşter
+satır
+zımba teli
+ataç
+raptiye
+toplu iğne
+çengelli iğne
+kıl testere
+motorlu testere
+daire testere
+kriko
+dişli
+çark
+akü
+jeneratör
+elektrik kablosu
+alarm
+duman dedektörü
+yangın tüpü
+yangın merdiveni
+ilk yardım çantası
+olta
+olta iğnesi
+balık ağı
+zıpkın
+kapan
+tuzak
+ok
+kamp ateşi
+çadır kazığı
+uyku tulumu
+termos bardak
+portatif sandalye
+şemsiye kılıfı
+el pompası
+bisiklet pompası
+tamir çantası
+mıknatıs
+dikiş iğnesi
+boya fırçası
+tebeşir tozu
+şablon

@@ -298,3 +298,1322 @@ helva
 kadayıf
 erişte
 sütlaç
+akademisyen
+aktar
+emlakçı
+komi
+komiser
+psikolog
+sekreter
+sigortacı
+stajyer
+terapist
+vale
+dekoratör
+çevirmen
+büyükelçi
+diplomat
+müdür
+memur
+muhtar
+vali
+kaymakam
+bakan
+milletvekili
+senatör
+misyoner
+doçent
+asistan
+araştırmacı
+arkeolog
+ekonomist
+filozof
+tarihçi
+eleştirmen
+tefeci
+girişimci
+yatırımcı
+borsacı
+müteahhit
+yazılımcı
+programcı
+fenomen
+influencer
+mirasyedi
+tercüman
+müfettiş
+danışman
+menajer
+evcil hayvan
+vahşi hayvan
+yırtıcı
+memeli
+sürüngen
+kemirgen
+kış uykusu
+kuluçka
+kamuflaj
+besin zinciri
+içgüdü
+hasat
+sulama
+tarım
+yulaf
+çavdar
+çeltik
+keten
+anason
+kimyon
+safran
+zerdeçal
+vanilya
+un
+maya
+baharat
+fast food
+tatlı krizi
+açık büfe
+kafein
+gazlı içecek
+oda kokusu
+internet
+parola
+yedekleme
+şifreleme
+antivirüs
+web sitesi
+ana sayfa
+arama geçmişi
+sosyal medya
+meme
+yapay zeka
+sanal gerçeklik
+bulut depolama
+güncelleme
+hacker
+siber saldırı
+şifre sıfırlama
+kullanıcı adı
+çevrimiçi
+çevrimdışı
+bağlantı hatası
+uygulama
+e-devlet
+hesap silme
+spam
+trol
+espor
+mola
+nakliye
+rota
+türbülans
+araç kiralama
+uçak rötarı
+hız sınırı
+ilk uçuş
+metropol
+belediye
+konsolosluk
+sağlık ocağı
+kültür merkezi
+kasaba
+başkent
+site
+danışma
+erozyon
+kuraklık
+lodos
+poyraz
+meltem
+ekosistem
+öğle
+nem
+bozkır
+savana
+bahar
+ilkbahar
+sonbahar
+mevsim
+cemre
+iklim
+iklim değişikliği
+küresel ısınma
+sera etkisi
+hava kirliliği
+çevre kirliliği
+kuzey
+güney
+doğu
+batı
+ülke
+nüfus
+deniz seviyesi
+maden
+bakır
+granit
+kireç
+kil
+milli park
+aikido
+beraberlik
+deplasman
+hamle
+kondisyon
+ofsayt
+rövanş
+sprint
+egzersiz
+fitness
+blöf
+şans oyunu
+uzatma dakikaları
+teknik direktör
+milli takım
+süper lig
+transfer
+rekor
+sezon
+averaj
+doping
+basınç
+buharlaşma
+desibel
+plastik
+ısı
+ışık hızı
+ses hızı
+ağırlık
+hacim
+hız
+kuvvet
+enerji tasarrufu
+nükleer enerji
+radyasyon
+periyodik tablo
+hidrojen
+oksijen
+asit
+deney
+buluş
+icat
+mucit
+görelilik
+kuantum
+büyük patlama
+evren
+boşluk
+klonlama
+gen
+evrim teorisi
+kan grubu
+mikrop
+parazit
+bağışıklık
+toplama
+çıkarma
+çarpma
+bölme
+yüzde
+açı
+simetri
+ortalama
+sıfır
+robotik
+algoritma
+bilim kurgu
+nobel ödülü
+Tesla
+Edison
+Galileo
+Darwin
+Marie Curie
+Arşimet
+Pisagor
+Aziz Sancar
+albay
+amiral
+general
+mareşal
+komutan
+efsane
+destan
+Hızır
+hanedan
+veliaht
+saltanat
+ferman
+halife
+ganimet
+işgal
+isyan
+darbe
+devrim
+ateşkes
+barış antlaşması
+antlaşma
+zafer
+yenilgi
+gazi
+sürgün
+göç
+göçebe
+Malazgirt
+soğuk savaş
+cumhuriyetin ilanı
+harf devrimi
+şapka devrimi
+Lozan
+Nutuk
+Nene Hatun
+Kanuni
+Osman Gazi
+Kleopatra
+Sezar
+Cengiz Han
+Timur
+Attila
+Alparslan
+Spartaküs
+Marco Polo
+tunç devri
+orta çağ
+sanayi devrimi
+Kavimler Göçü
+İpek Yolu
+Göbeklitepe
+Efes
+arabesk
+ağıt
+drama
+eskiz
+illüstrasyon
+koreografi
+replik
+rol
+türkü
+hip hop
+rap
+rock
+heavy metal
+caz
+blues
+pop müzik
+klasik müzik
+elektronik müzik
+nakarat
+şarkı sözü
+beste
+albüm
+renk
+ana renk
+bej
+gri
+doğaçlama
+seçmeler
+Leonardo da Vinci
+Mozart
+Fazıl Say
+Neşet Ertaş
+Zeki Müren
+Sezen Aksu
+Tarkan
+Ajda Pekkan
+serenat
+marş
+ilahi
+jenerik müziği
+zil sesi
+biyografi
+diyalog
+figüran
+Yeşilçam
+makale
+parodi
+sansür
+dublaj
+komedi
+polisiye
+kısa film
+başrol
+sezon finali
+jenerik
+magazin
+köşe yazısı
+slogan
+talk show
+reality show
+pembe dizi
+Türk dizisi
+hayran
+ünlü
+skandal
+önsöz
+kafiye
+fıkra
+Hamlet
+Hababam Sınıfı
+Şener Şen
+Adile Naşit
+Neşeli Günler
+Süt Kardeşler
+Cem Yılmaz
+Avrupa Yakası
+Leyla ile Mecnun
+Aşk-ı Memnu
+Muhteşem Yüzyıl
+Çocuklar Duymasın
+Orhan Pamuk
+Yaşar Kemal
+Nazım Hikmet
+İnce Memed
+depresyon
+dopamin
+ego
+empati
+farkındalık
+fobi
+halüsinasyon
+mobbing
+takıntı
+travma
+tükenmişlik
+utanç
+mutluluk
+mutsuzluk
+can sıkıntısı
+yalnızlık
+aşk
+karşılıksız aşk
+ilk aşk
+ilk görüşte aşk
+platonik aşk
+ayrılık acısı
+surat asmak
+sinir krizi
+sinirlenmek
+tepesi atmak
+pişmanlık
+vicdan azabı
+suçluluk
+hayal kırıklığı
+umutsuzluk
+çaresizlik
+şaşırmak
+hayret
+hayranlık
+tiksinti
+iğrenmek
+acıma
+merhamet
+minnettarlık
+özgüven
+çekingenlik
+sahne korkusu
+ölüm korkusu
+stres
+gerginlik
+rahatlama
+bıkkınlık
+yorgunluk
+çalışkan
+cömert
+cesur
+utangaç
+kıskanç
+inatçı
+sabırsız
+sabırlı
+dürüst
+yalancı
+ukala
+kibirli
+alçakgönüllü
+saf
+kurnaz
+zeki
+aptal
+dalgın
+unutkan
+sakar
+titiz
+dağınık
+düzenli
+konuşkan
+meraklı
+bencil
+fedakâr
+kaprisli
+şımarık
+duygusal
+mantıklı
+romantik
+karamsar
+iyimser
+gergin
+neşeli
+heyecanlı
+bıkkın
+huysuz
+geveze
+patavatsız
+espri
+şaka
+alay etmek
+mimik
+içine kapanık
+liderlik
+karizma
+çekicilik
+hırs
+azim
+disiplin
+motivasyon
+ilham
+tutku
+nostalji
+öfke nöbeti
+güven problemi
+aldatılmak
+terk edilmek
+küsmek
+hasret
+sıla hasreti
+vefasızlık
+nankörlük
+acımasızlık
+gaddar
+masum
+çocuksu
+olgun
+asi
+uysal
+delilik
+dahi
+aydınlanma
+ayrımcılık
+bağımsızlık
+bencillik
+bilinç
+boykot
+bürokrasi
+cehalet
+cumhuriyet
+dayanışma
+deneyim
+diplomasi
+doğruluk
+emeklilik
+erteleme
+fedakârlık
+hata
+inanç
+ironi
+istifa
+iyilik
+işsizlik
+karma
+kehanet
+keşif
+kuşku
+kötülük
+millet
+paradoks
+protokol
+romantizm
+sadakat
+saygı
+sezgi
+simge
+telepati
+toplum
+vefa
+yanılsama
+yokluk
+zihin
+çelişki
+önyargı
+ütopya
+ırkçılık
+strateji
+taktik
+demokrasi
+diktatörlük
+siyaset
+siyasi parti
+muhalefet
+ambargo
+mülteci
+vatan
+vatandaşlık
+gelecek
+geçmiş
+şimdiki zaman
+yarın
+dün
+ömür
+hayat
+yaşam
+ölümsüzlük
+çocukluk
+ergenlik
+orta yaş krizi
+akrabalık
+düşmanlık
+komşuluk
+misafirperverlik
+birlik
+yardımlaşma
+iyilik yapmak
+kötü şans
+uğur
+uğursuzluk
+mucize
+alın yazısı
+kısmet
+amaç
+plan
+B planı
+karar
+kararsızlık
+ikilem
+fırsat
+risk
+tehlike
+güvenlik
+macera
+serüven
+yolculuk
+başlangıç
+son
+ders almak
+tecrübe
+yetenek
+beceri
+alışkanlık
+moda akımı
+popülerlik
+şöhret
+onur
+şeref
+miras kalmak
+israf
+tasarruf
+bereket
+açgözlülük
+sessizlik
+aydınlık
+güzellik
+çirkinlik
+karmaşa
+kargaşa
+yalnız kalmak
+mahremiyet
+özel hayat
+dedikodu
+söylenti
+komplo teorisi
+propaganda
+dikkat
+konsantrasyon
+odaklanma
+unutkanlık
+hatıra
+anı
+deja vu
+bilinçaltı
+altıncı his
+önsezi
+yaratıcılık
+hayal gücü
+esin perisi
+icat çıkarmak
+mükemmellik
+kusur
+abartı
+yanlış anlama
+kör nokta
+öncelik
+üşengeçlik
+boş zaman
+zaman kaybı
+zamanlama
+son şans
+ikinci şans
+intikam
+kaybetme korkusu
+adil oyun
+insan hakları
+ifade özgürlüğü
+basın özgürlüğü
+laiklik
+kültür
+medeniyet
+değişim
+uyum
+eğitmek
+korumak
+öğretmek
+tatmak
+denemek
+durmak
+beğenmek
+engellemek
+kaydetmek
+öğrenmek
+onarmak
+büyütmek
+affetmek
+kandırmak
+kazanmak
+övmek
+savunmak
+tartışmak
+hatırlamak
+hissetmek
+iyileşmek
+rahatlamak
+unutmak
+inanmak
+gecikmek
+acele etmek
+ödemek
+borç vermek
+iade etmek
+ezberlemek
+mezun olmak
+taşınmak
+yardım etmek
+yaşlanmak
+randevulaşmak
+özür dilemek
+davet etmek
+yemin etmek
+söz vermek
+yalan söylemek
+itiraf etmek
+itiraz etmek
+şikâyet etmek
+ikna etmek
+tehdit etmek
+karar vermek
+vazgeçmek
+başarmak
+başlamak
+bitirmek
+dalga geçmek
+taklit etmek
+kıskanmak
+özlemek
+nefret etmek
+espri yapmak
+sıkılmak
+gururlanmak
+argo
+alıntı
+bağlaç
+dipnot
+mecaz
+sözlük
+isim
+eş anlamlı
+zıt anlamlı
+sesli harf
+sessiz harf
+yazım yanlışı
+imla kılavuzu
+kısaltma
+lakap
+takma ad
+soyadı
+unvan
+hitap
+selamlama
+hoşça kal
+günaydın
+iyi geceler
+afiyet olsun
+geçmiş olsun
+başın sağ olsun
+kolay gelsin
+eline sağlık
+çok yaşa
+hoş geldiniz
+maşallah
+inşallah
+eyvallah
+ana dil
+yabancı dil
+İngilizce
+Türkçe
+Almanca
+Fransızca
+İspanyolca
+Arapça
+Çince
+Japonca
+Rusça
+beden dili
+kuş dili
+çivi yazısı
+el yazısı
+altını çizmek
+başlık
+özet
+not kağıdı
+günlük
+kompozisyon
+hikâye yazmak
+slogan atmak
+manşet atmak
+yüzde işareti
+soru cümlesi
+parantez açmak
+kesme işareti
+çarpı atmak
+girilmez levhası
+marka
+numara
+kimlik numarası
+posta kodu
+Roma rakamları
+tek haneli
+milyon
+milyar
+düzine
+A'dan Z'ye
+tersten okumak
+kelime dağarcığı
+ağız dalaşı
+laf sokmak
+laf kalabalığı
+dili sürçmek
+damdan düşer gibi
+pireyi deve yapmak
+göz boyamak
+eli açık
+gözü kara
+tuzu kuru
+yufka yürekli
+pot kırmak
+kulp takmak
+etekleri tutuşmak
+küplere binmek
+ateş püskürmek
+kör dövüşü
+baştan savma
+göz nuru
+ekmek parası
+ekmek kapısı
+buz kesmek
+ağzı kulaklarında
+nalları dikmek
+havanda su dövmek
+kan ter içinde
+bal gibi
+turp gibi
+incir çekirdeği
+timsah gözyaşları
+aslan payı
+kuş uykusu
+eşek şakası
+yılan hikâyesi
+kaplumbağa hızı
+günah
+sevap
+Budizm
+Hristiyanlık
+İslamiyet
+Yahudilik
+batıl inanç
+sadaka
+şükür
+tövbe
+mezuniyet
+arife
+yas
+anma töreni
+23 Nisan
+19 Mayıs
+30 Ağustos
+29 Ekim
+10 Kasım
+yerli malı haftası
+resmi geçit
+imece usulü
+misafirlik
+reenkarnasyon
+akraba ziyareti
+Atina
+Berlin
+Londra
+Madrid
+Moskova
+Pekin
+Tokyo
+Seul
+Sidney
+Viyana
+Washington
+New York
+Los Angeles
+Las Vegas
+Barselona
+Amsterdam
+Brüksel
+Kahire
+Dubai
+Milano
+Prag
+Budapeşte
+Varşova
+Lizbon
+Stockholm
+Oslo
+Kopenhag
+Helsinki
+Saraybosna
+Bağdat
+Tahran
+Bakü
+Mekke
+Medine
+Kudüs
+Almanya
+Fransa
+İngiltere
+Portekiz
+Yunanistan
+Bulgaristan
+Rusya
+Ukrayna
+Belçika
+İsviçre
+İsveç
+Norveç
+Finlandiya
+İzlanda
+İrlanda
+İskoçya
+Polonya
+Macaristan
+Romanya
+Azerbaycan
+Gürcistan
+İran
+Irak
+Suriye
+Fas
+Güney Afrika
+Hindistan
+Kore
+Tayland
+Endonezya
+Yeni Zelanda
+Arjantin
+Küba
+Kıbrıs
+Vatikan
+Maldivler
+Grönland
+Madagaskar
+Avrupa
+Asya
+Atlas Okyanusu
+Marmara Denizi
+Alpler
+Toroslar
+Erciyes
+Van Gölü
+Kızılırmak
+Sakarya Nehri
+Adıyaman
+Afyon
+Amasya
+Artvin
+Aydın
+Balıkesir
+Bolu
+Burdur
+Çanakkale
+Çorum
+Denizli
+Edirne
+Elazığ
+Erzincan
+Erzurum
+Eskişehir
+Gaziantep
+Giresun
+Hakkâri
+Hatay
+Isparta
+Kars
+Kastamonu
+Kayseri
+Kocaeli
+Kütahya
+Manisa
+Kahramanmaraş
+Mersin
+Muğla
+Muş
+Nevşehir
+Niğde
+Samsun
+Siirt
+Sinop
+Sivas
+Şanlıurfa
+Tekirdağ
+Tokat
+Tunceli
+Yalova
+Yozgat
+Zonguldak
+Marmaris
+Fethiye
+Alanya
+Kuşadası
+Bozcaada
+Gökçeada
+Ölüdeniz
+Sümela Manastırı
+Topkapı Sarayı
+Dolmabahçe Sarayı
+Yerebatan Sarnıcı
+Mısır Çarşısı
+Galata Köprüsü
+İstiklal Caddesi
+Taksim Meydanı
+Beyoğlu
+Kadıköy
+Üsküdar
+Beşiktaş
+Ortaköy
+Eminönü
+Çamlıca Kulesi
+Rumeli Hisarı
+Atakule
+Kocatepe Camii
+Uzungöl
+Ayder Yaylası
+Aspendos
+Selimiye Camii
+Süleymaniye Camii
+Louvre Müzesi
+Kremlin
+Machu Picchu
+Merkür
+Plüton
+Galatasaray
+Fenerbahçe
+Trabzonspor
+Real Madrid
+Fatih Terim
+Maradona
+Arda Güler
+Hakan Şükür
+Mete Gazoz
+Filenin Sultanları
+Lefter
+Sabiha Gökçen
+İsmet İnönü
+Zübeyde Hanım
+Gandhi
+Nelson Mandela
+Shakespeare
+Steve Jobs
+Elon Musk
+Bill Gates
+Aziz Nesin
+Mehmet Akif Ersoy
+Ferhat ile Şirin
+Temel ile Dursun
+Köroğlu
+Google
+TikTok
+Netflix
+Facebook
+Togg
+Türk Hava Yolları
+TRT
+Eurovision
+hurda
+antika
+koleksiyon
+alerji
+alzheimer
+antibiyotik
+astım
+disleksi
+otizm
+vitamin
+burun spreyi
+soğuk algınlığı
+kabızlık
+migren
+tansiyon
+felç
+verem
+veba
+sıtma
+salgın
+pandemi
+hijyen
+enfeksiyon
+iltihap
+rapor
+acil durum
+ilk yardım
+organ bağışı
+renk körlüğü
+estetik ameliyat
+akupunktur
+terapi
+diyet
+kalori
+kilo
+obezite
+protein
+karbonhidrat
+kolesterol
+uyku düzeni
+refleks
+genç
+yaşlı
+ergen
+duyu organı
+görme
+duyma
+koklama
+tatma
+ilkokul
+ortaokul
+lise
+özgeçmiş
+anket
+sınav stresi
+not
+devamsızlık
+okuldan kaçmak
+bölüm seçmek
+burs
+staj
+yüksek lisans
+doktora
+boş ders
+kurs
+zorba
+proje
+mesai
+mesai saati
+öğle arası
+maaş
+maaş günü
+zam
+terfi
+istifa mektubu
+iş ilanı
+iş kazası
+evden çalışma
+uzaktan çalışma
+vardiya
+gece vardiyası
+izin
+yıllık izin
+sendika
+genel müdür
+insan kaynakları
+çalışan
+takım çalışması
+son teslim tarihi
+yoğun iş
+iş stresi
+pazartesi sendromu
+cuma akşamı
+hafta sonu
+hafta içi
+resmi tatil
+bayram tatili
+şirket
+meslek
+meslek seçimi
+bütçe
+çekiliş
+enflasyon
+gişe
+ikramiye
+indirim
+karaborsa
+katalog
+kermes
+kredi
+kuruş
+promosyon
+reyon
+taksit
+şube
+yüzlük banknot
+Türk lirası
+sterlin
+altın fiyatı
+kripto para
+borsa
+hisse senedi
+yatırım
+faiz
+döviz
+döviz bürosu
+banka hesabı
+temassız ödeme
+şifre girmek
+para transferi
+IBAN
+çek
+para üstü
+borç
+alacak
+veresiye
+veresiye defteri
+iflas etmek
+zarar
+gelir
+gider
+vergi
+vergi dairesi
+elektrik faturası
+su faturası
+telefon faturası
+doğalgaz faturası
+kira
+kiracı
+tapu
+ev kredisi
+araba kredisi
+fiyat
+bedava
+yarı fiyatına
+kara cuma
+sezon indirimi
+indirim kuponu
+indirim kodu
+sepete eklemek
+kapıda ödeme
+ücretsiz kargo
+kargo takibi
+iade
+değişim fişi
+garanti belgesi
+kendin al kasası
+ikinci el
+ikinci el eşya
+bit pazarı
+pazarlık yapmak
+organik ürün
+yerli malı
+ithal ürün
+taklit ürün
+orijinal
+kampanya
+müşteri hizmetleri
+şikâyet hattı
+tezgâhtar
+hesap istemek
+Alman usulü
+bağış
+yardım kampanyası
+milyoner olmak
+büyük ikramiye
+para basmak
+sahte para
+cebi delik
+beş parasız
+marka takıntısı
+adliye
+anayasa
+arşiv
+ceza
+cezaevi
+delil
+devriye
+dolandırıcılık
+duruşma
+gözaltı
+hakaret
+iftira
+ihbar
+istihbarat
+itiraz
+kaçakçılık
+mahkûm
+mağdur
+miras
+muhbir
+noter
+otopsi
+rüşvet
+sabotaj
+sanık
+soruşturma
+suikast
+suç
+şantaj
+şüpheli
+tehdit
+tutuklama
+vasiyetname
+yemin
+çete
+şikâyet
+yasa
+hukuk
+dava
+duruşma salonu
+yalan ifade
+ifade vermek
+tanık
+şahit
+ipucu
+kiralık katil
+soygun
+dolandırıcı
+kaçakçı
+karakola düşmek
+çevik kuvvet
+silah ruhsatı
+gizli polis
+sivil polis
+dinleme cihazı
+FBI
+CIA
+Interpol
+takip
+firari
+ev hapsi
+elektronik kelepçe
+para cezası
+haksızlık
+telif hakkı
+boşanma davası
+evlat edinme
+miras kavgası
+vasiyet
+avukat tutmak
+savunma
+suçüstü
+masumiyet
+karar açıklamak
+jüri
+sır küpü
+casusluk
+çift taraflı ajan
+şifreli mesaj
+sahte kimlik
+sınır dışı edilmek
+kaçak geçiş
+hava korsanlığı
+korsan yayın
+siber suç
+kimlik hırsızlığı
+şiddet
+isyan çıkarmak

@@ -27,7 +27,6 @@ mandal
 iğne
 yüksük
 sünger
-balon
 uçurtma
 düdük
 ıslık
@@ -38,3 +37,164 @@ kupa
 rozet
 termos
 şişe açacağı
+bavul
+valiz
+düğüm
+damga
+jeton
+kartpostal
+kartvizit
+plaket
+davetiye
+mektup kağıdı
+posta kutusu
+kargo paketi
+koli kutusu
+hediye
+hediye çeki
+kurdele
+paket lastiği
+naylon poşet
+poşet
+bez torba
+çuval
+torba
+kese kağıdı
+file torba
+varil
+bidon
+teneke
+teneke kutu
+tahta kasa
+kasa
+kumbara
+çelik kasa
+anahtarlık
+kapı süsü
+tütsü
+puro
+sigara
+nargile
+kül tablası
+çalı süpürgesi
+tırnak törpüsü
+kulak çubuğu
+yara bandı
+yelpaze
+baston
+koltuk değneği
+bebek bezi
+emzik
+biberon
+çıngırak
+rozet iğnesi
+madalyon
+gazoz kapağı
+gazete kağıdı
+kağıt gemi
+karton
+karton kutu
+balonlu naylon
+plastik bardak
+pet şişe
+cam şişe
+cam kırığı
+deniz kabuğu
+süs eşyası
+porselen bebek
+matruşka
+kar küresi
+saatli bomba
+bayrak direği
+pankart
+tabela
+neon tabela
+ışıklı tabela
+reklam panosu
+ilan panosu
+kapı numarası
+yaka kartı
+kimlik kartı
+nüfus cüzdanı
+öğrenci kartı
+üyelik kartı
+sıra numarası
+kargo poşeti
+çöp konteyneri
+çöp
+atık pil
+hurda
+antika
+antika vazo
+koleksiyon
+pul koleksiyonu
+fotoğraf albümü
+hatıra defteri
+duvar takvimi
+kapı askısı
+otostop levhası
+rüya kapanı
+şans bileziği
+boncuk
+çakıl
+cam bilye
+halka
+çan kulesi
+sabun köpüğü
+köpük
+kıvılcım
+ateş
+kül
+duman halkası
+odun
+tahta parçası
+dal parçası
+iplik makarası
+yün yumağı
+tığ
+kumaş parçası
+bez bebek
+yedek anahtar
+buz kalıbı
+sıcak su torbası
+buz torbası
+hamak
+şezlong
+plaj şemsiyesi
+plaj havlusu
+deniz yatağı
+deniz topu
+kova kürek
+güneş kremi
+sinek kovucu
+piknik sepeti
+piknik örtüsü
+kamp sandalyesi
+mangal kömürü
+ödül kupası
+alkış makinesi
+parti maskesi
+takma bıyık
+palyaço burnu
+takma diş
+takma kirpik
+cam göz
+tahta bacak
+kanca el
+korsan bandı
+hazine sandığı
+anahtar deliği
+gizli bölme
+kedi tüyü
+çamur lekesi
+yağ lekesi
+delik çorap
+sökük
+yırtık
+ayak izi
+tekerlek izi
+hız treni
+çarpışan araba
+dönme dolap
+atış poligonu
+pamuk helva

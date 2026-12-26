@@ -38,3 +38,182 @@ at arabası
 çekici
 karavan
 römork
+kamyonet
+feribot
+güverte
+havalimanı
+iskele
+kızak
+kokpit
+koli
+konteyner
+Marmaray
+metrobüs
+mola
+nakliye
+otoban
+paraşüt
+pervane
+rota
+tanker
+tersane
+taksimetre
+türbülans
+yakıt
+yelkenli
+yörünge
+zeplin
+şamandıra
+durak
+vinç
+radar
+dümen
+çapa atmak
+jip
+spor araba
+limuzin
+klasik araba
+cenaze arabası
+çöp kamyonu
+beton mikseri
+yol silindiri
+çekici araç
+itfaiye merdiveni
+okul servisi
+servis otobüsü
+çift katlı otobüs
+otobüs durağı
+otobüs bileti
+otogar
+tren istasyonu
+tren rayı
+tren bileti
+vagon
+lokomotif
+hızlı tren
+buharlı tren
+metro istasyonu
+yürüyen merdiven
+turnike
+akbil
+taksi durağı
+dolmuş parası
+park yeri
+otopark
+park cezası
+trafik
+trafik ışığı
+kırmızı ışık
+yeşil ışık
+sarı ışık
+trafik cezası
+trafik kazası
+trafik levhası
+dur levhası
+trafik konisi
+yaya geçidi
+kaldırım
+üst geçit
+alt geçit
+kavşak
+çıkmaz sokak
+tek yön
+dört yol
+viraj
+rampa
+kasis
+asfalt
+otoyol
+benzin
+benzin istasyonu
+mazot
+lastik
+yedek lastik
+lastik patlaması
+direksiyon
+vites
+vites kolu
+gaz pedalı
+fren
+el freni
+korna
+sinyal
+silecek
+dikiz aynası
+ön cam
+plaka
+bagaj
+torpido gözü
+emniyet kemeri
+hava yastığı
+çocuk koltuğu
+egzoz
+motor
+tampon
+ehliyet
+sürücü kursu
+ehliyet sınavı
+otostop
+araç kiralama
+araba yıkama
+oto galeri
+kask
+sepetli motosiklet
+elektrikli scooter
+bisiklet zinciri
+bisiklet selesi
+pedal
+gidon
+kano küreği
+şişme bot
+can yeleği
+can simidi
+deniz feneri
+deniz otobüsü
+vapur düdüğü
+yolcu gemisi
+yük gemisi
+savaş gemisi
+korsan gemisi
+sandal
+gondol
+sal
+yelken bezi
+jet ski
+sıcak hava balonu
+uçak bileti
+biniş kartı
+bagaj kontrolü
+pasaport kontrolü
+uçak rötarı
+kalkış
+iniş
+iniş takımı
+acil iniş
+acil çıkış
+pist
+kontrol kulesi
+kara kutu
+özel jet
+savaş uçağı
+kağıt uçak
+yamaç paraşütü
+uzay mekiği
+uzay gemisi
+uzay istasyonu
+uçan daire
+roket fırlatma
+at nalı
+eyer
+kamçı
+fayton
+kağnı
+deve kervanı
+uçan halı
+geri vites
+şehir içi
+hız sınırı
+hız kamerası
+ilk uçuş
+kargo uçağı
+teleferik kabini

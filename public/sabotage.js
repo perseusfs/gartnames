@@ -52,6 +52,12 @@
       tus:     { cost: 3, endless: true, icon: "keyoff", name: "Bozuk tuş", said: "A ve E tuşunu bozdu" },
       tersyaz: { cost: 3, endless: true, icon: "swap", name: "Ters yazı", said: "yazıyı tersine çevirdi" }
     },
+    tell: { // kelimeli Tabu: anlatan şefin kartını bozar
+      kedi, kediler, dondur, sure, harf, takla, sis, deprem,
+      sesli:    { cost: 3, endless: true, icon: "type", name: "Eksik harfler", said: "sesli harfleri sildi" },
+      kor:      { cost: 3, ms: 15000, icon: "eyeoff", name: "Kör yasak", said: "yasak kelimeleri gizledi" },
+      paskilit: { cost: 2, endless: true, icon: "lock", name: "Pas kilidi", said: "pası kilitledi" }
+    },
     agent: { // düşünen ajanların ekranını bozar
       kedi, kediler, harf, takla, sis, deprem,
       ortu:    { cost: 1, icon: "eyeoff", name: "Örtülen ipucu", said: "ipucunun üstünü örttü" },

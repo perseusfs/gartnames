@@ -38,3 +38,190 @@ sorumluluk
 vicdan
 ahlak
 sonsuzluk
+aydınlanma
+ayrımcılık
+bağımsızlık
+bencillik
+bilinç
+boşanma
+boykot
+bürokrasi
+cehalet
+cumhuriyet
+dayanışma
+deneyim
+diplomasi
+doğruluk
+emeklilik
+erteleme
+evlilik
+fedakârlık
+hata
+inanç
+ironi
+istifa
+iyilik
+işsizlik
+karma
+kehanet
+keşif
+kuşku
+kölelik
+kötülük
+millet
+paradoks
+protokol
+romantizm
+sadakat
+saygı
+sezgi
+simge
+telepati
+toplum
+vefa
+yanılsama
+yokluk
+zihin
+çelişki
+önyargı
+ütopya
+ırkçılık
+strateji
+taktik
+demokrasi
+diktatörlük
+seçim
+oy
+oy sandığı
+siyaset
+siyasi parti
+muhalefet
+grev
+protesto
+miting
+ambargo
+mülteci
+vatan
+vatandaşlık
+gelecek
+geçmiş
+şimdiki zaman
+yarın
+dün
+ömür
+ölüm
+doğum
+hayat
+yaşam
+ölümsüzlük
+gençlik
+yaşlılık
+çocukluk
+ergenlik
+orta yaş krizi
+aile
+akrabalık
+dostluk
+arkadaşlık
+düşmanlık
+komşuluk
+misafirperverlik
+birlik
+yardımlaşma
+iyilik yapmak
+kötü şans
+uğur
+uğursuzluk
+mucize
+alın yazısı
+kısmet
+dilek
+hedef
+amaç
+plan
+B planı
+karar
+kararsızlık
+ikilem
+fırsat
+risk
+tehlike
+güvenlik
+macera
+serüven
+yolculuk
+başlangıç
+son
+ders almak
+tecrübe
+yetenek
+beceri
+alışkanlık
+bağımlılık
+moda akımı
+popülerlik
+şöhret
+onur
+şeref
+miras kalmak
+servet
+lüks
+israf
+tasarruf
+bereket
+açgözlülük
+sessizlik
+gürültü
+karanlık
+aydınlık
+güzellik
+çirkinlik
+temizlik
+karmaşa
+kargaşa
+kalabalık
+yalnız kalmak
+mahremiyet
+özel hayat
+dedikodu
+söylenti
+komplo teorisi
+propaganda
+dikkat
+konsantrasyon
+odaklanma
+unutkanlık
+hatıra
+anı
+deja vu
+bilinçaltı
+altıncı his
+önsezi
+yaratıcılık
+hayal gücü
+esin perisi
+icat çıkarmak
+mükemmellik
+kusur
+abartı
+yanlış anlama
+kör nokta
+öncelik
+üşengeçlik
+boş zaman
+zaman kaybı
+zamanlama
+son şans
+ikinci şans
+intikam
+kaybetme korkusu
+adil oyun
+insan hakları
+ifade özgürlüğü
+basın özgürlüğü
+laiklik
+barış güvercini
+kültür
+medeniyet
+değişim
+uyum

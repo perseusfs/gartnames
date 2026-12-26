@@ -1,0 +1,168 @@
+anaokulu
+ansiklopedi
+ataş
+dershane
+ilkokul
+ortaokul
+lise
+ödev
+özgeçmiş
+tebeşir
+anket
+üniversite sınavı
+sınav
+sınav kağıdı
+test
+çoktan seçmeli
+boş kağıt vermek
+sınav stresi
+kopya
+not
+karne
+takdir belgesi
+teşekkür belgesi
+diploma
+mezuniyet töreni
+mezuniyet balosu
+kep
+okul zili
+teneffüs
+okul bahçesi
+okul müdürü
+müdür yardımcısı
+sınıf öğretmeni
+beden eğitimi
+sınıf başkanı
+sıra arkadaşı
+okul gezisi
+okul kantini
+okul otobüsü
+okul numarası
+yoklama
+devamsızlık
+sınıfta kalmak
+okuldan kaçmak
+okulun ilk günü
+yarıyıl tatili
+yaz okulu
+tahta
+akıllı tahta
+tahta kalemi
+sıra
+kürsü
+ders kitabı
+ders programı
+test kitabı
+çizgili defter
+kareli defter
+spiral defter
+kurşun kalem
+tükenmez kalem
+dolma kalem
+fosforlu kalem
+uç
+kalemtıraş
+kalem kutusu
+resim defteri
+beslenme çantası
+suluk
+matara
+öğrenci
+öğrenci evi
+öğrenci yurdu
+öğrenci servisi
+bölüm seçmek
+burs
+staj
+tez yazmak
+yüksek lisans
+doktora
+öğretim görevlisi
+final haftası
+vize sınavı
+ders
+boş ders
+özel ders
+kurs
+yaz kampı
+kulüp
+tiyatro kulübü
+satranç kulübü
+okul takımı
+okul müsameresi
+veli
+veli toplantısı
+ceza almak
+okul birincisi
+inek öğrenci
+çalışkan öğrenci
+tembel öğrenci
+zorba
+okul aşkı
+okuma bayramı
+okuma yazma
+problem çözmek
+laboratuvar dersi
+proje
+sunum
+slayt
+toplantı
+mesai
+mesai saati
+öğle arası
+maaş
+maaş günü
+zam
+terfi
+istifa mektubu
+işten kovulmak
+iş görüşmesi
+iş ilanı
+iş arkadaşı
+iş kazası
+iş yemeği
+iş gezisi
+iş kıyafeti
+evden çalışma
+uzaktan çalışma
+vardiya
+gece vardiyası
+izin
+yıllık izin
+rapor almak
+sigortalı çalışan
+sendika
+sözleşme imzalamak
+imza atmak
+mühür basmak
+evrak
+dosya dolabı
+zımba makinesi
+yapışkan not
+not defteri
+masa takvimi
+toplantı notu
+beyin fırtınası
+genel müdür
+müdür odası
+insan kaynakları
+çalışan
+ayın elemanı
+takım çalışması
+son teslim tarihi
+yoğun iş
+iş stresi
+pazartesi sendromu
+cuma akşamı
+hafta sonu
+hafta içi
+resmi tatil
+bayram tatili
+şirket yemeği
+şirket arabası
+şirket
+fabrika bacası
+işçi bayramı
+usta çırak
+meslek
+meslek seçimi

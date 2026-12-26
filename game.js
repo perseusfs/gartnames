@@ -31,6 +31,9 @@ function shuffle(a) {
   return a;
 }
 
+const Race = require("./race.js")({ need, shuffle });
+const Tabu = require("./tabu.js")({ need, shuffle });
+
 class Room {
   constructor(code, categories, now = Date.now) {
     this.code = code;
@@ -38,8 +41,9 @@ class Room {
     this.now = now;
     this.players = new Map();
     this.hostId = null;
-    this.settings = { drawTime: 90, guessTime: 120, bonus: 15, level: "mixed", clue: "draw", sabotage: true, chaos: false, ink: "normal", series: 1, rotate: true, categories: categories.map(c => c.id), custom: [] };
-    this.phase = "lobby"; // lobby | drawing | guessing | over
+    this.settings = { drawTime: 90, guessTime: 120, bonus: 15, level: "mixed", clue: "draw", sabotage: true, chaos: false, ink: "normal", race: false, goal: 20, raceTime: 60, elim: true, tabu: false, tabuGoal: 15, tabuTime: 60, tabuSab: true, series: 1, rotate: true, categories: categories.map(c => c.id), custom: [] };
+    this.phase = "lobby"; // lobby | drawing | guessing | reveal (yalnız Yarış) | over
+    this.rc = null; this.tb = null; this.wins = {}; // Yarış: tur bilgisi ve kazanılan oyunlar
     this.used = new Set();
     this.score = { red: 0, blue: 0 }; this.champion = null; // seriyi alan takım
     this.total = new Map(); // seri boyunca istatistikler
@@ -61,7 +65,9 @@ class Room {
   }
 
   startPurse() { const n = this.chaos ? Sabotage.CHAOS_START : Sabotage.START; return { red: n, blue: n }; }
-  get chaos() { return !!this.settings.chaos; }
+  get race() { return !!this.settings.race; }
+  get tabu() { return !!this.settings.tabu; }
+  get chaos() { return !!this.settings.chaos && !this.race && !this.tabu; }
   get size() { return this.chaos ? 36 : 25; }
   /* Herkesin ekranında kısa süre beliren haber */
   say(icon, text, kind = "") { this.notice = { id: ++this.noteSeq, icon, text, kind }; }
@@ -95,7 +101,7 @@ class Room {
   spy(team) { return [...this.players.values()].find(p => p.team === team && p.role === "spy"); }
   agents(team) { return [...this.players.values()].filter(p => p.team === team && p.role === "agent"); }
   get words() { return this.settings.clue === "word"; } // ipucu çizilmez, tek kelime yazılır
-  get playing() { return this.phase === "drawing" || this.phase === "guessing"; }
+  get playing() { return ["drawing", "guessing", "reveal", "ready", "telling"].includes(this.phase); }
 
   /* Oda sahibi başkasına rol verir. Saklanan şef koltuğunu da başkasına verebilir; lobide şefler yer değiştirir. */
   assign(hostId, id, team, role) {
@@ -145,9 +151,19 @@ class Room {
     if (typeof s.sabotage === "boolean") n.sabotage = s.sabotage;
     if (typeof s.chaos === "boolean") n.chaos = s.chaos;
     if (n.chaos) n.sabotage = true;
+    if (typeof s.race === "boolean") n.race = s.race;
+    if (typeof s.tabu === "boolean") n.tabu = s.tabu;
+    if (n.race && n.tabu) n[s.race === true ? "tabu" : "race"] = false;
+    if (Tabu.GOALS.includes(s.tabuGoal)) n.tabuGoal = s.tabuGoal;
+    if (Tabu.TIMES.includes(s.tabuTime)) n.tabuTime = s.tabuTime;
+    if (typeof s.tabuSab === "boolean") n.tabuSab = s.tabuSab;
+    if (Race.GOALS.includes(s.goal)) n.goal = s.goal;
+    if (Race.RACE_TIMES.includes(s.raceTime)) n.raceTime = s.raceTime;
+    if (typeof s.elim === "boolean") n.elim = s.elim;
     if (typeof s.ink === "string" && Object.hasOwn(Ops.INK, s.ink)) n.ink = s.ink;
     if (Array.isArray(s.categories)) n.categories = this.categories.map(c => c.id).filter(c => s.categories.includes(c));
     if (typeof s.custom === "string") n.custom = parseCustom(s.custom);
+    if ((n.race !== this.settings.race || n.tabu !== this.settings.tabu) && this.phase === "over") this.toLobby(id); // eski sonuç ekranı kapansın
     this.settings = n;
   }
   pool() {
@@ -225,18 +241,19 @@ class Room {
     this.endTurn("Oda sahibi sırayı geçti.");
   }
 
-  resetScore(id) { this.host(id); this.clearSeries(); }
+  resetScore(id) { this.host(id); this.clearSeries(); this.wins = {}; }
+  watch(id, on) { need(!this.playing, "Oyun sürerken değişmez."); const p = this.players.get(id); need(p, "Oyuncu bulunamadı."); p.watch = !!on; }
 
   /* ---- istatistik ---- */
   rec(p) {
-    if (!this.stats.has(p.id)) this.stats.set(p.id, { id: p.id, name: p.name, team: p.team, good: 0, wrong: 0, streak: 0, best: 0, sab: 0 });
+    if (!this.stats.has(p.id)) this.stats.set(p.id, { id: p.id, name: p.name, team: p.team, good: 0, wrong: 0, streak: 0, best: 0, sab: 0, told: 0, caught: 0 });
     return this.stats.get(p.id);
   }
   mergeStats() {
     for (const s of this.stats.values()) {
       const t = this.total.get(s.id);
       if (!t) { this.total.set(s.id, { ...s }); continue; }
-      for (const k of Object.keys(s)) if (typeof s[k] === "number") t[k] = k === "best" ? Math.max(t[k], s[k]) : t[k] + s[k];
+      for (const k of Object.keys(s)) if (typeof s[k] === "number") t[k] = k === "best" ? Math.max(t[k], s[k]) : (t[k] || 0) + s[k];
       t.name = s.name; t.team = s.team;
     }
   }
@@ -679,7 +696,7 @@ class Room {
     const drawing = this.phase === "drawing";
     return {
       code: this.code, me: id, hostId: this.hostId, phase: this.phase, turn: this.turn, starting: this.starting,
-      players: [...this.players.values()].map(p => ({ id: p.id, name: p.name, team: p.team, role: p.role, connected: p.connected, perk: this.playing || this.phase === "over" ? p.perk || undefined : undefined, perkState: this.playing && p.perk ? (p === me || (p.perkState === "used" && (p.perk !== "muhafiz" || me?.team === p.team)) ? p.perkState : null) : undefined, hold: this.holdLeft(p) || undefined })),
+      players: [...this.players.values()].map(p => ({ id: p.id, name: p.name, team: p.team, role: p.role, connected: p.connected, watch: p.watch || undefined, perk: this.playing || this.phase === "over" ? p.perk || undefined : undefined, perkState: this.playing && p.perk ? (p === me || (p.perkState === "used" && (p.perk !== "muhafiz" || me?.team === p.team)) ? p.perkState : null) : undefined, hold: this.holdLeft(p) || undefined })),
       locked: me && this.playing ? { team: me.lockedTeam, sawKey: me.sawKey } : null,
       settings: this.settings, poolSize: this.phase === "lobby" ? this.pool().size : undefined,
       cards: this.cards.map(c => ({ word: c.word, revealed: c.revealed, color: c.revealed || key ? c.color : null })),
@@ -715,18 +732,19 @@ class Room {
   save() {
     const slim = c => c && { ...c, ops: undefined };
     return {
-      v: 1, code: this.code, rev: this.rev, hostId: this.hostId, settings: this.settings, phase: this.phase, used: [...this.used],
+      v: 1, code: this.code, rev: this.rev, hostId: this.hostId, settings: this.settings, phase: this.phase, used: [...this.used].slice(-800), // kayıt her yayında gider, şişmesin
+     
       score: this.score, clueSeq: this.clueSeq, cards: this.cards, turn: this.turn, starting: this.starting, purse: this.purse, pending: this.pending, champion: this.champion, games: this.games, lastStart: this.lastStart,
       bombs: this.bombs, vests: this.vests, swaps: this.swaps, skips: this.skips, seed: this.seed, noteSeq: this.noteSeq,
       stats: [...this.stats.values()], total: [...this.total.values()],
       clue: slim(this.clue), clues: this.clues.map(slim), winner: this.winner, reason: this.reason, last: this.last, objection: this.objection, paused: this.paused,
       remaining: this.deadline ? Math.max(0, this.deadline - this.now()) : null,
-      players: [...this.players.values()].map(({ id, token, name, team, role, lockedTeam, sawKey, spied, spiedAt, perk, perkState, peek }) => ({ id, token, name, team, role, lockedTeam, sawKey, spied, spiedAt, perk, perkState, peek }))
+      players: [...this.players.values()].map(({ id, token, name, team, role, lockedTeam, sawKey, spied, spiedAt, perk, perkState, peek, home, watch }) => ({ id, token, name, team, role, lockedTeam, sawKey, spied, spiedAt, perk, perkState, peek, home, watch }))
     };
   }
   load(d) {
     for (const k of ["rev", "hostId", "settings", "phase", "score", "clueSeq", "cards", "turn", "starting", "winner", "reason", "last", "objection"]) this[k] = d[k];
-    this.settings = { clue: "draw", sabotage: true, chaos: false, ink: "normal", series: 1, rotate: true, ...d.settings };
+    this.settings = { clue: "draw", sabotage: true, chaos: false, ink: "normal", race: false, goal: 20, raceTime: 60, elim: true, tabu: false, tabuGoal: 15, tabuTime: 60, tabuSab: true, series: 1, rotate: true, ...d.settings };
     for (const k of ["bombs", "vests", "swaps", "skips"]) if (d[k]) this[k] = d[k];
     this.seed = d.seed || this.seed; this.noteSeq = d.noteSeq || 0;
     this.champion = d.champion || null; this.games = d.games || 0; this.lastStart = d.lastStart || null;
@@ -755,5 +773,8 @@ class Room {
 /* Bağlantı bilgisi kayıttan değil, bellekteki oyuncudan gelir */
 const pick = p => (p ? { connected: p.connected, socketId: p.socketId, goneTimer: p.goneTimer, goneAt: p.goneAt } : {});
 const validNumber = n => Number.isInteger(n) && n >= UNLIMITED && n <= 9;
+
+Race.install(Room.prototype);
+Tabu.install(Room.prototype);
 
 module.exports = { Room, Rule };

@@ -38,3 +38,187 @@ tencere
 tava
 tepsi
 saksı
+biblo
+huni
+karyola
+kitaplık
+komodin
+nevresim
+paspas
+puf
+ranza
+vantilatör
+vitrin
+çerçeve
+şamdan
+kepçe
+kase
+kazan
+küvet
+fayans
+klozet
+kombi
+kalorifer
+lavabo
+musluk
+ocak
+parke
+porselen
+radyatör
+baca
+çanak
+çömlek
+dantel
+salon
+ampul
+çalar saat
+duvar saati
+guguklu saat
+abajur
+gece lambası
+masa lambası
+floresan
+priz
+elektrik düğmesi
+uzatma kablosu
+sigorta
+klima
+soba
+odun sobası
+şömine
+buzdolabı
+derin dondurucu
+çamaşır makinesi
+bulaşık makinesi
+kurutma makinesi
+elektrikli süpürge
+robot süpürge
+fırın
+mikrodalga
+mutfak robotu
+blender
+mikser
+tost makinesi
+su ısıtıcısı
+düdüklü tencere
+güveç kabı
+cam kavanoz
+saklama kabı
+kesme tahtası
+ekmek bıçağı
+ekmek kutusu
+merdane
+rende
+süzgeç
+elek
+oklava
+spatula
+tahta kaşık
+maşa
+limon sıkacağı
+fındıkkıran
+konserve açacağı
+tuzluk
+biberlik
+şekerlik
+sürahi
+kupa bardak
+servis tabağı
+yemek takımı
+çatal bıçak
+yemek masası
+mutfak dolabı
+tezgah
+mutfak önlüğü
+masa örtüsü
+peçete
+kağıt havlu
+tuvalet kağıdı
+çöp kutusu
+çöp poşeti
+çamaşır ipi
+çamaşır sepeti
+çamaşır suyu
+deterjan
+yumuşatıcı
+sabun
+sıvı sabun
+şampuan
+saç kremi
+lif
+bulaşık süngeri
+bulaşık deterjanı
+leke çıkarıcı
+toz bezi
+toz
+yer bezi
+faraş
+ütü masası
+elbise askısı
+askılık
+ayakkabılık
+kapı kolu
+kapı zili
+kapı eşiği
+pencere pervazı
+tül perde
+yatak odası
+oturma odası
+misafir odası
+çocuk odası
+banyo
+mutfak
+tuvalet
+kiler
+bodrum
+çatı katı
+balkon
+duş
+duş perdesi
+banyo paspası
+havlu
+bornoz
+ıslak mendil
+tarak
+saç düzleştirici
+tıraş bıçağı
+diş fırçası
+diş macunu
+diş ipi
+ağız suyu
+tırnak makası
+cımbız
+boy aynası
+makyaj masası
+çalışma masası
+ofis koltuğu
+sallanan sandalye
+tabure
+bank
+çekyat
+köşe koltuk
+yastık kılıfı
+yatak örtüsü
+çift kişilik yatak
+su yatağı
+beşik
+bebek arabası
+mama sandalyesi
+duvar kağıdı
+duvar
+tavan
+zemin
+şerit led
+oda kokusu
+kuru çiçek
+resim çerçevesi
+buzdolabı magneti
+sinek ilacı
+sineklik
+fare kapanı
+alet çantası
+merdiven altı
+sandık
+çeyiz sandığı
+dikiş makinesi
+dikiş kutusu

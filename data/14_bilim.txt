@@ -38,3 +38,120 @@ yerçekimi
 ses
 dalga
 evrim
+fotosentez
+bakteri
+basınç
+asteroit
+buharlaşma
+desibel
+fosil
+lazer
+göktaşı
+hologram
+mercek
+mikroskop
+plastik
+teleskop
+virüs
+yankı
+ısı
+ışık hızı
+ışık yılı
+ses hızı
+ağırlık
+hacim
+hız
+kuvvet
+enerji tasarrufu
+güneş enerjisi
+rüzgâr enerjisi
+nükleer enerji
+atom bombası
+radyasyon
+periyodik tablo
+hidrojen
+oksijen
+demir tozu
+kurşun
+asit
+patlama
+deney
+deney tüpü
+buluş
+icat
+mucit
+patent
+görelilik
+kuantum
+kara delik
+büyük patlama
+galaksi
+güneş sistemi
+gezegen
+uzay
+uzaylı
+UFO
+astronot kıyafeti
+uzay yürüyüşü
+ay'a ayak basmak
+yörüngeye oturmak
+meteor yağmuru
+takımyıldız
+kutup yıldızı
+evren
+boşluk
+zaman yolculuğu
+klon
+klonlama
+gen
+kromozom
+nesli tükenmek
+evrim teorisi
+kan grubu
+mikrop
+parazit
+bağışıklık
+toplama
+çıkarma
+çarpma
+bölme
+çarpım tablosu
+yüzde
+pi sayısı
+tek sayı
+çift sayı
+üçgen
+kare
+dikdörtgen
+çember
+küp
+silindir
+koni
+açı
+dik açı
+çap
+simetri
+grafik
+ortalama
+denklem çözmek
+sıfır
+sonsuzluk işareti
+pusula iğnesi
+buhar
+su buharı
+robotik
+dinozor iskeleti
+iskelet
+algoritma
+bilim kurgu
+nobel ödülü
+Einstein
+Newton
+Tesla
+Edison
+Galileo
+Darwin
+Marie Curie
+Arşimet
+Pisagor
+Aziz Sancar

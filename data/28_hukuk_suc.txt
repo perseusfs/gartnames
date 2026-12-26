@@ -1,0 +1,134 @@
+adliye
+anayasa
+arşiv
+ceza
+cezaevi
+delil
+devriye
+dolandırıcılık
+duruşma
+gözaltı
+hakaret
+hapishane
+hırsızlık
+hırsız
+iftira
+ihbar
+istihbarat
+itiraz
+kaçakçılık
+kelepçe
+mahkeme
+mahkûm
+mağdur
+miras
+muhbir
+noter
+otopsi
+rehine
+rüşvet
+sabotaj
+sanık
+sorgu
+soruşturma
+suikast
+suç
+suçlu
+susturucu
+şantaj
+şüpheli
+tehdit
+tutuklama
+vasiyetname
+yemin
+zehir
+çete
+şikâyet
+yasa
+hukuk
+yargıç
+dava
+duruşma salonu
+yalan ifade
+ifade vermek
+görgü tanığı
+tanık
+şahit
+ipucu
+cinayet
+cinayet silahı
+seri katil
+katil
+kiralık katil
+ceset
+olay yeri
+parmak izi almak
+aranıyor ilanı
+mafya
+mafya babası
+soygun
+banka soygunu
+soyguncu
+kar maskesi
+yankesici
+dolandırıcı
+kaçakçı
+adam kaçırma
+polis telsizi
+polis köpeği
+polis sireni
+karakola düşmek
+polis barikatı
+cop
+biber gazı
+çevik kuvvet
+silah ruhsatı
+gizli polis
+sivil polis
+gizli kamera
+dinleme cihazı
+yalan makinesi
+FBI
+CIA
+Interpol
+takip
+polis kovalamacası
+kaçak
+firari
+demir parmaklık
+hücre hapsi
+tünel kazmak
+idam
+ev hapsi
+elektronik kelepçe
+para cezası
+hız cezası
+alkolmetre
+haksızlık
+telif hakkı
+boşanma davası
+evlat edinme
+miras kavgası
+vasiyet
+hâkim tokmağı
+adalet terazisi
+avukat tutmak
+savunma
+suçüstü
+masumiyet
+karar açıklamak
+jüri
+sır küpü
+casusluk
+çift taraflı ajan
+şifreli mesaj
+sahte pasaport
+sahte kimlik
+sınır dışı edilmek
+kaçak geçiş
+hava korsanlığı
+korsan yayın
+siber suç
+kimlik hırsızlığı
+şiddet
+isyan çıkarmak

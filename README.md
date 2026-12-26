@@ -39,6 +39,8 @@ Her mod hem **çizimli** hem **kelimeli** oynanır. Oda sahibi lobide seçer.
 | Sade | 25 (9 / 8 / 7 / 1) | Bildiğiniz Codenames |
 | Sabotajlı | 25 | Kasa, sabotaj, kalkan, ayna, ses |
 | Kaos | 36 (13 / 12 / 10 / 1) | Sabotajlının hepsi, bomba, can yeleği, takas, riskli tahmin, roller |
+| Yarış | 25 (7 renkli / 1 siyah / 17 boş) | Takım yok, tek şef, 3 kişiden başlar. Gizli seçim ve kilit, X puana ilk ulaşan kazanır |
+| Tabu | Kart yok | Kelimeli: şefler sırayla sesli anlatır, rakip yasakları yakalar. Çizimli: iki şef aynı kelimeyi aynı anda çizer, ilk bilen takım alır |
 
 ## Kurallar
 
@@ -63,11 +65,27 @@ Her mod hem **çizimli** hem **kelimeli** oynanır. Oda sahibi lobide seçer.
 
 Bütün fiyat ve süreler `public/sabotage.js` dosyasında.
 
+## Yarış
+
+- Şef yedi renkli karttan 1-3 hedef seçer, tek ipucu verir. Diğerleri en çok hedef sayısı kadar kart seçip kilitler. Kilit değişmez, seçimler süre bitince ya da herkes kilitleyince birlikte açılır.
+- Doğru +1, yanlış −1, siyah −3. Turun en iyisine +2, eşitse önce kilitleyene. Şef, her hedef için en az yarısı bulduysa +1, herkes bulduysa +2 alır.
+- Her turda şef ve tahtadaki bütün kelimeler değişir. Seçilen puana (15, 20, 30, 40) ulaşan kazanır; başta eşitlik varsa bir tur daha oynanır.
+- **Hayatta kal:** Herkes birer kez şef olunca sonuncu elenir. Üç kişi kalınca eleme durur. Elenen hayalet olur: turda bir bedava sabotaj, çizerken şefe, tahminde seçtiği bir kişiye. Bir turda toplam en çok üç sabotaj atılır.
+
+## Tabu
+
+- Her takımda en az iki kişi. Her turda şef değişir, seçilen puana (10, 15, 20, 30) önce ulaşan kazanır.
+- **Kelimeli:** Konuşma oyunun dışında (Discord gibi) yapılır. Kelimeyi ve beş yasağı anlatan şef ile rakip görür. Bildiler +1, Tabu! −1, turda üç pas. Oda sahibi son kelimeyi geri alabilir. Maç iki takım eşit sayıda anlatınca biter.
+- **Çizimli:** Takım yalnızca kendi şefini görür, tahminini yazar. Büyük harf, boşluk ve Türkçe harf farkı sayılmaz. İlk bilen takım +1.
+- **Kartlar:** `data/tabu/kartlar.txt`, her satır `kelime: yasak, yasak, yasak, yasak, yasak`. Çizimlide lobideki kategoriler kullanılır.
+
 ## Yayıncı ayarı
 
 Giriş ekranı, lobi ve menüden oda kodu gizlenebilir. Kod başlıkta ve adres çubuğunda da görünmez, davet bağlantısı yine kopyalanır. Ayar o tarayıcıda kalır.
 
 ## Kelimeler
+
+28 kategoride 5.900'den fazla kelime ve 2.000'den fazla Tabu kartı var.
 
 `data/` içindeki her `.txt` bir kategoridir, her satır bir kelime. Yeni dosya eklersen lobide kendiliğinden görünür; görünen adını `words.js` içindeki `LABELS` listesine yazabilirsin.
 
@@ -88,6 +106,8 @@ Zorluk `data/zorluk/zor.txt` dosyasından gelir: oradaki kelimeler Kolay destede
 | `public/sabotage.js` | Sabotaj listesi ve hakları |
 | `public/sabotage-ui.js` | Sabotaj paneli ve efektler |
 | `public/roles.js` | Kaos rolleri |
+| `tabu.js`, `public/tabu-ui.js` | Tabu modunun kuralları ve ekranları |
+| `race.js`, `public/race-ui.js` | Yarış modunun kuralları ve ekranları |
 | `public/icons.js` | Çizgi simgeler |
 | `public/results.js` | İstatistik, seri ve kupa |
 | `public/fx.js` | Ses efektleri |

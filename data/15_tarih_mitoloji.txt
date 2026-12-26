@@ -38,3 +38,178 @@ Selçuklu
 Osmanlı
 Rönesans
 fetih
+albay
+amiral
+general
+mareşal
+komutan
+çavuş
+komando
+yeniçeri
+akıncı
+samuray
+ninja
+viking
+korsan
+kovboy
+kızılderili
+gladyatör arenası
+spartalı
+Truva atı
+Afrodit
+Eros
+Thor
+Nemrut
+Pandora'nın kutusu
+Aşil topuğu
+deniz kızı
+tek boynuzlu at
+ejderha
+Zümrüdüanka
+Tepegöz
+cin
+peri
+periler
+cadı
+cadı kazanı
+cadı süpürgesi
+büyü
+büyülü ayna
+iksir
+sihir
+sihirli değnek
+vampir
+kurt adam
+zombi
+hayalet
+canavar
+dev
+cüce
+efsane
+destan
+şahmeran
+Hızır
+asa
+taht kavgası
+imparatoriçe
+padişah
+hükümdar
+hakan
+hanedan
+harem
+veliaht
+şehzade
+saltanat
+ferman
+tuğra
+mühür yüzüğü
+kraliyet ailesi
+çar
+şah
+halife
+firavun mezarı
+lahit
+papirüs
+hazine
+hazine haritası
+define
+ganimet
+kılıç kuşanmak
+ok ve yay
+mızrak
+hançer
+miğfer
+zırhlı şövalye
+mancınık
+top
+top arabası
+tüfek
+tabanca
+mermi
+barut
+bomba
+el bombası
+mayın
+füze
+tank
+cephe
+donanma
+ordu
+savaş alanı
+meydan savaşı
+kuşatma
+işgal
+isyan
+darbe
+devrim
+ateşkes
+barış antlaşması
+antlaşma
+zafer
+yenilgi
+gazi
+şehit
+şehitlik
+kahraman
+esir
+esir kampı
+köle
+sürgün
+göç
+göçebe
+kurtuluş savaşı
+Çanakkale Savaşı
+İstanbul'un fethi
+Malazgirt
+Sakarya Savaşı
+dünya savaşı
+soğuk savaş
+cumhuriyetin ilanı
+harf devrimi
+şapka devrimi
+Lozan
+Nutuk
+Samsun'a çıkmak
+Bandırma Vapuru
+Seyit Onbaşı
+Nene Hatun
+Kanuni
+Yavuz Sultan Selim
+Hürrem Sultan
+Osman Gazi
+Barbaros Hayrettin
+Evliya Çelebi
+Kleopatra
+Sezar
+Napolyon
+Büyük İskender
+Cengiz Han
+Timur
+Attila
+Alparslan
+Spartaküs
+Jeanne d'Arc
+Kristof Kolomb
+Marco Polo
+taş devri
+buz devri
+mağara resmi
+mağara adamı
+tunç devri
+orta çağ
+sanayi devrimi
+Kavimler Göçü
+İpek Yolu
+Göbeklitepe
+Efes
+Babil Kulesi
+Stonehenge
+Nuh'un gemisi
+Berlin Duvarı
+matbaanın icadı
+giyotin
+engizisyon
+darağacı
+kervan
+fes
+müze eseri

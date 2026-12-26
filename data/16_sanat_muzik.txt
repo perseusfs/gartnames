@@ -7,7 +7,6 @@ karakalem
 suluboya
 yağlıboya
 tuval
-fırça
 palet
 müzik
 nota
@@ -38,3 +37,178 @@ bale
 konser
 senfoni
 orkestra
+akordeon
+arabesk
+ağıt
+büst
+dövme
+drama
+düet
+ebru
+eskiz
+flamenko
+halay
+hat sanatı
+horon
+illüstrasyon
+jest
+karaoke
+kaval
+kemençe
+kolaj
+koreografi
+kulis
+makyaj
+minyatür
+mürekkep
+mızıka
+müzikal
+müzik kutusu
+portre
+prova
+replik
+rol
+salsa
+samba
+saz
+solist
+sahne ışığı
+tango
+tulum çalmak
+türkü
+vals
+zeybek
+zurna
+ninni
+dans
+dans pisti
+halk oyunları
+oryantal
+hip hop
+rap
+rock
+heavy metal
+caz
+blues
+pop müzik
+klasik müzik
+elektronik müzik
+nakarat
+şarkı
+şarkı sözü
+beste
+albüm
+konser bileti
+konser alanı
+sokak müzisyeni
+müzik grubu
+ses teli
+sol anahtarı
+nota kağıdı
+metronom
+orkestra şefi
+baget
+pena
+gitar teli
+elektro gitar
+bateri solosu
+darbuka
+kaşık oyunu
+çan sesi
+blok flüt
+pan flüt
+gayda
+ses kaydı
+stüdyo
+yağlıboya tablo
+duvar resmi
+grafiti
+karikatür çizmek
+çizgi
+renk
+ana renk
+gökkuşağı renkleri
+kırmızı
+mavi
+yeşil
+sarı
+siyah
+beyaz
+turuncu
+mor
+pembe
+lacivert
+turkuaz
+bej
+gri
+kahverengi
+pastel boya
+kuru boya
+keçeli kalem
+boya paleti
+şövale
+resim sergisi
+sergi
+galeri
+vitray
+çini
+çömlek yapımı
+kil heykel
+oymacılık
+ahşap oyma
+örgü
+nakış
+kanaviçe
+halı dokuma
+kaligrafi
+kağıt katlama
+fotoğraf çekimi
+poz vermek
+vesikalık
+tiyatro oyunu
+tiyatro perdesi
+tiyatro maskesi
+gölge oyunu
+Karagöz
+Hacivat
+kukla tiyatrosu
+orta oyunu
+pandomim
+stand up
+doğaçlama
+alkış
+ayakta alkışlamak
+selam vermek
+rol yapmak
+seçmeler
+Mona Lisa
+Yıldızlı Gece
+Son Akşam Yemeği
+Leonardo da Vinci
+Picasso
+Van Gogh
+Michelangelo
+Frida Kahlo
+Mozart
+Beethoven
+Fazıl Say
+Âşık Veysel
+Barış Manço
+Neşet Ertaş
+Zeki Müren
+Sezen Aksu
+Tarkan
+Ajda Pekkan
+Michael Jackson
+Elvis Presley
+Beatles
+Kuğu Gölü
+mehter
+mehter takımı
+İstiklal Marşı
+serenat
+marş
+ilahi
+jenerik müziği
+zil sesi
+ıslık çalmak

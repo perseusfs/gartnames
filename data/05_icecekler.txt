@@ -28,3 +28,78 @@ kefir
 bitki çayı
 ıhlamur
 adaçayı
+cappuccino
+espresso
+kafein
+semaver
+demlik
+çaydanlık
+şampanya
+sıcak süt
+süt
+çikolatalı süt
+muzlu süt
+badem sütü
+keçi sütü
+anne sütü
+filtre kahve
+sütlü kahve
+soğuk kahve
+latte
+kahve çekirdeği
+kahve falı
+kahve fincanı
+kahve makinesi
+kahve molası
+kahve telvesi
+cezve
+fincan tabağı
+yeşil çay
+siyah çay
+papatya çayı
+elma çayı
+nane limon
+poşet çay
+demli çay
+açık çay
+kaçak çay
+çay bardağı
+çay kaşığı
+çay ocağı
+çay bahçesi
+çay saati
+çay molası
+ince belli bardak
+kesme şeker
+su bardağı
+su şişesi
+damacana
+su sebili
+pipet
+buz
+buz küpü
+limon dilimi
+kokteyl
+bira
+şarap
+kırmızı şarap
+rakı
+viski
+votka
+likör
+tekila
+bardak altlığı
+çeşme suyu
+buzlu kahve
+çilekli milkshake
+meyveli soda
+vişne suyu
+şeftali suyu
+domates suyu
+havuç suyu
+protein tozu
+köpüklü ayran
+yayık ayranı
+karbonat
+gazlı içecek
+içecek otomatı

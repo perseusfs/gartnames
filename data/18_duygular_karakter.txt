@@ -38,3 +38,158 @@ sakinlik
 neşelilik
 kararlılık
 hoşgörü
+depresyon
+dopamin
+ego
+empati
+farkındalık
+fobi
+halüsinasyon
+hipnoz
+meditasyon
+mobbing
+panik atak
+takıntı
+travma
+tükenmişlik
+uykusuzluk
+utanç
+mutluluk
+mutsuzluk
+can sıkıntısı
+yalnızlık
+aşk
+âşık olmak
+karşılıksız aşk
+ilk aşk
+ilk görüşte aşk
+platonik aşk
+kalp kırıklığı
+ayrılık acısı
+gözyaşı
+kahkaha
+gülümseme
+sırıtmak
+somurtmak
+surat asmak
+göz devirmek
+yüz kızarması
+sinir krizi
+sinirlenmek
+tepesi atmak
+pişmanlık
+vicdan azabı
+suçluluk
+hayal kırıklığı
+umutsuzluk
+çaresizlik
+şaşırmak
+hayret
+hayranlık
+tiksinti
+iğrenmek
+acıma
+merhamet
+minnettarlık
+özgüven
+çekingenlik
+yükseklik korkusu
+karanlık korkusu
+örümcek korkusu
+sahne korkusu
+ölüm korkusu
+kâbus
+stres
+gerginlik
+rahatlama
+bıkkınlık
+yorgunluk
+tembel
+çalışkan
+cimri
+cömert
+cesur
+korkak
+utangaç
+kıskanç
+inatçı
+sabırsız
+sabırlı
+dürüst
+yalancı
+ukala
+kibirli
+alçakgönüllü
+saf
+kurnaz
+zeki
+aptal
+dalgın
+unutkan
+sakar
+titiz
+dağınık
+düzenli
+konuşkan
+sessiz
+meraklı
+dedikoducu
+bencil
+fedakâr
+kaprisli
+şımarık
+duygusal
+mantıklı
+romantik
+karamsar
+iyimser
+gergin
+neşeli
+mutlu
+üzgün
+kızgın
+heyecanlı
+şaşkın
+yorgun
+bıkkın
+huysuz
+geveze
+patavatsız
+espri
+şaka
+alay etmek
+ağlama krizi
+gülme krizi
+mimik
+göz kırpma
+içine kapanık
+liderlik
+karizma
+çekicilik
+hırs
+azim
+disiplin
+motivasyon
+ilham
+tutku
+nostalji
+öfke nöbeti
+güven problemi
+aldatılmak
+terk edilmek
+barışmak
+küsmek
+hasret
+sıla hasreti
+vefasızlık
+nankörlük
+acımasızlık
+gaddar
+masum
+çocuksu
+olgun
+asi
+uysal
+delilik
+deli
+dahi

@@ -38,3 +38,181 @@ havaalanı
 liman
 terminal
 park
+avlu
+hamam
+kervansaray
+kiremit
+koridor
+kubbe
+lobi
+medrese
+pansiyon
+resepsiyon
+sarnıç
+teras
+turist
+çatı
+gecekondu
+metropol
+pasaport
+vize
+postane
+bar
+banka
+belediye
+karakol
+hapishane hücresi
+itfaiye binası
+mahkeme salonu
+adliye sarayı
+konsolosluk
+meclis
+kreş
+yurt
+yetimhane
+huzurevi
+sağlık ocağı
+acil servis
+laboratuvar
+rasathane
+gözlemevi
+hayvanat bahçesi
+botanik bahçesi
+çocuk parkı
+oyun alanı
+su parkı
+yüzme havuzu
+kaydırak
+plaj
+sahil
+kumsal
+sahil yolu
+balık pazarı
+semt pazarı
+pazar yeri
+alışveriş merkezi
+süpermarket kasası
+mağaza
+butik
+dükkân
+pastane
+kafe
+lokanta
+meyhane
+gece kulübü
+disko
+düğün salonu
+spor salonu
+halı saha
+hipodrom
+buz pisti
+kayak merkezi
+golf sahası
+futbol sahası
+tribün
+soyunma odası
+konser salonu
+opera binası
+sanat galerisi
+sergi salonu
+kültür merkezi
+kütüphane rafı
+kitapçı dükkânı
+kırtasiye
+köy
+köy evi
+kasaba
+şehir
+şehir merkezi
+başkent
+mahalle
+sokak
+cadde
+bulvar
+meydan
+çarşı
+kapalı çarşı
+pasaj
+çeşme
+havuz
+süs havuzu
+şadırvan
+gökdelen
+plaza
+site
+villa
+yazlık
+dağ evi
+ağaç evi
+kulübe
+çadır kent
+iglo
+baraka
+kerpiç ev
+ahşap ev
+müstakil ev
+daire
+çatı katı dairesi
+bahçe
+arka bahçe
+veranda
+garaj kapısı
+asansör
+merdiven basamağı
+yangın çıkışı
+şantiye
+inşaat
+harabe
+antik kent
+antik tiyatro
+amfitiyatro
+arkeolojik kazı
+sur
+zindan
+kuyu
+labirent
+mezarlık
+anıt
+anıt mezar
+katedral
+mescit
+külliye
+cemevi
+hayalet kasaba
+perili köşk
+sığınak
+gizli geçit
+mahzen
+şato
+rüzgar gülü
+yel değirmeni
+su değirmeni
+elektrik santrali
+nükleer santral
+rafineri
+maden ocağı
+çiftlik evi
+çöplük
+otel odası
+tatil köyü
+kamp alanı
+beş yıldızlı otel
+danışma
+bekleme salonu
+toplantı salonu
+ofis
+açık ofis
+sınıf
+öğretmenler odası
+kantin
+yemekhane
+kampüs
+amfi
+berber dükkânı
+kuaför salonu
+güzellik salonu
+hurdalık
+market arabası
+boş arsa
+sınır kapısı
+gümrük

@@ -11,12 +11,13 @@ let statScope = "stats";
 function renderResults() {
   const box = $("results"), over = S.phase === "over" && !S.held; box.hidden = !over;
   if (!over) { statScope = "stats"; return; }
+  if (S.race) return raceResults(box);
   if (!S.total) statScope = "stats";
   const list = S[statScope] || [], head = el("div", "res-head"); box.replaceChildren(head);
   head.append(el("h2", "", statScope === "total" ? "Seri istatistikleri" : "Oyun istatistikleri"));
   if (S.total) { const b = el("button", "link", statScope === "total" ? "Bu oyunu göster" : "Tüm seriyi göster"); b.type = "button"; b.onclick = () => { statScope = statScope === "total" ? "stats" : "total"; renderResults(); }; head.append(b); }
   const lead = el("ul", "leaders");
-  for (const [title, val, min] of LEADERS) {
+  for (const [title, val, min] of S.tabu ? tabuLeaders() : LEADERS) {
     const vals = list.map(s => [s, val(s)]).filter(([, v]) => v >= min);
     if (!vals.length) continue;
     const top = Math.max(...vals.map(([, v]) => v)), who = vals.filter(([, v]) => v === top).map(([s]) => s);
@@ -24,7 +25,7 @@ function renderResults() {
     const names = el("b"); who.forEach((s, i) => { if (i) names.append(", "); names.append(el("span", s.team, s.name)); });
     li.append(names, el("em", "", top)); lead.append(li);
   }
-  if (!lead.children.length) lead.append(el("li", "", "Bu oyunda hiç kart açılmadı."));
+  if (!lead.children.length) lead.append(el("li", "", S.tabu ? "Bu oyunda hiç kelime bilinmedi." : "Bu oyunda hiç kart açılmadı."));
   box.append(lead);
 }
 const seriesNeed = () => Math.floor(S.settings.series / 2) + 1;
@@ -36,6 +37,7 @@ function pips(t) {
   return p;
 }
 function scoreText() {
+  if (S.settings.race) return S.wins?.length ? "Kazanılan yarışlar: " + S.wins.map(w => `${w.name} ${w.n}`).join(", ") : "Henüz yarış bitmedi";
   const n = S.settings.series, s = `Kırmızı ${S.score.red}, Mavi ${S.score.blue}`;
   return n > 1 ? `Seri: ${s}. ${seriesNeed()} alan kazanır` : `Skor: ${s}`;
 }

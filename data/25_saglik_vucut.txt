@@ -1,0 +1,224 @@
+alerji
+alzheimer
+ameliyathane
+ameliyat
+antibiyotik
+aspirin
+astım
+aşı
+disleksi
+otizm
+böbrek
+karaciğer
+akciğer
+kalp
+mide
+bağırsak
+beyin
+omurga
+damar
+kan
+kan tahlili
+kas
+kemik
+kafatası
+eklem
+diz
+dirsek
+bilek
+omuz
+sırt
+göğüs
+karın
+göbek deliği
+bel
+kalça
+bacak
+ayak
+ayak parmağı
+kol
+el
+parmak
+başparmak
+serçe parmak
+yüzük parmağı
+avuç içi
+yumruk
+boyun
+ense
+gırtlak
+boğaz ağrısı
+çene
+yanak
+gamze
+burun deliği
+göz
+göz bebeği
+kirpik
+göz kapağı
+kulak
+kulak memesi
+ağız
+dudak
+dil
+damak
+diş
+diş eti
+yirmilik diş
+süt dişi
+azı dişi
+çürük diş
+dolgu
+diş teli
+protez diş
+alın
+saç
+kel
+kellik
+sakal
+keçi sakalı
+bıyık
+çil
+sivilce
+siyah nokta
+kırışıklık
+yara
+yara izi
+morluk
+şişlik
+yanık
+güneş yanığı
+çizik
+kesik
+burkulma
+kırık
+alçı
+sargı bezi
+dikiş izi
+serum
+şırınga
+şurup
+hap
+ilaç
+ilaç kutusu
+merhem
+krem
+vitamin
+ağrı kesici
+burun spreyi
+göz damlası
+grip
+nezle
+soğuk algınlığı
+ateş ölçmek
+öksürük
+hapşırık
+hıçkırık
+mide bulantısı
+kusma
+ishal
+kabızlık
+karın ağrısı
+baş ağrısı
+migren
+baş dönmesi
+diş ağrısı
+bel ağrısı
+kramp
+kaşıntı
+kızamık
+suçiçeği
+kabakulak
+uçuk
+kepek
+saç dökülmesi
+şeker hastalığı
+tansiyon
+tansiyon aleti
+kalp krizi
+felç
+verem
+veba
+kuduz
+sıtma
+salgın
+pandemi
+koronavirüs
+karantina
+sosyal mesafe
+hijyen
+el yıkamak
+bulaşıcı hastalık
+enfeksiyon
+iltihap
+röntgen
+ultrason
+MR çekimi
+tomografi
+EKG
+stetoskop
+muayene
+reçete
+rapor
+sedye
+ambulans sireni
+acil durum
+ilk yardım
+kalp masajı
+suni teneffüs
+organ bağışı
+kan bağışı
+hamilelik
+hamile
+doğumhane
+yeni doğan
+kuvöz
+emzirme
+ikiz
+üçüz
+tüp bebek
+renk körlüğü
+miyop
+katarakt
+işitme cihazı
+estetik ameliyat
+botoks
+masaj
+fizik tedavi
+akupunktur
+terapi
+diyet
+kalori
+kilo
+zayıflama
+obezite
+sağlıklı beslenme
+protein
+karbonhidrat
+kolesterol
+uyku
+derin uyku
+uyku düzeni
+nefes
+derin nefes
+nabız
+refleks
+DNA testi
+parmak izi okuyucu
+genç
+yaşlı
+ergen
+uzun boylu
+kısa boylu
+kaslı
+göbekli
+solak
+sağlak
+dövme izi
+duyu organı
+görme
+duyma
+koklama
+tatma
+dokunma
+sesi kısılmak

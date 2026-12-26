@@ -58,6 +58,14 @@
         <p id="lobbyIdle" class="idle"></p>
         <p id="lobbyScore" class="score-line"><span></span> <button type="button" class="link" data-act="score">Skoru sıfırla</button></p>
         <section id="chaosNote" class="chaos-note" hidden><h2>Kaos'ta herkese bir rol çıkar</h2><ul id="roleList" class="role-list"></ul></section>
+        <section id="tabuNote" class="race-note" hidden><h2>Bir tur nasıl geçer?</h2>
+          <ol class="tn-word"><li>Şefler sırayla <b>sesli</b> anlatır. Kelimeyi ve beş yasağı şef ile rakip görür.</li><li>Takımı bilince şef <b>Bildiler</b>'e basar, +1. Turda üç pas hakkı var.</li><li>Yasak kelime çıkarsa rakip <b>Tabu!</b> der, −1.</li></ol>
+          <ol class="tn-draw"><li>İki şefe aynı anda aynı kelime gelir, ikisi de çizer.</li><li>Takımlar yalnızca kendi şefini görür, tahminini <b>yazar</b>.</li><li>İlk bilen takım +1 alır, iki çizim yan yana açılır.</li></ol>
+          <p>Her turda şef değişir. <span class="tn-word">Maç, iki takım eşit sayıda anlatınca biter.</span></p></section>
+        <section id="raceNote" class="race-note" hidden><h2>Bir tur nasıl geçer?</h2>
+          <ol><li><b>Şef</b> yedi renkli karttan 1-3 hedef seçer, tek ipucu verir.</li><li><b>Diğerleri</b> gizlice seçip kilitler. Kilit değişmez.</li><li>Süre bitince herkesin seçimi birlikte açılır, şeflik sıradakine geçer.</li></ol>
+          <p>Doğru kart +1, yanlış −1, siyah −3. Turun en iyisine +2, eşitse önce kilitleyene. Şef, hedefi en az yarınız bulduysa +1, hepiniz bulduysa +2 alır.</p>
+          <p id="elimNote">Hayatta kal açık: herkes birer kez şef olunca sonuncu elenir. Hayalet olur, her turda bedava bir sabotaj atar.</p></section>
       </div>
       <fieldset id="settings" class="settings">
         <section class="box">
@@ -69,23 +77,31 @@
             <label><input type="radio" name="tier" value="plain"><span><b>Sade</b>25 kart. Bildiğiniz oyun.</span></label>
             <label><input type="radio" name="tier" value="sab"><span><b>Sabotajlı</b>25 kart. Rakibin ekranını boz.</span></label>
             <label><input type="radio" name="tier" value="chaos"><span><b>Kaos</b>36 kart. Sabotaj, bomba ve roller.</span></label>
+            <label><input type="radio" name="tier" value="race"><span><b>Yarış</b>Takım yok, tek şef. 3 kişiyle de olur.</span></label>
+            <label><input type="radio" name="tier" value="tabu"><span><b>Tabu</b>Kart yok. Anlat ya da çiz, takımın bilsin.</span></label>
           </div>
         </section>
         <section class="box rows">
-          <div class="set"><span>İpucu süresi</span><div class="seg" role="radiogroup" data-set="drawTime"><label><input type="radio" name="drawTime" value="60"><span>60</span></label><label><input type="radio" name="drawTime" value="90"><span>90</span></label><label><input type="radio" name="drawTime" value="120"><span>120</span></label><label><input type="radio" name="drawTime" value="180"><span>180</span></label><label><input type="radio" name="drawTime" value="0"><span>∞</span></label></div></div>
+          <div class="set only m-team m-race"><span>İpucu süresi</span><div class="seg" role="radiogroup" data-set="drawTime"><label><input type="radio" name="drawTime" value="60"><span>60</span></label><label><input type="radio" name="drawTime" value="90"><span>90</span></label><label><input type="radio" name="drawTime" value="120"><span>120</span></label><label><input type="radio" name="drawTime" value="180"><span>180</span></label><label><input type="radio" name="drawTime" value="0"><span>∞</span></label></div></div>
           <div class="set" id="inkRow"><span>Mürekkep</span><div class="seg" role="radiogroup" data-set="ink"><label><input type="radio" name="ink" value="az"><span>Az</span></label><label><input type="radio" name="ink" value="normal"><span>Normal</span></label><label><input type="radio" name="ink" value="sinirsiz"><span>Sınırsız</span></label></div></div>
-          <div class="set"><span>Seri</span><div class="seg" role="radiogroup" data-set="series"><label><input type="radio" name="series" value="1"><span>1</span></label><label><input type="radio" name="series" value="3"><span>3</span></label><label><input type="radio" name="series" value="5"><span>5</span></label><label><input type="radio" name="series" value="7"><span>7</span></label></div></div>
+          <div class="set only m-race"><span>Tahmin süresi</span><div class="seg" role="radiogroup" data-set="raceTime"><label><input type="radio" name="raceTime" value="45"><span>45</span></label><label><input type="radio" name="raceTime" value="60"><span>60</span></label><label><input type="radio" name="raceTime" value="90"><span>90</span></label></div></div>
+          <div class="set only m-race"><span>Kazanma puanı</span><div class="seg" role="radiogroup" data-set="goal"><label><input type="radio" name="goal" value="15"><span>15</span></label><label><input type="radio" name="goal" value="20"><span>20</span></label><label><input type="radio" name="goal" value="30"><span>30</span></label><label><input type="radio" name="goal" value="40"><span>40</span></label></div></div>
+          <div class="set only m-race"><span>Hayatta kal <small>4 kişi ve üstü</small></span><div class="seg" role="radiogroup" data-set="elim"><label><input type="radio" name="elim" value="1"><span>Açık</span></label><label><input type="radio" name="elim" value="0"><span>Kapalı</span></label></div></div>
+          <div class="set only m-tabu"><span>Tur süresi</span><div class="seg" role="radiogroup" data-set="tabuTime"><label><input type="radio" name="tabuTime" value="45"><span>45</span></label><label><input type="radio" name="tabuTime" value="60"><span>60</span></label><label><input type="radio" name="tabuTime" value="90"><span>90</span></label></div></div>
+          <div class="set only m-tabu"><span>Kazanma puanı</span><div class="seg" role="radiogroup" data-set="tabuGoal"><label><input type="radio" name="tabuGoal" value="10"><span>10</span></label><label><input type="radio" name="tabuGoal" value="15"><span>15</span></label><label><input type="radio" name="tabuGoal" value="20"><span>20</span></label><label><input type="radio" name="tabuGoal" value="30"><span>30</span></label></div></div>
+          <div class="set only m-tabu"><span>Sabotaj</span><div class="seg" role="radiogroup" data-set="tabuSab"><label><input type="radio" name="tabuSab" value="1"><span>Açık</span></label><label><input type="radio" name="tabuSab" value="0"><span>Kapalı</span></label></div></div>
+          <div class="set only m-team m-tabu"><span>Seri</span><div class="seg" role="radiogroup" data-set="series"><label><input type="radio" name="series" value="1"><span>1</span></label><label><input type="radio" name="series" value="3"><span>3</span></label><label><input type="radio" name="series" value="5"><span>5</span></label><label><input type="radio" name="series" value="7"><span>7</span></label></div></div>
           <details class="more" id="more"><summary>Kelimeler ve diğer ayarlar</summary>
             <div class="times">
-              <label>Şef <select id="rotate"><option value="1">Her oyunda değişsin</option><option value="0">Aynı kalsın</option></select></label>
-              <label>Tahmin süresi <select id="guessTime"></select></label>
-              <label>Doğru kart ödülü <select id="bonus"></select></label>
-              <label>Kelime zorluğu <select id="level"><option value="easy">Kolay, somut kelimeler</option><option value="mixed">Karışık</option><option value="hard">Zor, soyut kelimeler</option></select></label>
+              <label class="only m-team">Şef <select id="rotate"><option value="1">Her oyunda değişsin</option><option value="0">Aynı kalsın</option></select></label>
+              <label class="only m-team">Tahmin süresi <select id="guessTime"></select></label>
+              <label class="only m-team">Doğru kart ödülü <select id="bonus"></select></label>
+              <label class="needs-words">Kelime zorluğu <select id="level"><option value="easy">Kolay, somut kelimeler</option><option value="mixed">Karışık</option><option value="hard">Zor, soyut kelimeler</option></select></label>
             </div>
-            <div class="cats-head"><h3>Kelimeler</h3><button type="button" class="link" id="catsAll">Hepsini seç</button><button type="button" class="link" id="catsNone">Hiçbirini seçme</button></div>
+            <div class="needs-words"><div class="cats-head"><h3>Kelimeler</h3><button type="button" class="link" id="catsAll">Hepsini seç</button><button type="button" class="link" id="catsNone">Hiçbirini seçme</button></div>
             <div id="cats" class="cats"></div>
             <label for="custom">Kendi kelimeleriniz (virgülle ya da alt alta)</label>
-            <textarea id="custom" rows="2" maxlength="12000" placeholder="halı saha, kanka, vapur çayı"></textarea>
+            <textarea id="custom" rows="2" maxlength="12000" placeholder="halı saha, kanka, vapur çayı"></textarea></div>
           </details>
           <span id="poolSize"></span>
         </section>
@@ -101,6 +117,7 @@
         <h1 id="status"></h1>
         <p id="last" aria-live="polite"></p>
       </div>
+      <ol id="racers" class="racers" aria-label="Puanlar" hidden></ol>
       <div class="clock"><div id="timer" class="timer" role="timer"></div><button type="button" class="pause-btn" id="pauseBtn" data-act="pause" hidden></button></div>
       <section class="team blue" id="teamBlue"></section>
       <details class="menu" id="menu">
@@ -118,9 +135,16 @@
           <circle cx="166" cy="52" r="6" fill="#ffc93c"/><circle cx="186" cy="52" r="6" fill="#ffc93c"/><path d="M166 48v8M186 48v8" stroke="#1b1b2f" stroke-width="2.500"/><path d="M173 63h7l-3.500 4z" fill="#ff8fc0"/>
         </svg>
       </div>
+      <section id="tabuBox" class="tabu-box" hidden>
+        <form id="guessForm" class="guess-form" autocomplete="off"><input id="guessInput" maxlength="40" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="Tahminini yaz" aria-label="Tahminin"><button class="btn main">Gönder</button></form>
+        <ol id="guessList" class="guess-list" aria-live="polite"></ol>
+        <div id="tellBox"></div>
+      </section>
       <div id="actions" class="actions"></div>
     </section>
+    <div id="chefTabs" class="tabs chef-tabs" hidden><button type="button" data-tab="pick">Hedef seç</button><button type="button" data-tab="draw">Çiz</button></div>
     <section class="draw-side">
+      <div id="secret" class="secret" hidden></div>
       <div class="paper" id="paper">
         <canvas id="canvas" width="1600" height="1000"></canvas>
         <canvas id="mosaic" class="mosaic" aria-hidden="true" hidden></canvas>
@@ -136,8 +160,12 @@
         <input id="wordInput" class="word-input" maxlength="24" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Tek kelime yaz" aria-label="İpucu kelimesi" hidden>
         <strong id="wordClue" class="word-clue" hidden></strong>
         <p id="paperHint" class="paper-hint"></p>
+        <div id="tcard" class="tcard" hidden></div>
         <div id="objection" class="objection" role="alertdialog" aria-label="İtiraz" hidden></div>
       </div>
+      <div id="tbtns" class="tbtns" hidden></div>
+      <section id="duel" class="duel" aria-label="İki çizim" hidden></section>
+      <section id="round" class="round" aria-label="Tur sonucu" hidden></section>
       <section id="results" class="results" aria-label="İstatistikler" hidden></section>
       <div id="tools" class="tools" hidden></div>
       <div id="tabs" class="tabs" hidden><button type="button" data-tab="sab">Sabotaj</button><button type="button" data-tab="board">Tahta</button></div>
@@ -182,6 +210,15 @@
     <p><b>Riskli tahmin:</b> Sayı bittikten sonraki ek kart doğruysa size 2 puan, yanlışsa rakibe 2 puan.</p>
     <p><b>Roller:</b> Oyun başında herkese biri çıkar, herkes görür, oyunda bir kez kullanılır.</p>
     <div id="helpRoles" class="help-list"></div>
+    <h3>Yarış modu</h3>
+    <p>En az üç kişi, takım yok. Şef her tur değişir, tahtadaki kelimeler de yenilenir. Şef yedi renkli karttan 1-3 hedef seçer ve tek ipucu verir. Diğerleri en çok hedef sayısı kadar kart seçip <b>kilitler</b>. Kimse başkasının seçimini görmez; süre bitince ya da herkes kilitleyince hepsi açılır.</p>
+    <p><b>Puan:</b> Doğru kart +1, yanlış −1, siyah −3. Turun en iyisine +2, eşitse önce kilitleyene. Şef, her hedef için en az yarısı bulduysa +1, herkes bulduysa +2 alır. Seçilen puana ulaşan kazanır, başta eşitlik varsa bir tur daha oynanır.</p>
+    <p><b>Hayatta kal:</b> Herkes birer kez şef olunca sonuncu elenir ve hayalet olur. Hayalet kazanamaz, ipucu vermez; her turda bedava bir sabotaj atar, tahminde kime atacağını seçer. Üç kişi kalınca eleme durur.</p>
+    <h3>Tabu modu</h3>
+    <p>İki takım, her takımda en az iki kişi. Her turda şef değişir. Seçilen puana önce ulaşan takım kazanır.</p>
+    <p><b>Kelimeli:</b> Şefler sırayla, sesli anlatır. Kelimeyi ve beş yasağı anlatan şef ile rakip takım görür. Bilinince şef <b>Bildiler</b>'e basar, +1. Turda üç pas hakkı var. Yasak kelime ya da kökü söylenirse rakip <b>Tabu!</b> der, −1. Yanlış basılanı oda sahibi geri alır. Maç, iki takım eşit sayıda anlatınca biter.</p>
+    <p><b>Çizimli:</b> İki şef aynı kelimeyi aynı anda çizer. Takımlar yalnızca kendi şefini görür ve tahminini yazar. İlk bilen takım +1 alır. Büyük harf, boşluk ve Türkçe harf farkı sayılmaz.</p>
+    <p><b>Sabotaj:</b> Kelimelide bekleyen takım anlatana atar, çizimlide ajanlar rakip şefe. Tur sonunda iki kasaya da +1 gelir, çizimlide biri bildiyse yalnızca kaybedene. Yakalanan her tabu +1.</p>
     <h3>Seri ve itiraz</h3>
     <p>Oda sahibi 1, 3, 5 ya da 7 oyunluk seri seçer, yarıdan fazlasını alan kupayı kaldırır. Rakip şef kurala aykırı bir ipucu görürse itiraz edebilir; ipucunu veren şef kabul ederse sıra geçer.</p>
     <p class="fine">0 "bu ipucu bizim kartlarımızla ilgili değil", ∞ "önceki ipuçlarına da bakın" demektir. İkisinde de tahmin sınırsızdır.</p>
@@ -204,5 +241,7 @@
   <script src="/app.js"></script>
   <script src="/results.js"></script>
   <script src="/sabotage-ui.js"></script>
+  <script src="/race-ui.js"></script>
+  <script src="/tabu-ui.js"></script>
 </body>
 </html>

@@ -38,3 +38,160 @@ oyun kolu
 sunucu
 veri tabanı
 yazılım
+bildirim
+bitcoin
+buton
+faks
+hashtag
+internet
+parola
+piksel
+takipçi
+telgraf
+telsiz
+yedekleme
+yorum
+şifreleme
+antivirüs
+anakart
+e-posta
+beğeni
+powerbank
+mikroçip
+akıllı telefon
+cep telefonu
+ankesörlü telefon
+ev telefonu
+telefon kılıfı
+telefon kulübesi
+telefon rehberi
+ekran
+dokunmatik ekran
+ekran kartı
+ekran görüntüsü
+ekran koruyucu
+masaüstü
+oyun bilgisayarı
+oyun konsolu
+joystick
+playstation
+atari
+tetris
+USB bellek
+hafıza kartı
+hard disk
+CD
+DVD
+disket
+kaset
+walkman
+plak
+pikap iğnesi
+gramofon
+radyo istasyonu
+uydu anteni
+çanak anten
+baz istasyonu
+kablosuz internet
+wifi şifresi
+internet kafe
+web sitesi
+ana sayfa
+arama motoru
+arama geçmişi
+sosyal medya
+profil fotoğrafı
+hikaye atmak
+canlı yayın
+görüntülü arama
+sesli mesaj
+mesajlaşma
+emoji
+GIF
+meme
+filtre
+selfie
+selfie çubuğu
+tripod
+fotoğraf
+video
+güvenlik kamerası
+web kamerası
+yapay zeka
+sohbet robotu
+robot kol
+insansı robot
+sanal gerçeklik
+sanal gözlük
+3D yazıcı
+hologram ekran
+akıllı ev
+akıllı televizyon
+akıllı bileklik
+navigasyon
+GPS
+bluetooth
+uçak modu
+şarj istasyonu
+güneş paneli
+kart okuyucu
+QR kod
+barkod okuyucu
+yazarkasa
+hesap makinesi
+daktilo
+fotokopi makinesi
+projeksiyon cihazı
+lazer işaretleyici
+fiber internet
+bulut depolama
+güncelleme
+virüs taraması
+bilgisayar virüsü
+hacker
+siber saldırı
+şifre sıfırlama
+kullanıcı adı
+giriş yapmak
+çevrimiçi
+çevrimdışı
+indirme
+yükleme ekranı
+bağlantı hatası
+mavi ekran
+donmak
+kopyala yapıştır
+fare imleci
+mouse altlığı
+boşluk tuşu
+kısayol
+sekme
+tarayıcı geçmişi
+reklam engelleyici
+uygulama
+uygulama mağazası
+mobil oyun
+e-kitap
+e-devlet
+online ders
+video konferans
+mikrofon kapatmak
+kablosuz kulaklık
+kablosuz şarj
+batarya yüzdesi
+megafon
+hesap silme
+spam
+trol
+takipten çıkmak
+sessize almak
+mavi tik
+youtuber
+oyun yayını
+espor
+elektrikli araba
+otonom araç
+termal kamera
+metal dedektörü
+uzaktan kumanda
+elektronik sigara

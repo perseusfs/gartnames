@@ -38,3 +38,113 @@ eğrelti
 sarmaşık
 mantar
 trüf
+diken
+fidan
+kabuk
+kardelen
+kestane ağacı
+polen
+tohum
+yaprak
+çiçek
+çınar
+başak
+kök
+dal
+gövde
+tomurcuk
+filiz
+çalı
+çimen
+çim
+ot
+yabani ot
+saman
+saman balyası
+kozalak
+sedir
+akasya
+manolya
+ıhlamur ağacı
+incir ağacı
+ceviz ağacı
+elma ağacı
+çam ağacı
+meyve ağacı
+yasemin
+zambak
+sümbül
+nilüfer
+leylak
+kasımpatı
+sardunya
+gelincik tarlası
+hanımeli
+ayçiçeği
+karahindiba
+ısırgan otu
+aloe vera
+bonsai
+bambu
+sazlık
+kamış
+eğrelti otu
+çiçek buketi
+gül bahçesi
+gül dikeni
+gül yaprağı
+çelenk
+saksı bitkisi
+sera
+çiçek tozu
+pamuk tarlası
+buğday tarlası
+çay tarlası
+üzüm bağı
+meyve bahçesi
+sebze bahçesi
+bostan
+zeytinlik
+fındık bahçesi
+ağaç kabuğu
+ağaç kökü
+ağaç dalı
+ağaç gövdesi
+ağaç ev
+kuru yaprak
+kurumuş çiçek
+yaprak dökümü
+hasat
+gübre
+sulama
+tarla
+tarım
+çiftlik
+korkuluk
+yaban gülü
+yaban mersini
+zehirli mantar
+istiridye mantarı
+mantar şapkası
+çim biçme
+orman yangını
+yağmur ormanı
+çam ormanı
+orman yolu
+tahıl
+yulaf
+çavdar
+çeltik
+susam
+haşhaş
+tütün
+keten
+pamuk
+tarçın çubuğu
+biberiye
+kekik
+anason
+kimyon
+safran
+zencefil
+zerdeçal

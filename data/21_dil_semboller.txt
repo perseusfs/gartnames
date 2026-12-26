@@ -38,3 +38,166 @@ rakam
 sayı
 formül
 denklem
+argo
+alıntı
+bağlaç
+dipnot
+mecaz
+sözlük
+isim
+eş anlamlı
+zıt anlamlı
+büyük harf
+küçük harf
+sesli harf
+sessiz harf
+yazım yanlışı
+imla kılavuzu
+kısaltma
+lakap
+takma ad
+soyadı
+unvan
+hitap
+selamlama
+merhaba
+hoşça kal
+günaydın
+iyi geceler
+afiyet olsun
+geçmiş olsun
+başın sağ olsun
+kolay gelsin
+eline sağlık
+çok yaşa
+hoş geldiniz
+maşallah
+inşallah
+eyvallah
+ana dil
+yabancı dil
+İngilizce
+Türkçe
+Almanca
+Fransızca
+İspanyolca
+Arapça
+Çince
+Japonca
+Rusça
+işaret dili
+beden dili
+kuş dili
+Braille alfabesi
+mors alfabesi
+çivi yazısı
+el yazısı
+karalama
+altını çizmek
+başlık
+liste
+özet
+mektup
+not kağıdı
+günlük
+kompozisyon
+hikâye yazmak
+slogan atmak
+manşet atmak
+konuşma balonu
+yüzde işareti
+artı işareti
+eksi işareti
+eşittir
+çarpı işareti
+bölü işareti
+soru cümlesi
+parantez açmak
+kesme işareti
+üç nokta
+ok işareti
+tik işareti
+çarpı atmak
+kalp işareti
+yıldız işareti
+ünlem işareti
+uyarı işareti
+kuru kafa
+barış işareti
+yin yang
+ay yıldız
+beyaz bayrak
+kırmızı bayrak
+Türk bayrağı
+gökkuşağı bayrağı
+Kızılay
+park işareti
+girilmez levhası
+sigara içilmez
+tehlike işareti
+zafer işareti
+baş parmak
+marka
+parmak izi
+barkod
+numara
+telefon numarası
+kimlik numarası
+posta kodu
+Roma rakamları
+tek haneli
+milyon
+milyar
+düzine
+yarım
+çeyrek
+A'dan Z'ye
+tersten okumak
+kelime dağarcığı
+ağız dalaşı
+laf sokmak
+laf kalabalığı
+dili sürçmek
+damdan düşer gibi
+pireyi deve yapmak
+kulak misafiri
+göz boyamak
+burnu havada
+ayaklı gazete
+eli açık
+gözü kara
+tuzu kuru
+yufka yürekli
+çam devirmek
+pot kırmak
+kulp takmak
+devede kulak
+etekleri tutuşmak
+küplere binmek
+ateş püskürmek
+taş kalpli
+altın kalpli
+kör dövüşü
+baştan savma
+göz nuru
+ekmek parası
+ekmek kapısı
+buz kesmek
+ağzı kulaklarında
+nalları dikmek
+havanda su dövmek
+kan ter içinde
+bal gibi
+turp gibi
+incir çekirdeği
+timsah gözyaşları
+aslan payı
+kedi köpek gibi
+süt dökmüş kedi
+kuş uykusu
+kuş beyinli
+at gözlüğü
+eşek şakası
+balık hafızalı
+yılan hikâyesi
+kaplumbağa hızı

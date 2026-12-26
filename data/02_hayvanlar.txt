@@ -38,3 +38,222 @@ ahtapot
 yengeç
 kelebek
 arı
+akbaba
+alabalık
+albatros
+antilop
+atmaca
+ağaçkakan
+bizon
+boynuz
+bukalemun
+bulldog
+bülbül
+ceylan
+chihuahua
+denizanası
+doğan
+flamingo
+fok
+gaga
+gelincik
+goril
+hamsi
+hamster
+istakoz
+istiridye
+jaguar
+kalamar
+kanarya
+kanguru
+karga
+karides
+keklik
+kirpi
+koala
+kokarca
+kuyruk
+kuzgun
+kuğu
+kürk
+kırlangıç
+lama
+lemur
+leopar
+levrek
+leylek
+martı
+mercan
+midilli
+midye
+orangutan
+papağan
+pelikan
+pençe
+porsuk
+sardalya
+sazan
+solucan
+somon
+tarantula
+tay
+tazı
+uskumru
+yüzgeç
+zebra
+çakal
+çita
+şempanze
+sincap
+karaca
+akrep
+dinozor
+mamut
+tırtıl
+koza
+örümcek
+karınca
+sinek
+sivrisinek
+pire
+bit
+kene
+hamam böceği
+uğur böceği
+ateş böceği
+ağustos böceği
+cırcır böceği
+çekirge
+peygamber devesi
+yusufçuk
+eşek arısı
+kraliçe arı
+bal arısı
+güve
+termit
+salyangoz
+sümüklü böcek
+kırkayak
+sülük
+kertenkele
+iguana
+kobra
+çıngıraklı yılan
+piton
+anakonda
+engerek
+semender
+deniz kaplumbağası
+denizatı
+denizyıldızı
+deniz kestanesi
+vatoz
+yılan balığı
+kılıç balığı
+ton balığı
+balon balığı
+palyaço balığı
+japon balığı
+pirana
+katil balina
+mavi balina
+kutup ayısı
+kutup tilkisi
+boz ayı
+panda
+kırmızı panda
+ren geyiği
+sığır
+boğa
+öküz
+buzağı
+dana
+manda
+koç
+kuzu
+oğlak
+katır
+yarış atı
+pegasus
+gergedan
+su aygırı
+hipopotam
+sırtlan
+vaşak
+kunduz
+köstebek
+sıçan
+yarasa
+rakun
+karınca yiyen
+tembel hayvan
+ornitorenk
+tazmanya canavarı
+babun
+sokak kedisi
+sokak köpeği
+van kedisi
+ankara kedisi
+iran kedisi
+siyam kedisi
+kangal köpeği
+av köpeği
+kurt köpeği
+çoban köpeği
+buldok
+kaniş
+golden
+pitbull
+dalmaçyalı
+muhabbet kuşu
+saka kuşu
+sinek kuşu
+tavus kuşu
+hindi
+kaz
+civciv
+cennet kuşu
+tukan
+balık sürüsü
+kuş sürüsü
+göçmen kuş
+kuş yuvası
+kuş kafesi
+kuş tüyü
+kuş cenneti
+arı kovanı
+petek
+karınca yuvası
+örümcek ağı
+ahır
+kümes
+akvaryum
+köpek kulübesi
+kedi maması
+kedi kumu
+tasma
+ağızlık
+fil hortumu
+fil dişi
+yele
+toynak
+hörgüç
+tüy
+pul
+sürü
+yavru köpek
+yavru kedi
+evcil hayvan
+vahşi hayvan
+yırtıcı
+memeli
+sürüngen
+kemirgen
+kış uykusu
+kuluçka
+kamuflaj
+hayvan barınağı
+besin zinciri
+içgüdü
+yılan derisi
+timsah gözyaşı

@@ -8,7 +8,8 @@ const LABELS = {
   spor_oyun: "Spor ve oyun", bilim: "Bilim", tarih_mitoloji: "Tarih ve mitoloji", sanat_muzik: "Sanat ve müzik",
   medya_eglence: "Medya ve eğlence", duygular_karakter: "Duygular", soyut_kavramlar: "Soyut kavramlar",
   eylemler_durumlar: "Eylemler", dil_semboller: "Dil ve semboller", inanc_gelenek: "Gelenek ve inanç",
-  ozel_adlar: "Özel adlar", diger: "Diğer eşyalar"
+  ozel_adlar: "Özel adlar", diger: "Diğer eşyalar",
+  saglik_vucut: "Sağlık ve vücut", okul_is: "Okul ve iş", para_alisveris: "Para ve alışveriş", hukuk_suc: "Hukuk ve suç"
 };
 const norm = w => w.toLocaleLowerCase("tr");
 

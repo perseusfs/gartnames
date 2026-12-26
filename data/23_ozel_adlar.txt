@@ -38,3 +38,264 @@ Dede Korkut
 Süleyman
 Fatih
 Atatürk
+Atina
+Berlin
+Londra
+Madrid
+Moskova
+Pekin
+Paris
+Tokyo
+Seul
+Sidney
+Viyana
+Washington
+New York
+Los Angeles
+Las Vegas
+Barselona
+Amsterdam
+Brüksel
+Kahire
+Dubai
+Venedik
+Milano
+Prag
+Budapeşte
+Varşova
+Lizbon
+Stockholm
+Oslo
+Kopenhag
+Helsinki
+Saraybosna
+Bağdat
+Tahran
+Bakü
+Mekke
+Medine
+Kudüs
+Almanya
+Fransa
+İngiltere
+İtalya
+İspanya
+Portekiz
+Yunanistan
+Bulgaristan
+Rusya
+Ukrayna
+Hollanda
+Belçika
+İsviçre
+İsveç
+Norveç
+Finlandiya
+İzlanda
+İrlanda
+İskoçya
+Polonya
+Macaristan
+Romanya
+Azerbaycan
+Gürcistan
+İran
+Irak
+Suriye
+Fas
+Güney Afrika
+Hindistan
+Çin
+Japonya
+Kore
+Tayland
+Endonezya
+Avustralya
+Yeni Zelanda
+Kanada
+Amerika
+Meksika
+Brezilya
+Arjantin
+Küba
+Kıbrıs
+Vatikan
+Maldivler
+Grönland
+Madagaskar
+Avrupa
+Asya
+Afrika
+Antarktika
+Atlas Okyanusu
+Marmara Denizi
+Himalayalar
+Alpler
+Toroslar
+Ağrı Dağı
+Erciyes
+Uludağ
+Van Gölü
+Tuz Gölü
+Kızılırmak
+Sakarya Nehri
+Adıyaman
+Afyon
+Amasya
+Artvin
+Aydın
+Balıkesir
+Bolu
+Burdur
+Çanakkale
+Çorum
+Denizli
+Diyarbakır
+Edirne
+Elazığ
+Erzincan
+Erzurum
+Eskişehir
+Gaziantep
+Giresun
+Hakkâri
+Hatay
+Isparta
+Kars
+Kastamonu
+Kayseri
+Kocaeli
+Kütahya
+Malatya
+Manisa
+Kahramanmaraş
+Mersin
+Muğla
+Muş
+Nevşehir
+Niğde
+Rize
+Samsun
+Siirt
+Sinop
+Sivas
+Şanlıurfa
+Tekirdağ
+Tokat
+Tunceli
+Yalova
+Yozgat
+Zonguldak
+Marmaris
+Fethiye
+Alanya
+Kuşadası
+Kaş
+Bozcaada
+Gökçeada
+Büyükada
+Ölüdeniz
+Pamukkale
+Sümela Manastırı
+Nemrut Dağı
+Ayasofya
+Sultanahmet
+Topkapı Sarayı
+Dolmabahçe Sarayı
+Yerebatan Sarnıcı
+Kapalıçarşı
+Mısır Çarşısı
+Galata Kulesi
+Galata Köprüsü
+İstiklal Caddesi
+Taksim Meydanı
+Beyoğlu
+Kadıköy
+Üsküdar
+Beşiktaş
+Ortaköy
+Eminönü
+Haliç
+Çamlıca Kulesi
+Boğaz Köprüsü
+Rumeli Hisarı
+Miniatürk
+Atakule
+Kocatepe Camii
+Safranbolu
+Uzungöl
+Ayder Yaylası
+Aspendos
+Balıklıgöl
+Selimiye Camii
+Süleymaniye Camii
+Eyfel Kulesi
+Pisa Kulesi
+Big Ben
+Özgürlük Heykeli
+Çin Seddi
+Tac Mahal
+Kolezyum
+Louvre Müzesi
+Mısır Piramitleri
+Sfenks
+Beyaz Saray
+Kremlin
+Machu Picchu
+Niagara Şelalesi
+Büyük Kanyon
+Disneyland
+Merkür
+Neptün
+Uranüs
+Plüton
+Galatasaray
+Fenerbahçe
+Trabzonspor
+Real Madrid
+Fatih Terim
+Messi
+Ronaldo
+Maradona
+Arda Güler
+Hakan Şükür
+Naim Süleymanoğlu
+Mete Gazoz
+Filenin Sultanları
+Michael Jordan
+Muhammed Ali
+Usain Bolt
+Lefter
+Sabiha Gökçen
+İsmet İnönü
+Zübeyde Hanım
+Gandhi
+Nelson Mandela
+Shakespeare
+Steve Jobs
+Elon Musk
+Bill Gates
+Neil Armstrong
+Aziz Nesin
+Mehmet Akif Ersoy
+Ferhat ile Şirin
+Temel ile Dursun
+Köroğlu
+Coca-Cola
+McDonald's
+Google
+YouTube
+Instagram
+WhatsApp
+TikTok
+Netflix
+Twitter
+Facebook
+Apple
+Ferrari
+Mercedes
+Togg
+Nike
+Türk Hava Yolları
+TRT
+Eurovision

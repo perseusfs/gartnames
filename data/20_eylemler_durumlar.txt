@@ -38,3 +38,314 @@ kaçmak
 kovalamak
 pişirmek
 temizlemek
+eğitmek
+korumak
+oynamak
+çalışmak
+imzalamak
+öğretmek
+eritmek
+karıştırmak
+süslemek
+tatmak
+ısırmak
+ezmek
+denemek
+dikmek
+giymek
+durmak
+beğenmek
+engellemek
+kaydetmek
+paylaşmak
+silmek
+taramak
+öğrenmek
+onarmak
+dinlenmek
+gezmek
+kaybolmak
+batmak
+ısınmak
+üşümek
+titremek
+terlemek
+aydınlatmak
+büyütmek
+kazmak
+soğutmak
+affetmek
+cezalandırmak
+dönüşmek
+kandırmak
+kazanmak
+saldırmak
+savaşmak
+susturmak
+övmek
+anlatmak
+savunmak
+tartışmak
+düşünmek
+hatırlamak
+hissetmek
+iyileşmek
+korkmak
+rahatlamak
+unutmak
+üzülmek
+sevinmek
+sarılmak
+inanmak
+öpmek
+el sıkışmak
+el sallamak
+tokalaşmak
+alkışlamak
+dans etmek
+şarkı söylemek
+esnemek
+hapşırmak
+öksürmek
+hıçkırmak
+geğirmek
+horlamak
+kaşınmak
+gıdıklamak
+tırnak yemek
+göz kırpmak
+çiğnemek
+yutmak
+yalamak
+üflemek
+koklamak
+dokunmak
+itmek
+çekmek
+fırlatmak
+vurmak
+tekmelemek
+tokat atmak
+yumruklamak
+boğuşmak
+sürünmek
+emeklemek
+takla atmak
+amuda kalkmak
+çömelmek
+eğilmek
+diz çökmek
+tökezlemek
+yuvarlanmak
+sallanmak
+dönmek
+geri geri yürümek
+sıraya girmek
+beklemek
+gecikmek
+yetişmek
+acele etmek
+erken kalkmak
+uyuyakalmak
+kestirmek
+rüya görmek
+sayıklamak
+uyurgezerlik
+duş almak
+diş fırçalamak
+yüz yıkamak
+tıraş olmak
+saç taramak
+saç kestirmek
+makyaj yapmak
+parfüm sıkmak
+ütü yapmak
+çamaşır asmak
+bulaşık yıkamak
+yemek yapmak
+toz almak
+süpürmek
+cam silmek
+çöp atmak
+yatak toplamak
+kahve içmek
+çay demlemek
+kahvaltı yapmak
+oruç tutmak
+sofra kurmak
+masa toplamak
+yemek yemek
+su içmek
+kızartmak
+haşlamak
+kaynatmak
+doğramak
+soymak
+rendelemek
+yoğurmak
+dondurmak
+ısıtmak
+alışveriş yapmak
+pazarlık etmek
+para çekmek
+para saymak
+ödemek
+borç vermek
+satmak
+satın almak
+iade etmek
+sipariş vermek
+tartmak
+ölçmek
+saymak
+toplamak
+çarpmak
+bölmek
+kopya çekmek
+ezberlemek
+parmak kaldırmak
+not almak
+sınava girmek
+mezun olmak
+ders çalışmak
+kitap okumak
+mektup yazmak
+mesaj atmak
+telefonla konuşmak
+telefonu kapatmak
+fotoğraf çekmek
+video çekmek
+film izlemek
+müzik dinlemek
+oyun oynamak
+gol atmak
+maç izlemek
+spor yapmak
+antrenman yapmak
+ağırlık kaldırmak
+ip atlamak
+top sektirmek
+balık tutmak
+avlanmak
+kamp kurmak
+ateş yakmak
+mangal yapmak
+piknik yapmak
+çiçek sulamak
+ağaç dikmek
+çim biçmek
+köpek gezdirmek
+ata binmek
+bisiklet sürmek
+araba sürmek
+park etmek
+fren yapmak
+sollamak
+korna çalmak
+kaza yapmak
+otostop çekmek
+uçağı kaçırmak
+bavul hazırlamak
+taşınmak
+ev temizlemek
+kapıyı çalmak
+kapıyı kilitlemek
+anahtarı unutmak
+zile basıp kaçmak
+gizlenmek
+saklanmak
+gözetlemek
+takip etmek
+çalmak
+kundaklamak
+kurtarmak
+yardım etmek
+boğulmak
+yanmak
+ıslanmak
+kurulanmak
+güneşlenmek
+patlamak
+çatlamak
+dökmek
+doldurmak
+boşaltmak
+sıkmak
+bağlamak
+dikiş dikmek
+örgü örmek
+katlamak
+buruşturmak
+yırtmak
+delmek
+vidalamak
+zımparalamak
+inşa etmek
+yıkmak
+devirmek
+doğmak
+doğurmak
+büyümek
+yaşlanmak
+ölmek
+evlenmek
+evlenme teklifi
+nişanlanmak
+boşanmak
+tanışmak
+buluşmak
+randevulaşmak
+ayrılmak
+kavga etmek
+özür dilemek
+teşekkür etmek
+selamlaşmak
+vedalaşmak
+davet etmek
+kutlamak
+hediye vermek
+mum üflemek
+dilek dilemek
+dua etmek
+yemin etmek
+söz vermek
+yalan söylemek
+sır saklamak
+itiraf etmek
+itiraz etmek
+şikâyet etmek
+ikna etmek
+tehdit etmek
+oy vermek
+seçmek
+karar vermek
+vazgeçmek
+pes etmek
+başarmak
+başlamak
+bitirmek
+denize girmek
+dalga geçmek
+taklit etmek
+fal bakmak
+poz kesmek
+kıskanmak
+özlemek
+nefret etmek
+şaka yapmak
+espri yapmak
+sıkılmak
+gururlanmak
+zayıflamak
+kilo almak
+acıkmak
+susamak
+doymak
+hastalanmak
+aşı olmak
+bayılmak
+ayılmak
+kusmak
+kan vermek
+ilaç içmek
+sigarayı bırakmak

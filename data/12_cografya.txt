@@ -11,7 +11,6 @@ uçurum
 nehir
 ırmak
 dere
-çay
 göl
 deniz
 okyanus
@@ -32,9 +31,163 @@ deprem
 heyelan
 çığ
 fırtına
-hortum
 kasırga
 gökkuşağı
 şimşek
 yıldırım
 sis
+buzdağı
+doruk
+dolu
+duman
+ekvator
+enlem
+boylam
+erozyon
+gelgit
+gölet
+günbatımı
+kaplıca
+kar
+kuraklık
+sarkıt
+dikit
+sağanak
+sel
+tayfun
+tsunami
+yağmur
+gölge
+lodos
+poyraz
+meltem
+rüzgâr
+kıta
+zirve
+patika
+ekosistem
+gün doğumu
+gündüz
+gece
+sabah
+akşam
+öğle
+şafak
+alacakaranlık
+dolunay
+yarım ay
+hilal
+yıldız
+kayan yıldız
+kuyruklu yıldız
+güneş tutulması
+ay tutulması
+samanyolu
+kutup ışıkları
+gökyüzü
+bulut
+kara bulut
+yağmur damlası
+sağanak yağış
+gök gürültüsü
+su birikintisi
+ıslak zemin
+çamur
+toprak
+taş
+kaya
+çakıl taşı
+kum
+kum fırtınası
+kum tepesi
+toz bulutu
+buz sarkıtı
+kar tanesi
+kar topu
+kardan adam
+kar fırtınası
+don
+kırağı
+çiy
+ayaz
+sıcak hava dalgası
+nem
+serap
+vaha
+bozkır
+savana
+çayır
+yamaç
+dağ geçidi
+sıradağ
+yanardağ
+lav
+artçı deprem
+fay hattı
+toprak kayması
+çukur
+obruk
+peri bacası
+mercan resifi
+ıssız ada
+adacık
+kıyı
+dev dalga
+akıntı
+girdap
+sığ su
+derin deniz
+su kaynağı
+çağlayan
+bahar
+ilkbahar
+yaz
+sonbahar
+kış
+mevsim
+yaz tatili
+cemre
+iklim
+iklim değişikliği
+küresel ısınma
+hava durumu
+sıcaklık
+sera etkisi
+hava kirliliği
+çevre kirliliği
+asit yağmuru
+geri dönüşüm
+kuzey
+güney
+doğu
+batı
+kuzey kutbu
+güney kutbu
+dünya haritası
+atlas
+küre
+ülke
+sınır çizgisi
+nüfus
+deniz seviyesi
+maden
+altın madeni
+kömür
+petrol
+doğal gaz
+elmas
+yakut
+zümrüt
+altın
+gümüş
+bakır
+demir
+mermer
+granit
+kireç
+kil
+krater gölü
+milli park
+vahşi doğa
+ufuk
+ufuk çizgisi

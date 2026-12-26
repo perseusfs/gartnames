@@ -1,7 +1,7 @@
 /* Sabotaj paneli, kalkan ve efektlerin ekrana yansıması. app.js'in yardımcılarını kullanır. */
 const sab = { timed: null, endless: null, desk: new Set(), openAt: 0, coolUntil: 0, timer: null, frame: null };
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-const isGuesser = () => S.phase === "guessing" && !S.held && !S.paused && !S.objection && me().team === S.turn && me().role === "agent";
+const isGuesser = () => S.phase === "guessing" && !S.held && !S.paused && !S.objection && me().team === S.turn && me().role === "agent" && !S.race?.locked.includes(S.me);
 const isVictim = e => (e.where === "agent" ? isGuesser() : isSpyTurn());
 const isFrozen = () => ["dondur", "kalem"].includes(sab.timed?.type) && sab.until > Date.now();
 /* Rakip kalemi: atan kişi birkaç saniye rakibin kâğıdına çizer */
@@ -18,6 +18,7 @@ function renderSabotage() {
     sab.state = S; clearTimeout(sab.openTimer);
     const wait = S.sab?.openIn || 0; sab.openAt = Date.now() + wait;
     if (wait) sab.openTimer = setTimeout(() => { if (S) renderPanel(); }, wait + 60);
+    const left = S.sab?.busy?.[0] || 0; sab.busyUntil = Date.now() + left; clearTimeout(sab.busyTimer); if (left) sab.busyTimer = setTimeout(() => { if (S) renderPanel(); }, left + 60);
   }
   const s = S.sab, on = !!s && !S.held && !S.paused, timed = on ? s.effect : null, endless = on ? s.endless : null;
   const id = e => (e ? `${S.clue.id}:${e.where}:${e.type}` : "");
@@ -52,7 +53,7 @@ function applyEffects() {
   const pen = mine.filter(e => e.where === "draw").map(e => e.type), desk = mine.filter(e => e.where !== "draw").map(e => e.type);
   sab.now = mine.map(e => e.type).join(); sab.desk = new Set(desk);
   pad.setFx(pen);
-  $("boardWrap").dataset.fx = desk.join(" ");
+  $("boardWrap").dataset.fx = $("tcard").dataset.fx = desk.join(" "); if (S?.tabu) renderCard();
   $("paper").classList.toggle("covered", sab.desk.has("ortu"));
   $("wordInput").classList.toggle("mirror", sab.desk.has("tersyaz"));
   if (!sab.desk.has("kacan")) $("submitBtn").style.transform = "";
@@ -66,10 +67,11 @@ function applyEffects() {
   cv.classList.toggle("shiver", pen.includes("titrek"));
   const cat = sab.timed?.type === "kedi" ? sab.timed : null;
   if (cat) document.body.style.setProperty("--walk", sab.total + "ms");
-  $("cat").classList.toggle("walk", cat?.where === "draw");
-  $("catBoard").classList.toggle("walk", !!cat && cat.where !== "draw");
+  const sheet = e => ["draw", "tell"].includes(e?.where);
+  $("cat").classList.toggle("walk", sheet(cat));
+  $("catBoard").classList.toggle("walk", !!cat && !sheet(cat));
   const many = sab.timed?.type === "kediler" ? sab.timed : null;
-  herd($("herdPaper"), many?.where === "draw"); herd($("herdBoard"), !!many && many.where !== "draw");
+  herd($("herdPaper"), sheet(many)); herd($("herdBoard"), !!many && !sheet(many));
   pad.half = S?.clue?.id % 2 ? "left" : "right";
   $("half").hidden = !pen.includes("yarim"); $("half").className = "half " + pad.half;
   pad.only = S?.clue?.id % 2 ? 5 : 8;
@@ -81,7 +83,7 @@ function applyEffects() {
   mosaic(sab.desk.has("piksel"));
   cards.forEach((b, i) => { if (S?.cards[i]) writeWord(b.firstChild, S.cards[i].word); });
   // Dondurma: kalem, yazı ve gönderme kapanır, çözülünce kendiliğinden açılır
-  $("game").classList.toggle("frozen", sab.timed?.type === "dondur"); $("game").classList.toggle("penless", sab.timed?.type === "kalem");
+  $("game").classList.toggle("frozen", sab.timed?.type === "dondur" && (!S?.tabu || isVictim(sab.timed))); $("game").classList.toggle("penless", sab.timed?.type === "kalem");
   if (S && isSpyTurn()) {
     $("wordInput").disabled = !isDrawer(); syncSubmit();
   }
@@ -184,9 +186,9 @@ function headline(title, text) {
 }
 /* Bir güç düğmesi: simge, ad, bedel */
 function powerBtn(d, { name = d.name, cost = d.cost, note = "", off = false, cls = "", on }) {
-  const b = el("button", "sab-btn " + cls), c = el("span", "cost", cost === 0 ? "bedava" : String(cost)); b.type = "button"; b.disabled = off;
+  const b = el("button", "sab-btn " + cls), c = el("span", "cost", cost === null ? "" : cost === 0 ? "bedava" : String(cost)); b.type = "button"; b.disabled = off;
   const label = el("small", "", name); if (note) label.append(el("em", "", note));
-  b.append(icon(d.icon, 26), c, label); b.setAttribute("aria-label", `${name}${note ? ", " + note : ""}, ${cost === 0 ? "bedava" : cost + " puan"}`); b.onclick = on; return b;
+  b.append(icon(d.icon, 26), c, label); b.setAttribute("aria-label", `${name}${note ? ", " + note : ""}, ${!cost ? "bedava" : cost + " puan"}`); b.onclick = on; return b;
 }
 function shieldPanel(s) {
   const purse = s.purse[me().team], up = s.shield.kind, vest = S.chaos?.vests[me().team], sell = S.chaos && vest === null;
@@ -202,16 +204,17 @@ function shieldPanel(s) {
   } };
 }
 function attackPanel(s) {
-  const guess = s.stage === "agent", list = Sabotage[s.stage], purse = s.purse[me().team], free = me().perk === "korsan" && me().perkState === "armed";
-  const left = Math.min(s.mine.draw, s.teamLeft), ready = s.stage === "draw" ? Ops.hasInk(drawings[S.clue.id] || []) : Date.now() >= sab.openAt;
-  const why = !left ? (s.mine.draw ? "Takımın bu ipucundaki hakkı bitti." : "Sabotajını attın, sıra takım arkadaşlarında.") : !purse && !free ? "Kasa boş. Doğru kart açınca dolar."
-    : !ready ? (s.stage === "draw" ? "Çizmeye başlayınca atabilirsin." : "Birazdan atabilirsin.") : "Birini seç. Kalıcı olanlar " + (guess ? "tur bitene" : "ipucu gelene") + " kadar sürer.";
-  const off = !ready, busy = [!!sab.timed, !!sab.endless], cooling = sab.coolUntil > Date.now(), boss = S.chaos && me().role === "spy", mine = S.chaos?.mine;
-  return { sig: JSON.stringify([s.stage, S.clue.id, why, off, busy, purse, free, s.used, s.mine.hand, s.mine.sound, cooling, boss, mine]), build() {
-    const out = [headline(guess ? "Ajanları şaşırt" : s.stage === "word" ? "Şefi sabote et" : "Çizimi sabote et", why)];
+  const guess = s.stage === "agent", list = Sabotage[s.stage], purse = s.free ? 99 : s.purse[me().team], free = !!s.free || me().perk === "korsan" && me().perkState === "armed";
+  const left = Math.min(s.mine.draw, s.teamLeft), ready = s.stage === "draw" && !S.tabu ? Ops.hasInk(drawings[S.clue.id] || []) : Date.now() >= sab.openAt;
+  const why = !left ? (s.mine.draw ? s.free ? "Bu turun üç sabotajı da atıldı." : "Takımın bu ipucundaki hakkı bitti." : s.free ? "Sabotajını attın, sonraki turda yenisi gelir." : "Sabotajını attın, sıra takım arkadaşlarında.") : !purse && !free ? S.tabu ? "Kasa boş. Tur bitince dolar." : "Kasa boş. Doğru kart açınca dolar."
+    : !ready ? (s.stage === "draw" && !S.tabu ? "Çizmeye başlayınca atabilirsin." : "Birazdan atabilirsin.") : "Birini seç. Kalıcı olanlar " + (guess || S.tabu ? "tur bitene" : "ipucu gelene") + " kadar sürer.";
+  const off = !ready, busy = s.busy ? [sab.busyUntil > Date.now(), s.busy[1]] : [!!sab.timed, !!sab.endless], cooling = sab.coolUntil > Date.now(), boss = S.chaos && me().role === "spy", mine = S.chaos?.mine;
+  return { sig: JSON.stringify([s.stage, S.clue.id, why, off, busy, purse, free, s.used, s.mine.hand, s.mine.sound, cooling, boss, mine, s.mine.prey, prey]), build() {
+    const out = [headline(guess ? (s.free ? "Birini şaşırt" : "Ajanları şaşırt") : s.stage === "tell" ? "Anlatanı sabote et" : s.stage === "word" ? "Şefi sabote et" : "Çizimi sabote et", why)];
+    if (s.free && guess && left) out.push(preyRow(s.mine.prey));
     const item = (type, cls = "") => {
-      const d = list[type], spent = s.used.includes(type), heavy = d.cost >= Sabotage.HEAVY, cost = free && !heavy ? 0 : d.cost;
-      const b = powerBtn(d, { cost, note: type === "sure" ? "5 saniyesi kalır" : type === "dondur" ? "20 saniye" : type === "dok" ? "yarısı gider" : d.endless ? "kalıcı" : "", cls: cls + (spent ? " spent" : ""), off: off || spent || cost > purse || busy[d.endless ? 1 : 0], on: () => throwSab(type) });
+      const d = list[type], spent = s.used.includes(type), heavy = d.cost >= Sabotage.HEAVY, cost = s.free ? null : free && !heavy ? 0 : d.cost;
+      const b = powerBtn(d, { cost, note: type === "sure" ? "5 saniyesi kalır" : type === "dondur" ? (S.tabu ? "10 saniye" : "20 saniye") : type === "dok" ? "yarısı gider" : d.endless ? "kalıcı" : "", cls: cls + (spent ? " spent" : ""), off: off || spent || cost > purse || busy[d.endless ? 1 : 0], on: () => throwSab(type) });
       b.dataset.sab = type; return b;
     };
     // Hak ya da puan kalmadıysa düğmeler yer kaplamasın
@@ -223,7 +226,7 @@ function attackPanel(s) {
       if (mine !== null) out.push(headline("Bomban kurulu:", `${S.cards[mine].word} kartında. Kendi takımın da açabilir.`));
       else { const b = powerBtn({ icon: "bomb", name: "Bomba koy", cost: Sabotage.BOMB }, { note: "tarafsız karta, açan sıra kaybeder", off: purse < Sabotage.BOMB, cls: "flat wide", on: () => acts.bomb() }); b.id = "bombBtn"; out.push(b); }
     }
-    if (guess) {
+    if (guess || s.stage === "tell") {
       const wrap = el("div", "sound-row"), row = el("div", "sounds"); wrap.append(el("small", "", s.mine.sound ? `Ses at, bedava. ${s.mine.sound} hakkın var.` : "Ses hakkın bitti."));
       if (s.mine.sound) for (const [type, d] of Object.entries(Sabotage.sound)) {
         const b = el("button", "sound-btn"); b.append(icon(d.icon, 22)); b.type = "button"; b.dataset.sab = type; b.title = d.name; b.setAttribute("aria-label", d.name); b.disabled = cooling;
@@ -250,7 +253,10 @@ $("paper").addEventListener("pointerdown", e => {
   setAim(null); go([f((e.clientX - r.left) / r.width, Ops.W), f((e.clientY - r.top) / r.height, Ops.H)]);
 });
 function throwSab(type) {
-  const d = Sabotage[S.sab.stage][type], clue = S.clue.id, go = at => ask("sabotage", { type, clue, at });
+  const d = Sabotage[S.sab.stage][type], clue = S.clue.id, who = S.race && S.sab.stage === "agent" ? preyNow(S.sab.mine.prey) : undefined;
+  if (who === null) return toast("Sabotaj atabileceğin kimse kalmadı.");
+  const go = async at => { const r = await ask("sabotage", { type, clue, at, who }); if (r.ok && who) toast(`${d.name}, ${S.players.find(p => p.id === who)?.name} adlı oyuncuya gitti.`); };
+  if (S.tabu) return ask("sabotage", { type, clue }).then(r => { if (r.ok) toast(`${d.name} rakibe gitti.`); });
   if (!d.pick) return go();
   setAim(d.pick === "paper" ? { paper: true, text: "Kâğıtta lekeyi atacağın yere dokun.", go }
     : { n: d.pick === "card" ? 1 : 3, text: d.pick === "card" ? "Sahte işaret koyacağın kartı seç." : ["Kapatacağın üç kartı seç.", "İki kart daha seç.", "Bir kart daha seç."], go });
@@ -317,6 +323,6 @@ function sticker(name, text) {
 /* Sesi kapalı olan da görsün diye tahtada bir çıkartma belirir */
 socket.on("noise", ({ type, by }) => {
   const d = Sabotage.sound[type];
-  if (!d || !S || S.phase !== "guessing") return;
+  if (!d || !S || !["guessing", "telling"].includes(S.phase)) return;
   Fx.play(type); sticker(d.icon, by);
 });

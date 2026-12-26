@@ -19,7 +19,6 @@ atletizm
 maraton
 yüzme
 dalış
-bisiklet
 kayak
 snowboard
 paten
@@ -33,8 +32,260 @@ bilardo
 bowling
 dart
 frizbi
-kürek
 yelken
 tırmanış
 sörf
 kamp
+aikido
+antrenman
+asist
+bandaj
+beraberlik
+deplasman
+derbi
+domino
+faul
+forvet
+frikik
+hamle
+kondisyon
+korner
+monopoly
+nakavt
+ofsayt
+okey
+olimpiyat
+origami
+pehlivan
+penaltı
+piyon
+podyum
+ralli
+ring
+rövanş
+sprint
+taraftar
+tekme
+tezahürat
+vezir
+yapboz
+çadır
+şampiyona
+şampiyon
+egzersiz
+şınav
+mekik
+barfiks
+squat
+koşu bandı
+dambıl
+ağırlık kaldırma
+ısınma
+esneme
+yoga
+pilates
+zumba
+aerobik
+fitness
+spor çantası
+atlıkarınca
+fırıldak
+kartopu
+misket
+saklambaç
+salıncak
+tahterevalli
+sapan
+trambolin
+topaç
+körebe
+seksek
+ip atlama
+yakan top
+mendil kapmaca
+evcilik
+kovalamaca
+köşe kapmaca
+sandalye kapmaca
+halat çekme
+çuval yarışı
+yumurta tokuşturma
+adam asmaca
+isim şehir
+sessiz sinema
+tabu
+kelime oyunu
+bulmaca
+sudoku
+zekâ küpü
+zar
+iskambil
+joker kartı
+maça ası
+kupa kızı
+blöf
+kumarhane
+tombala
+piyango
+şans oyunu
+kazı kazan
+bahis
+masa oyunu
+lego
+oyuncak bebek
+oyuncak araba
+oyuncak ayı
+peluş oyuncak
+oyun hamuru
+kumdan kale
+su tabancası
+su savaşı
+yastık savaşı
+kar topu savaşı
+uçurtma şenliği
+gol
+gol sevinci
+kendi kalesine gol
+hat trick
+kafa golü
+kale direği
+çalım
+pas vermek
+taç atışı
+serbest vuruş
+uzatma dakikaları
+ilk yarı
+devre arası
+yedek kulübesi
+teknik direktör
+kırmızı kart
+sarı kart
+VAR
+hakem düdüğü
+milli takım
+dünya kupası
+şampiyonlar ligi
+süper lig
+transfer
+skorbord
+üçlük
+smaç
+ribaund
+serbest atış
+pota
+potaya smaç
+basketbol topu
+futbol topu
+voleybol topu
+voleybol filesi
+file
+servis atmak
+tenis topu
+raket
+kort
+golf topu
+golf sopası
+beyzbol
+beyzbol sopası
+beyzbol eldiveni
+amerikan futbolu
+buz hokeyi
+buz pateni
+artistik patinaj
+curling
+kızak yarışı
+kayak takımı
+su kayağı
+su topu
+sutopu
+senkronize yüzme
+kelebek yüzme
+kulaç atmak
+tramplen
+kule atlama
+serbest dalış
+tüplü dalış
+şnorkel
+dalgıç kıyafeti
+yüzücü gözlüğü
+bone
+rafting
+yelken yarışı
+kürek yarışı
+rüzgar sörfü
+bungee jumping
+serbest düşüş
+kaya tırmanışı
+dağcılık
+doğa yürüyüşü
+kamp çadırı
+izcilik
+balık tutma
+avcılık
+at yarışı
+engelli koşu
+bayrak yarışı
+uzun atlama
+yüksek atlama
+sırıkla atlama
+üç adım atlama
+disk atma
+cirit atma
+gülle atma
+koşu
+bitiş çizgisi
+başlama çizgisi
+altın madalya
+gümüş madalya
+bronz madalya
+rekor
+dünya rekoru
+olimpiyat ateşi
+kick boks
+muay thai
+kung fu
+sumo
+siyah kuşak
+yağlı güreş
+boks eldiveni
+yumruk torbası
+şah mat
+satranç tahtası
+satranç saati
+tavla zarı
+düşeş
+okey taşı
+langırt
+hentbol topu
+formula 1
+araba yarışı
+go kart
+motosiklet yarışı
+bisiklet turu
+kaykay parkı
+paraşütle atlama
+yarış arabası
+dart tahtası
+hedef tahtası
+paintball
+lazer tag
+kaçış odası
+escape room
+hazine avı
+bilek güreşi
+taş kağıt makas
+çin daması
+jenga
+kızma birader
+üç taş
+amiral battı
+vampir köylü
+çelik çomak
+holigan
+taraftar grubu
+meşale yakmak
+maç bileti
+sezon
+puan durumu
+averaj
+doping

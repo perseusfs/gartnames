@@ -20,11 +20,7 @@ fragman
 senaryo
 karakter
 sahne
-perde
-kamera
 yönetmen
-oyuncu
-sunucu
 spiker
 yapımcı
 editör
@@ -38,3 +34,204 @@ yarışma
 sirk
 lunapark
 karikatür
+afiş
+anime
+avatar
+biyografi
+broşür
+diyalog
+figüran
+film şeridi
+hikâye
+Hollywood
+Yeşilçam
+joker
+makale
+matbaa
+parodi
+radyo tiyatrosu
+sansür
+sinema bileti
+sinema salonu
+sinema perdesi
+altyazı
+dublaj
+3D gözlük
+gişe rekoru
+korku filmi
+komedi
+romantik komedi
+aksiyon filmi
+bilim kurgu filmi
+savaş filmi
+polisiye
+gerilim filmi
+müzikal film
+kısa film
+sessiz film
+siyah beyaz film
+film afişi
+film seti
+kamera arkası
+klaket
+başrol
+kötü adam
+kahraman filmi
+süper kahraman
+mutlu son
+final bölümü
+sezon finali
+kamera şakası
+jenerik
+Oscar
+Altın Portakal
+kırmızı halı
+ödül töreni
+imza günü
+röportaj yapmak
+magazin
+paparazzi
+gazete ilanı
+köşe yazısı
+son dakika haberi
+ana haber
+canlı yayın aracı
+televizyon kanalı
+reklam arası
+reklam filmi
+slogan
+yarışma programı
+yemek programı
+talk show
+reality show
+ses yarışması
+güzellik yarışması
+pembe dizi
+Türk dizisi
+hayran
+hayran kulübü
+imza almak
+ünlü
+skandal
+roman kahramanı
+polisiye roman
+aşk romanı
+kitap kapağı
+kitap ayracı
+kitap kurdu
+sayfa
+önsöz
+yazar imzası
+şiir kitabı
+aşk şiiri
+kafiye
+fıkra
+Pamuk Prenses
+yedi cüceler
+Külkedisi
+Rapunzel
+Uyuyan Güzel
+Hansel ve Gretel
+Pinokyo
+Çizmeli Kedi
+Kibritçi Kız
+Kurbağa Prens
+Parmak Çocuk
+Küçük Prens
+Peter Pan
+Güzel ve Çirkin
+Üç Küçük Domuz
+Keloğlan
+Heidi
+Robin Hood
+Don Kişot
+Romeo ve Juliet
+Hamlet
+Sherlock Holmes
+Drakula
+Frankenstein
+Tarzan
+King Kong
+Batman
+Süpermen
+Örümcek Adam
+Hulk
+Demir Adam
+Kaptan Amerika
+Wonder Woman
+Harry Potter
+Hogwarts
+Voldemort
+Gandalf
+Gollum
+hobbit
+Yıldız Savaşları
+Darth Vader
+ışın kılıcı
+Yoda
+Matrix
+Titanik
+Jurassic Park
+Terminatör
+Rocky
+Indiana Jones
+James Bond
+Karayip Korsanları
+Jack Sparrow
+Shrek
+Kayıp Balık Nemo
+Aslan Kral
+Karlar Ülkesi
+Oyuncak Hikâyesi
+Ratatuy
+Minyonlar
+Şirinler
+Şirine
+Gargamel
+Tom ve Jerry
+Bugs Bunny
+Mickey Mouse
+Donald Duck
+Temel Reis
+Scooby Doo
+Garfield
+Sünger Bob
+Pikachu
+Pokemon
+Çakmaktaşlar
+Pepee
+Tenten
+Red Kit
+Daltonlar
+Asteriks
+Barbie
+Simpsonlar
+Hababam Sınıfı
+İnek Şaban
+Tosun Paşa
+Kemal Sunal
+Şener Şen
+Adile Naşit
+Türkan Şoray
+Neşeli Günler
+Süt Kardeşler
+G.O.R.A.
+Recep İvedik
+Cem Yılmaz
+Vizontele
+Eşkıya
+Kurtlar Vadisi
+Polat Alemdar
+Avrupa Yakası
+Leyla ile Mecnun
+Aşk-ı Memnu
+Muhteşem Yüzyıl
+Çocuklar Duymasın
+Survivor
+Orhan Pamuk
+Yaşar Kemal
+Nazım Hikmet
+Çalıkuşu
+İnce Memed
+Charlie Chaplin
+Marilyn Monroe

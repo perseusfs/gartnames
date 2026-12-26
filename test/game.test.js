@@ -413,7 +413,7 @@ test("roller: hırsız, saatçi, temizlikçi, muhafız, ressam", () => {
   let g = kaos(), me = g.r.turn, foe = g.other(), a = g.agent(); g.perk(a, "hirsiz"); g.r.perk(a, g.id()); assert.deepEqual([g.r.purse[me], g.r.purse[foe]], [5, 3]); assert.throws(() => g.r.perk(a, g.id()), /kullandın/);
   g.perk(a, "saatci"); const d = g.r.deadline; g.r.perk(a, g.id()); assert.equal(g.r.deadline, d + 20_000); g.perk(g.waitAgent(), "saatci"); assert.throws(() => g.r.perk(g.waitAgent(), g.id()), /Sıra/);
   g.perk(a, "temizlikci"); assert.throws(() => g.r.perk(a, g.id()), /süren/); g.ink(); g.r.purse[foe] = 8; g.r.sabotage(g.waitAgent(), "dondur", g.id()); g.r.perk(a, g.id()); assert.equal(g.r.frozen, false);
-  g.perk(a, "muhafiz"); g.r.perk(a, g.id()); const v = JSON.stringify(g.r.view(g.waitSpy())); assert.ok(!/Muhafız|kalkan/.test(v), "rakip kalkanı görmez"); g.r.purse[foe] = 8; g.r.sabotage(g.waitSpy(), "don", g.id()); assert.equal(g.r.effect, null);
+  g.perk(a, "muhafiz"); g.r.perk(a, g.id()); const v = JSON.stringify(g.r.view(g.waitSpy())); assert.ok(!/"kalkan"|muhafızsın/i.test(JSON.stringify({ ...JSON.parse(v), cards: 0 })), "rakip kalkanı görmez"); g.r.purse[foe] = 8; g.r.sabotage(g.waitSpy(), "don", g.id()); assert.equal(g.r.effect, null);
   g = kaos(); g.ink(); g.r.draw(g.spy(), g.id(), { k: "m", p: [500, 10] }); const left = g.r.inkLeft; assert.ok(left < 4500); g.perk(g.spy(), "ressam"); g.r.perk(g.spy(), g.id()); assert.equal(g.r.inkLeft, 4500); g.r.draw(g.spy(), g.id(), { k: "u" }); assert.equal(g.r.inkLeft, 4500, "sınırı aşmaz");
 });
 test("roller: casus yalnızca kendi görür, bombacı söker, avukat sırayı kurtarır, korsan bedava atar, şair iki kelime", () => {

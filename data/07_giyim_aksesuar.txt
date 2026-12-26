@@ -37,4 +37,132 @@ forma
 önlük
 pijama
 mayo
-saat
+babet
+defile
+ipek
+kadife
+kaşmir
+korse
+polar
+saten
+smokin
+süet
+tül
+yaka
+yün
+yumak
+paça
+toka
+manto
+sarık
+aksesuar
+tayt
+pelerin
+peruk
+şalvar
+kaban
+yelek
+süveter
+bluz
+külot
+sütyen
+boxer
+iç çamaşırı
+gecelik
+sabahlık
+bikini
+eşofman
+tulum
+kot pantolon
+kot ceket
+deri ceket
+kargo pantolon
+mini etek
+uzun etek
+gelinlik
+damatlık
+abiye
+kaftan
+cübbe
+üniforma
+okul forması
+mezuniyet kepi
+spor ayakkabı
+topuklu ayakkabı
+topuk
+bağcık
+ayakkabı bağı
+çorap teki
+külotlu çorap
+yün çorap
+galoş
+takunya
+lastik çizme
+kar botu
+futbol ayakkabısı
+şal
+eşarp
+türban
+yazma
+mendil
+kasket
+fötr şapka
+kovboy şapkası
+hasır şapka
+silindir şapka
+güneş gözlüğü
+lens
+kol saati
+cep saati
+kol düğmesi
+kravat iğnesi
+pantolon askısı
+inci kolye
+altın bilezik
+künye
+piercing
+nişan yüzüğü
+tek taş
+pırlanta
+halka küpe
+saç bandı
+bandana
+saç örgüsü
+at kuyruğu
+topuz
+kâkül
+kısa saç
+saç boyası
+ruj
+rimel
+oje
+far
+allık
+fondöten
+makyaj çantası
+parfüm
+deodorant
+sırt çantası
+el çantası
+bel çantası
+okul çantası
+evrak çantası
+para kesesi
+cep
+kapüşon
+kumaş
+desen
+çizgili pijama
+leopar desen
+dar pantolon
+bol pantolon
+yırtık kot
+yama
+askılı bluz
+balıkçı yaka
+v yaka
+moda
+vitrin mankeni
+ütülü gömlek
+kürk manto
+bebek patiği

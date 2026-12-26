@@ -1,0 +1,2078 @@
+# Tabu kartları. Her satır bir kart:  kelime: yasak, yasak, yasak, yasak, yasak
+29 Ekim: cumhuriyet, şiir okumak, bayraklar, okul bahçesi, milli bayram
+Abone: dergi, ay, gazete, gelmek, yonca evcimik
+Absürt: saçma, komedi, uyumsuz, tutarsız, film
+Acı sos: acı, biber, sirke, damla, keskin
+Ada: deniz, su, çevrili, ıssız, vapur
+Adak: vahit, dilek, kurban, şart, yerine getirmek
+Adalet: hak, hakkaniyet, eşitlik, erdem, hukuk
+Adam asmaca: oyun, kelime, bulmak, çizmek, harf
+Adana kebap: zırh, kuyruk yağı, acılı, şiş, kebap
+Adaçayı: boğaz ağrısı, şifalı, gri yaprak, aromatik, akdeniz
+Afacan: yaramaz, çocuk, zeki, karıştırmak, haylaz
+Affetmek: bağışlamak, lütuf, mahkum, ceza, hükümdar
+Afiş: asmak, duvar, konser, sinema, film
+Afrodit: aşk, güzellik, deniz köpüğü, güvercin, kuğu
+Afyon: şehir, sucuk, haşhaş, kaymak, patlamak
+Ahtapot: kol, sekiz, deniz, mürekkep, vantuz
+Ahududu: frambuaz, kırmızı, çalı, tatlı, orman
+Ahşap oyma: ağaç, ıskarpele, yontma, ıhlamur, kütük
+Aikido: eklem kilidi, kuvveti çevirme, barışçıl savunma, japon sanatı, dairesel
+Aile: anne, baba, çocuk, akraba, yuva
+Ajan: casus, istihbarat, görevli, gizli servis, operasyon
+Ajda Pekkan: süperstar, şarkıcı, yıllar, türk popu, moda
+Akademisyen: üniversite, profesör, makale, araştırma, tez
+Akbaba: leş, kel, leylek, büyük, dönmek
+Akbil: metal, basmak, nostalji, düğme, anahtarlık
+Akdeniz: güney, tatil, antalya, sıcak, cebelitarık
+Akor: ses, gitar, piyano, basmak, üçlü
+Akordeon: körük, tuş, hava, fransız, çekmek
+Akrabalık: kuzen, amca, teyze, kan bağı, hısım
+Akrobat: gösteri, yetenek, sirk, cambaz, esnek
+Aksiyon filmi: çatışma, kovalamaca, patlama efekti, dövüş, hızlı tempo
+Aktar: baharat, şifalı ot, ıhlamur, zencefil, koku
+Akıllı tahta: dokunmatik, dijital, ekran, bilgisayar, internet
+Akıllı telefon: dokunmatik, mobil, uygulama, ekran, kamera
+Akıllı televizyon: smart tv, ekran, film, uygulama, kumanda
+Akıncı: süvari, atlı, akın, sınır, öncü
+Alabalık: kırmızı benek, dağ deresi, soğuk su, oksijen, fly
+Alaturka: alafranga, müzik, eski, gelenek, tuvalet
+Albatros: okyanus, geniş kanat, süzülmek, fırtına, en büyük
+Alfabe: harf, abece, latin, ses, okuma
+Alkolik: içki, gün, ayyaş, alışkanlık, bağımlı
+Alkışlamak: el çırpmak, tebrik, şarkıcı, tempo, sahne
+Alt geçit: merdiven, zemin, cadde altı, tünel, yeraltı
+Altyazı: sinema, çeviri, film, dublaj, ingilizce
+Altın günü: teyze, para, börek, sıra, çeyrek
+Altın madalya: birinci, şampiyon, kürsü, ödül, madalya
+Altını çizmek: çizgi, vurgu, önemli, eklemek, kelime
+Alyuvar: kan, damar, kırmızı, hücre, akyuvar
+Alzheimer: hafıza, unutkanlık, yaşlılık, demans, beyin
+Alçakgönüllülük: tevazu, kibirsiz, gösterişsiz, mütevazı, erdem
+Alın teri: çalışmak, emek, dökmek, zahmet, uğraşmak
+Alışveriş listesi: yazmak, madde, unutmamak, ihtiyaç, kâğıt
+Alışveriş sepeti: kol, tutmak, plastik, ürün, araba
+Ambargo: koymak, engellemek, ülke, ticaret, uygulamak
+Ambulans: hastane, siren, acil, hasta, beyaz
+Ambulans şoförü: siren, hastane, acil, araba, trafik
+Ameliyathane: steril salon, ameliyat, hepa filtre, cerrah, masa
+Amfitiyatro: antik, tiyatro, roma, basamak, açık hava
+Amip: yalancı ayak, hücre, tatlı su, mikroskop, bölünme
+Amiral battı: gemi, koordinat, kareli kağıt, torpido, vuruş
+Amsterdam: hollanda, kanal, bisiklet, lale, başkent
+Ana sayfa: giriş, ilk sayfa, site, menü, başlangıç
+Anahtar: kapı, kilit, açmak, cep, kaybetmek
+Anakart: devre, bileşen, yuva, bağlantı, plaka
+Anakonda: büyük yılan, amazon, boğarak öldürme, su, ağır
+Ananas: meyve, tropikal, sebze, yemek, konserve
+Anaokulu: oyun, çocuk, yuva, kreş, minik
+Animasyon: çizgi film, hareket, kare, çizim, görüntü
+Anime: japon, manga, çizgi dizi, asya, bölüm
+Anka kuşu: hayali, masal, efsane, kaf dağı, kül
+Ankesörlü telefon: kart, kulübe, jeton, umumi, sokak
+Anket: soru, cevap, form, araştırma, katılımcı
+Antarktika: buzul, güney kutbu, penguen, soğuk, kıta
+Antibiyotik: bakteri ilacı, mikrop öldürücü, enfeksiyon, penisilin grubu, direnç
+Antivirüs: virüs, tarama, temizleme, koruma, yazılım
+Antlaşma: pakt, sözleşme, imza, barış, madde
+Antrenman: spor, koşu, egzersiz, futbolcu, idman
+Anıtkabir: Atatürk, Ankara, mezar, aslan, ziyaret
+Apollon: güneş, lir, müzik, kehanet, delfi
+Arama geçmişi: arama, sorgu, kelimeler, liste, önceki
+Arama motoru: google, arama, anahtar kelime, sonuç, bulmak
+Aramak: telefon, çağrı, alo, tuşlamak, konuşmak
+Ares: savaş, şiddet, kalkan, kılıç, roma
+Argo: sokak, jargon, küfür, alt kültür, kaba
+Arkeoloji: kazı, tarih, kalıntı, eser, müze
+Arp: tel, üçgen, melek, parmak, pedal
+Artemis: avcı, ay, yay, ok, geyik
+Arı: bal, sokmak, kovan, çiçek, vızıldamak
+Arşiv: dosya, belge, eski, saklama, tasnif
+Asa: değnek, baston, güç, sembol, iktidar
+Asansör: kat, düğme, çıkmak, bina, merdiven
+Asist: gol pası, katkı, attırmak, önceki pas, istatistik
+Asit yağmuru: kükürt, ph, yağış, azot oksit, zarar
+Askerlik: tezkere, komutan, nöbet, bedelli, şafak
+Askılık: demir, kıyafet, asılı, elbise, düzen
+Aslan: kral, orman, yele, kedi, Galatasaray
+Asma kilit: kilit, anahtar, emniyet, sandık, dövme demir
+Asma yaprağı: üzüm, dolma, şarap, sarma, zeytinyağı
+Aspendos: tiyatro, antik, antalya, açık hava, konser
+Asteriks: galya, roma, iksir, bıyık, oburiks
+Asteroit: kaya, mars, jüpiter, yörünge, kuşak
+Astronot: uzay, ay, roket, yerçekimi, kıyafet
+At gözlüğü: sabit fikirli, düşünmek, bakmak, dar, tutucu
+Ata binmek: eğer, üzengi, at, oturmak, sol
+Atari: bilgisayar, eski, oyun, basit, program
+Atasözü: özlü, öğüt, nasihat, atasözleri, tecrübe
+Ateş ölçmek: derece, termometre, sıcaklık, alın, kulak
+Ateşkes: savaş, barış, bitirmek, teslim olmak, anlaşmak
+Athena: bilgelik, baykuş, savaş, kalkan, atina
+Atina: yunanistan, başkent, akropol, antik, felsefe
+Atkı: boyun, kış, sarmak, soğuk, örmek
+Atlas: harita kitabı, cilt, coğrafya albümü, koleksiyon, haritalar
+Atlas Okyanusu: atlantik, okyanus, deniz, amerika, avrupa
+Atmaca: çevik, avcı, karadeniz, kuş, yırtıcı
+Avize: tavan, ışık, lamba, asmak, kristal
+Avlanmak: yırtıcı, yakalamak, av, beslenmek, orman
+Avlu: açık alan, ortasında, bahçe, cami, etraf
+Avrupa Yakası: burhan altıntop, aslı, volkan, nişantaşı, gülse birsel
+Avucunu yalamak: almak, kalmak, kaybetmek, istemek, bitmek
+Avukat: mahkeme, savunmak, dava, cübbe, hakim
+Avuç: el, açmak, dilenci, fal, aya
+Ay tutulması: dünya, gölge, dolunay, güneş, kızıl
+Ayakkabılık: ayakkabı, giriş, düşer kapak, düzen, terlik
+Ayasofya: cami, müze, İstanbul, kubbe, kilise
+Aydınlanma: akıl, kant, sapere aude, özgürleşme, çağ
+Aygır: erkek, damızlık, kısrak, çiftleşme, baba
+Ayna: bakmak, yansıma, cam, yüz, kırılmak
+Ayran: yoğurt, su, tuz, içmek, köpük
+Ayrılık acısı: hasret, gurbet, yar, hüzün, acı
+Ayrımcılık: haksızlık, önyargı, ırkçılık, dışlama, eşitlik
+Ayçiçeği: güneş, sarı, çekirdek, yağ, dönmek
+Açık büfe: otel, tabak, yemek, sınırsız, kahvaltı
+Açık fikirli: anlamak, modern, yenilik, düşünmek, bağnaz
+Ağaç dikmek: fidan, toprak, ağaçlandırma, yeşil, dikim
+Ağaç gövdesi: kalın, kabuk, odun, kütük, sütun
+Ağaç kökü: toprak altı, su çekme, sabitleme, yer altı, ağaç
+Ağaçkakan: hayvan, kuş, gaga, oymak, delmek
+Ağlamak: gözyaşı, ses, acıktım, bebek, huzursuzluk
+Ağrı Dağı: türkiye, en yüksek, nuhun gemisi, volkan, doğu
+Ağrı kesici: ağrı, sızı, parol, hap, rahatlama
+Ağustos böceği: karınca, saz, kış, çalışmak, şarkı
+Ağırbaşlı: ciddi, olgun, hareket, sessiz, davranış
+Ağırlık kaldırmak: halter, dambıl, kas kütlesi, kuvvet, set
+Ağıt: ölüm, yas, hüzün, cenaze, ağlamak
+Ağız suyu: gargara, ferah, nane, çalkalamak, bakteri
+Aşağı yukarı: yaklaşık, tahmini, tam, inmek, çıkmak
+Aşk: kalp, sevmek, sevgili, âşık, kırmızı
+Aşure: Nuh, komşu, buğday, tatlı, nar
+Aşçı: yemek, mutfak, şapka, pişirmek, restoran
+Âşık Veysel: müzik, türkü, türk, ozan, halk
+Babacan: davranmak, güvenmek, adam, şefkat, iyi
+Babil Kulesi: efsane, inşa etmek, tanrı, ulaşmak, eski
+Babun: köpek yüzlü, afrika, sürü, iri maymun, savan
+Bacanak: eş, kardeş, baldız, koca, kız
+Badem ezmesi: tatlı, şekerleme, yiyecek, lokum, fıstık
+Badem sütü: badem, bitkisel süt, vegan, hafif, laktoz
+Baget: çubuk, şef, orkestra, ince, yönetmek
+Bahane: aramak, uydurmak, yalan, sebep, söylemek
+Bahse girmek: iddia, at yarışı, maç, para, kumar
+Bahçe: çiçek, ev, çim, sulamak, ağaç
+Bahçe hortumu: su, sulama, musluk, fıskiye, yıkamak
+Bahşiş: garson, para, restoran, bırakmak, üstü
+Bakkal: mahalle, veresiye defteri, küçük market, dükkan, çocuk
+Baklava: fıstık, tatlı, şerbet, Antep, tepsi
+Bakteri: prokaryot, mikrop, tek hücreli, enfeksiyon, antibiyotik
+Bal: arı, kahvaltı, tatlı, kavanoz, ayı
+Balina: dev, büyük, memeli, okyanus, püskürtmek
+Balkon: çamaşır, ev, çiçek, oturmak, asmak
+Balon: şişirmek, patlamak, parti, uçmak, iğne
+Balon balığı: şişmek, küre, zehirli, istilacı, hava
+Balyoz: ağır çekiç, darbe, iki el, tokmak, kaba dövme
+Balık pazarı: hamsi, deniz, buz, levrek, taze
+Balıklıgöl: şanlıurfa, balık, ibrahim, ateş, kutsal
+Bandaj: el, bilek, sarmak, eldiven altı, koruma
+Bandana: saç, takmak, eşarp, bağlamak, güneş
+Banjo: country, deri, yuvarlak, tel, mızrap
+Banka kartı: debit, hesap, para çekme, atm, alışveriş
+Bankacı: banka, kredi, hesap, para, mevduat
+Bankamatik: atm, para çekme, cihaz, nakit, kart
+Banknot: kağıt, merkez bankası, nakit, cüzdan, emisyon
+Bant: yapıştırmak, koli, şeffaf, rulo, paket
+Banyo paspası: duş, kaymaz, taban, ıslak, ayak
+Barbekü sosu: tütsü, et, ızgara, tatlı ekşi, duman
+Barista: kahveci, makine, desen, kafe, uzman
+Barkod: çizgi, okuyucu, tarama, fiyat, etiket
+Barkod okuyucu: kırmızı, çizgi, lazer, fiyat, okutmak
+Barmen: içecek, kokteyl, shaker, bar tezgahı, gece
+Baron: barones, soylu, unvan, derece, aristokrat
+Barut: fıçı, ateş, patlamak, top, silah
+Barış antlaşması: savaş sonu, sulh, tazminat, silah bırakma, nihai barış
+Barış Manço: şarkıcı, bıyık, yüzük, Japonya, domates
+Bas gitar: tel, kalın, ritim, davul, amfi
+Basamak: merdiven, çıkmak, asansör, kullanmak, aşama
+Basketbol: pota, top, uzun, NBA, smaç
+Bateri: davul, baget, zil, trampet, ritim
+Bateri solosu: davul, baget, zil, ritim, şov
+Batman: yarasa, Gotham, Robin, siyah, kahraman
+Bavul: tatil, seyahat, tekerlek, kıyafet, havaalanı
+Bavul hazırlamak: katlamak, valiz, giysi, yerleştirmek, yolculuk
+Baykuş: gece, kuş, göz, bilge, kafa
+Bayram: şeker, el öpmek, harçlık, ziyaret, tatil
+Baz istasyonu: anten, şebeke, gsm, sinyal, kule
+Bazlama: sac ekmeği, yumuşak, kalın hamur, tereyağı, köy
+Bağlama: saz, tezene, tel, türkü, perde
+Bağlaç: ve, veya, ile, ama, cümle
+Bağışıklık: antikor, direnç, sistem, aşı, vücut
+Baş aşçı: executive chef, şef, mutfak lideri, menü, otel
+Başa çıkmak: güç, yetmek, başarmak, üstesinden gelmek, dert
+Başak: buğday, arpa, sapsız çiçek, eksen, tahıl
+Başı bağlı: evli, nişanlı, sözlü, bekar, sevgili
+Bebek: ağlamak, biberon, bez, küçük, doğmak
+Bebek arabası: puset, tekerlek, itmek, bebek, yürüyüş
+Beden dili: jest, mimik, vücut, sözsüz, duruş
+Beden eğitimi: eşofman, spor, top, koşmak, hareket
+Bekçi: düdük, hırsız, güvenlik, kulübe, korumak
+Bel bağlamak: güvenmek, yardım, medet ummak, inanmak, arkadaş
+Benek: çil, nokta, yüz, leke, küçük
+Beraberlik: eşitlik, kazanan yok, karar, berabere, skor
+Berber: saç, sakal, kesmek, ustura, erkek
+Berduş: sokak, evsiz, serseri, avare, para
+Berjer: tekli, koltuk, oturma, kolçak, salon
+Berlin: almanya, başkent, duvar, brandenburg, avrupa
+Beslenme çantası: sandviç, elma, süt, yemek, ilkokul
+Beyaz bayrak: teslim, ateşkes, sembol, müzakere, bayrak
+Beyin fırtınası: fikir, yaratıcılık, tartışma, toplantı, eleştiri
+Beyzbol: spor, amerika, top, vurmak, sopa
+Bez bebek: kumaş parçası, pamuk dolgu, dikiş, geleneksel, kız çocuğu
+Beğeni: kalp, buton, basmak, fotoğraf, etkileşim
+Biber dolması: yeşil biber, dolmalık, pirinç, kapak, tencere
+Biberiye: iğne yaprak, kuzu eti, biftek, reçine, taze ot
+Biblo: heykelcik, süs, porselen, küçük, raf
+Bilardo: top, masa, ıstaka, delik, beyaz
+Bildirim: uyarı, zil, ses, ekran, mesaj
+Bilet kontrolörü: denetim, görevli, pos, ceza, kaçak
+Bilgelik: akıl, felsefe, olgunluk, derin bilgi, erdem
+Bilgisayar: klavye, fare, ekran, internet, oyun
+Bilgisayar virüsü: virüs, bulaşma, antivirüs, dosya, bozma
+Bilirkişi: uzman, mahkeme, rapor, teknik, hakim
+Bilmece: bulmaca, tekerleme, gizli, sormak, oyun
+Bisiklet: pedal, tekerlek, iki, sürmek, zincir
+Bisiklet sürmek: pedal, tekerlek, gidon, kask, yol
+Bisiklet turu: pedal, tekerlek, kask, yol, sürmek
+Bit pazarı: ikinci el, antika, plak, eski, pazar
+Bitcoin: satoshi, nakamoto, para, madencilik, dijital
+Bitiş çizgisi: finiş, çizgi, son, varış, göğüsleme
+Biyografi: yaşam öyküsü, hayat, belge, yazar, özgeçmiş
+Blender: karıştırmak, parçalamak, mutfak, alet, yemek
+Blok flüt: flüt çalmak, müzik dersi, nota, delikleri kapatmak, şarkı
+Boa yılanı: hayvan, kobra, sürüngen, uzun, büyük
+Boks: eldiven, ring, yumruk, Rocky, dövüş
+Boks eldiveni: yumruk, koruma, deri, dolgulu, ring
+Boksör: eldiven, ring, yumruk, sporcu, dövüşçü
+Bonsai: minyatür, ağaç, budamak, japon, sığ
+Bowling: lobut, top, devirmek, ayakkabı, strike
+Boy aynası: kıyafet, uzun, baştan aşağı, görünüm, kombin
+Boyacı: rulo, fırça, duvar, tavan, badana
+Boyamak: fırça, renk, tuval, boya, alan
+Boykot: protesto, reddetme, ürün, katılmama, tüketim
+Boza: darı, sarı leblebi, tarçın, kış geceleri, vefa
+Bozcaada: çanakkale, rüzgar gülü, bağbozumu, ege, ada
+Bozkır: bitki, toprak, kıraç, çayır, orman
+Bozuk para: tüm, madeni, kuruş, cüzdan, şakırtı
+Boğa: hayvan, kırmızı, matador, burç, ispanya
+Boğaziçi: istanbul, köprü, karadeniz, marmara, yalı
+Boş bulunmak: dikkatsiz, dalgın, davranmak, söylemek, pot kırmak
+Boşanma: ayrılık, mahkeme, nafaka, evlilik sonu, tazminat
+Broşür: tanıtım, el ilanı, katlama, reklam, kuşe
+Brüksel: belçika, avrupa birliği, başkent, nato, çikolata
+Budapeşte: macaristan, başkent, tuna, parlamento, köprü
+Bufalo: sığır, amerika, sürü, kovboy, bizon
+Bukalemun: renk, değiştirmek, dil, kertenkele, sürüngen
+Bulaşıcı hastalık: kişiden kişiye, mikrop, bulaşmak, enfeksiyon, salgın
+Bulaşık: tabak, yıkamak, mutfak, deterjan, kirli
+Bulaşık deterjanı: köpük, sıvı, tabak, yağ, bardak
+Bulaşık makinesi: tabak, bardak, tablet, tazyik, kurutmak
+Bulaşık süngeri: sarı, yeşil, keçe, köpük, tencere
+Bulaşık yıkamak: makine, deterjan, sünger, lavabo, tabak
+Bulaşıkçı: kirli tabak, yıkamak, deterjan, mutfak, sünger
+Bulmaca: gazete, kare, soldan sağa, çözmek, kelime
+Bulut depolama: sanal, drive, sunucu, saklamak, disk yerine
+Burnundan getirmek: rahatsız etmek, fitil fitil, pişman etmek, bozmak, zehir etmek
+Burç: yıldız, doğum, akrep, yorum, ay
+Buz devri: eski çağ, soğuk, erimek, kar, çizgi film
+Buz kalıbı: dondurucu, su doldurmak, küp, soğutmak, yuvalar
+Buzdolabı: soğuk, mutfak, yemek, magnet, dondurucu
+Buzdolabı magneti: buzdolabı, mıknatıs, yapıştırmak, şehir, anı
+Böbrek: idrar, süzme, fasulye, diyaliz, boşaltım
+Börek: yufka, tepsi, peynir, fırın, katman
+Böğürtlen: çalı, diken, mor, reçel, yabani meyve
+Bülbül: gül, ötüş, şakımak, ses, gece
+Bürokrasi: memur, evrak, hiyerarşi, devlet, kırtasiyecilik
+Büst: portre, baş, omuz, kaide, göğüs
+Bütçe: gelir, gider, maliye, plan, para
+Büyük Kanyon: kanyon, arizona, colorado, uçurum, kayalık
+Büyük patlama: evren, başlangıç, genişleme, kozmoloji, tekillik
+Büyükada: aya yorgi, adalar, fayton, istanbul, bisiklet
+Büyükelçi: elçilik, diplomat, temsilci, misyon, sefaret
+Büyülü ayna: kraliçe, güzel, pamuk prenses, konuşmak, sormak
+Büyüteç: büyük, mercek, saplı, dedektif, küçük
+Bıldırcın: benekli yumurta, küçük, tarla, av, kuş
+Bıyık: burun, erkek, sakal, kesmek, pala
+Cadı kazanı: düşman, hile, kaynamak, dedikodu, düzen
+Cam: pencere, kırılmak, şeffaf, bardak, silmek
+Cam kavanoz: reçel, salça, turşu, vidalı kapak, kışlık
+Camcı: cam, pencere, elmas kesici, çerçeve, kırık
+Can simidi: deniz, yuvarlak, takmak, boğulmak, vapur
+Cankurtaran: plaj, boğulmak, deniz, düdük, kurtarmak
+Canlı yayın: televizyon, naklen, haber, bağlanmak, maç
+Cappuccino: köpük, italyan, süt, üçte bir, kakao
+Casus: james bond, gizli, ajan, mata hari, 007
+Cağ kebabı: erzurum, yatık şiş, odun ateşi, kuzu eti, lavaş
+Cehennem: azap, ateş, günahkar, ahiret, şeytan
+Cennet: ödül, ebedi huzur, ahiret, nimet, bahçe
+Cennet kuşu: yeni gine, kur dansı, gösterişli, tüy, renkli
+Cep telefonu: mobil, arama, akıllı, ekran, şarj
+Cephane: mühimmat, mermi, bomba, patlayıcı, depo
+Cetvel: ölçmek, düz, çizgi, santim, okul
+Ceviz ağacı: kahverengi, mobilya, kıymetli, damar, masif
+Ceylan: kara göz, narin, hızlı, bozkır, av
+Cezve: kahve, fal, pişirmek, sap, telve
+Cin: lamba, dilek, korku, Alaaddin, üç
+Cinsiyet: kadın, erkek, dişi, doğmak, kimlik
+Cirit: kargı, mızrak, sivri uç, fırlatmak, omuz
+Cömertlik: paylaşma, karşılıksız verme, eli açık, iyilik, bağış
+Cüzdan: para, cep, kart, kimlik, deri
+Cırcır böceği: ağustos, ötmek, ses, gece, sıcak
+Dalgakıran: deniz, beton, kaya, tekne, set
+Dambıl: ağırlık, kol kası, kaldırma, ağırlık seti, demir
+Damla: su, musluk, göz, yağmur, küçük
+Dans etmek: müzik, ritim, figür, adımlar, oynamak
+Dans pisti: pist, dans, kulüp, zemin, eğlence
+Dantel: tığ, örgü, çeyiz, beyaz, vitrin
+Darbuka: kadeh, dümbelek, ritim, oyun havası, parmak
+Davul: tokmak, vurmak, zurna, ramazan, ses
+Dayanıklı: eşya, sağlam, kırılmak, bozulmak, tüketim
+Dayanışma: yardımlaşma, birlik, omuz omuza, destek, imece
+Dede Korkut: oğuz, hikaye, kopuz, bilge, ata
+Dedektif: suç, ipucu, büyüteç, Sherlock, araştırmak
+Dedikodu: konuşmak, arkadan, komşu, çekiştirmek, altın günü
+Defile: podyum, manken, tasarımcı, kıyafet sunumu, moda haftası
+Define: gömü, hazine, toprak, kazı, altın
+Defne: yaprak, ağaç, balık, kokmak, mitoloji
+Demli çay: koyu, sert, bol dem, acımsı, yarısından fazla
+Demlik: üst kat, dem, oturtmak, kuru çay, porselen
+Deneme kabini: perde, üzerine, giyinmek, ayna, beden
+Denemek: kabin, beden, prova, mağaza, üst
+Deney: kimya, laboratuvar, fare, bilim, tüp
+Deniz feneri: ışık, kule, kayalık, gece kılavuzu, çakar
+Deniz kabuğu: kumsal, sedef, dalga, sahil, koleksiyon
+Deniz kaplumbağası: yüzgeç, kabuk, yumurta, kumsal, sürüngen
+Deniz kestanesi: diken, batmak, siyah, ayağa batmak, kayalık
+Deniz otobüsü: katamaran, ido, hızlı, deniz, sefer
+Deniz seviyesi: sıfır metre, rakım, yükseklik, ölçüm, su düzeyi
+Deniz yatağı: şişme, plastik, dalga, yüzmek, kumsal
+Denizaltı: su, periskop, savaş, sarı, dalmak
+Denizanası: jelatin, dokunaç, yakıcı, şeffaf, zehir
+Denizatı: at, dik yüzmek, kuyruk, erkek, kuluçka
+Deplasman: dış saha, rakip seyirci, yolculuk, otobüs, misafir
+Deprem: sallanmak, bina, fay, enkaz, Richter
+Derbeder: dağınık, titiz, temiz, yaşamak, düzensiz
+Derbi: Fenerbahçe, Galatasaray, maç, rakip, futbol
+Dereotu: kabak, cacık, ipliksi, yeşillik, balık
+Deri ceket: giysi, ceket, mont, rüzgar, kıyafet
+Ders kitabı: bakanlık, müfredat, ücretsiz, kaynak, okumak
+Ders programı: haftalık, saat, gün, çizelge, sıralama
+Dershane: hazırlık, kurs, haftasonu, sınav, üniversite
+Desibel: ses, şiddet, ölçü, birim, gürültü
+Deve: çöl, hörgüç, kum, su, Arap
+Devriye: devriye aracı, ekip, dolaşmak, güvenlik, nöbet
+Deyim: atasözü, mecaz, kalıp, anlam, tabir
+Dezenfektan: alkol, el, temizlik, mikrop, jel
+Diken: batıcı, gül dikeni, savunma, sivri, kaktüs
+Dikiz aynası: arkaya bakmak, cam, ayna, tavan, geri
+Dikiş iğnesi: iğne, ip, dikmek, birleştirmek, kalın
+Dikiş kutusu: iğne, iplik, düğme, sökük, makara
+Dikiş makinesi: iplik, iğne, terzi, kumaş, pedal
+Dikmek: iğne, iplik, makine, kumaş, terzi
+Dil: tat, ağız, konuşma, papilla, kaslı
+Dilek ağacı: bez bağlamak, dilek, türbe, ağaç, çaput
+Dilek kuyusu: para, su, dilek, atmak, kuyu
+Dilekçe: istida, talep, şikayet, resmi, başvuru
+Dinlemek: kulaklık, telefon, çalmak, hit, müzik
+Dinlenmek: uzanmak, mola, toparlanma, yorgunluk, rahatlama
+Dinozor: soyu tükenmek, meteor, büyük, Jurassic, fosil
+Diplomasi: dış politika, elçi, müzakere, ilişkiler, devlet
+Diplomat: elçi, dışişleri, temsilci, büyükelçi, dokunulmazlık
+Disko: dans, müzik, eğlenmek, gece, kulüp
+Disleksi: okuma güçlüğü, öğrenme bozukluğu, harf karıştırma, yazma, kelime
+Diyet: kilo, zayıflamak, yemek, pazartesi, kalori
+Diyetisyen: kilo, zayıflama, beslenme, kalori, liste
+Diş buğdayı: ilk diş, buğday, bebek, kutlama, ikram
+Diş fırçası: macun, ağız, beyaz, sabah, temizlemek
+Diş hekimi: diş, dolgu, çürük, ağız, fırça
+Diş ipi: diş aralığı, plak, rulo, diş hekimi, kürdan
+Dişçi: diş, dolgu, korkmak, çürük, matkap
+DNA testi: tükürük, laboratuvar, akrabalık, analiz, genetik
+Doktor: hastane, hasta, ilaç, muayene, beyaz önlük
+Dolandırıcılık: hile, aldatma, haksız menfaat, zarar, güven
+Dolmabahçe Sarayı: osmanlı, beşiktaş, atatürk, padişah, topkapı
+Dolmuş: minibüs, şoför, para, uzatmak, durak
+Dolmuş parası: bozukluk, madeni, nakit, uzatmak, üstü
+Dolunay: kurt, gece, yuvarlak, gökyüzü, parlak
+Domino: taş, oyun, devirmek, dikdörtgen, nokta
+Donald Duck: ördek, denizci, öfke, disney, vak vak
+Donanma: deniz, gemi, amiral, kruvazör, filo
+Dondurma: soğuk, külah, yaz, Maraş, yalamak
+Donmak: buz, sıfır, derece, su, kış
+Dopamin: mutluluk, ödül, hormon, haz, beyin
+Doping: yasak, madde, ilaç, test, steroid
+Doğa yürüyüşü: trekking, orman, dağ, patika, yürümek
+Doğramak: bıçak, kesme tahtası, sebze, parça, küçük
+Doğum günü: pasta, mum, yaş, hediye, üflemek
+Drama: tiyatro, rol, canlandırma, sahne, oyun
+Drone: uçmak, pervane, kumanda, kamera, hava
+Durak: otobüs, tren, dolmuş, inmek, binmek
+Duvar kağıdı: desen, tutkal, yapıştırmak, duvar, boya
+Duvar ustası: tuğla, harç, mala, örmek, bina
+Duş perdesi: banyo, su geçirmez, halka, küvet, naylon
+Döner: et, ekmek, şiş, kesmek, İskender
+Dönme dolap: lunapark, yüksek, yuvarlak, binmek, manzara
+Dörtlük: dört, kıta, mısra, dize, bent
+Dövme: iğne, kalıcı, kol, mürekkep, ten
+Düdük: ses, kaybolmak, yardım, üflemek, tiz
+Düdüklü tencere: buhar, basınç, hızlı, kapak, pişirmek
+Düet: iki kişi, birlikte, şarkı, ikili, söylemek
+Dük: düşes, soylu, derebeyi, unvan, avrupa
+Dümen: yönlendirme, pala, çark, rota, serdümenci
+Dürbün: uzak, bakmak, yakınlaştırmak, göz, kuş
+Düz taban: askerlik, ayak, yürümek, ortopedi, topuk
+Düğme: ilik, gömlek, kopmak, dikmek, yuvarlak
+Düğün: gelin, damat, takı, halay, evlenmek
+Düğün alayı: konvoy, gelin alma, davul zurna, bayrak, damat
+Düşes: dük, soylu, kadın, unvan, avrupa
+Düşünmek: akıl, zihin, fikir, mantık, muhakeme
+Dışlanmak: arkadaş, konuşmak, atmak, almak, ortam
+E-posta: mail, mektup, göndermek, gelen kutusu, yazışma
+Ebe: doğum, bebek, hamile, hastane, anne
+Ebeveyn: anne, baba, çocuk, aile, ikili
+Ebru: kitre, öd, su, kağıt, biz
+Eczacı: ilaç, reçete, dükkan, hap, kutu
+Eczane: ilaç, nöbetçi, reçete, hasta, E harfi
+Edat: ilgeç, gibi, için, kadar, kelime
+Editör: yayına hazırlayan, düzeltme, metin, yayınevi, yazar
+Efendi: bey, seslenmek, kibar, ağırbaşlı, nazik
+Efsane: olağanüstü, gerçek gibi, halk öyküsü, dağ, anlatı
+Egzersiz: spor, hareket, antrenman, beden, terleme
+Ehliyet: araba, sürmek, sınav, kurs, polis
+Einstein: fizik, dahi, saç, görelilik, bilim
+Ekmek bıçağı: testere, dişli, somun, kabuk, dilimlemek
+Ekose: kareli, iskoç, etek, gömlek, çizgili
+Ekosistem: canlı, cansız, çevre, etkileşim, biyotik
+Ekran görüntüsü: telefon, almak, kaydetmek, kanıt, fotoğraf
+Ekran kartı: gpu, görüntü, oyun, nvidia, monitör
+Ekvator: sıfır derece, enlem, yarımküre, kutup, çevre
+El falı: avuç içi, çizgi, hayat çizgisi, kader, el
+El feneri: ışık, karanlık, pil, aydınlatma, led
+El freni: arka kilitleme, viraj dönmek, çekmek, hidrolik, döndürmek
+El pompası: hava, şişirmek, basmak, hortum, yatak
+El yazısı: kişisel yazı, imza tarzı, el yazımı, defter, karakter
+Elbise askısı: dolap, ahşap, plastik, omuz, asmak
+Eldiven: el, kış, soğuk, giymek, parmak
+Elektrik süpürgesi: temizlik, toz, halı, ses, çekmek
+Elektrikli scooter: martı, iki teker, kiralama, kaldırım, ayakta
+Elektrikçi: priz, kablo, sigorta, lamba, akım
+Elektro gitar: amfi, tel, pena, solo, manyetik
+Eli sıkı: cimri, para, harcamak, biriktirmek, tutumlu
+Eli yatkın: becerikli, hamarat, iş, bilmek, çalışmak
+Elips: şekil, yuvarlak, daire, dünya, çember
+Elma çayı: kapalıçarşı, kuru elma, turist, tatlı meyve, tarçınlı
+Emeklilik: yaş, prim, maaş, yaşlılık, ayrılmak
+Emlakçı: kiralık, satılık, ev, daire, komisyon
+Emniyet kemeri: araba, bağlamak, kaza, takmak, uçak
+Emoji: yüz, mesaj, gülmek, sarı, ifade
+Empati: anlama, duygu, özdeşim, başkası, sempati
+Emzirme: meme, anne sütü, besleme, bebek, emmek
+Enfeksiyon: iltihap, mikrop, hastalık, bulaşma, ateş
+Enginar: çanak, zeytinyağlı, karaciğer, yaprak, sebze
+Engizisyon: mahkeme, katolik, ortaçağ, işkence, sapkın
+Enlem: ekvator, paralel, açısal uzaklık, kuzey güney, boylam
+Eritmek: çikolata, benmari, sıvı, buhar, ısı
+Erozyon: toprak, aşınma, rüzgar, su, kayıp
+Erzak: yiyecek, yolculuk, saklamak, konserve, kiler
+Esnemek: uyku, ağız, bulaşıcı, yorgun, sıkılmak
+Espresso: basınç, krema, yoğun, şot, makine
+Espri yapmak: komik, şaka, anlatmak, gülmek, kahkaha
+Etik: ahlak, iyi, kötü, erdem, doğru eylem
+Etobur: et, av, yırtıcı, beslenme, hayvan
+Evlilik: nikah, düğün, eş, karı koca, yuva
+Evrak çantası: belge, dosya, iş, bilgisayar, sert
+Eyer: at, oturmak, deri, sırt, kolan
+Eyfel Kulesi: Paris, Fransa, demir, yüksek, aşk
+Eğik: düz, çizgi, dik, yamuk, durmak
+Eğilim: ilgi, yönetmek, merak, meyil, istemek
+Eğitmek: öğretmek, terbiye etmek, yetiştirmek, ders vermek, geliştirmek
+Eşek: anırmak, inat, Nasreddin Hoca, yük, kulak
+Facebook: internet, arkadaşlık, site, fotoğraf, üye
+Faks: belge, tarama, kağıt, telefon hattı, yazdırma
+Fal: kahve, gelecek, bakmak, fincan, tarot
+Fal bakmak: kahve, gelecek, fincan, tahmin, kart
+Falafel: nohut köftesi, kızartma, vejetaryen, ortadoğu, tahin sos
+Faraş: süpürge, çöp, kepçe, toplamak, kırıntı
+Fasıl: meyhane, makam, şarkı, ud, eğlence
+Fatih Sultan Mehmet: İstanbul, fethetmek, gemi, 1453, padişah
+Fatura: elektrik, ödemek, su, ay, doğalgaz
+Faul: çelme, itmek, düdük, sertlik, müdahale
+Fay hattı: kırık, deprem, tektonik, kayma, çatlak
+Fayans: karo, duvar, banyo, kalebodur, kaplama
+Fedakârlık: özveri, feragat, kendinden verme, iyilik, özgecilik
+Felaket tellalı: kötümser, anlatmak, söylemek, haber, olay
+Felsefe: düşünür, filozof, sorgulama, bilgelik, akıl
+Felç: inme, hareket, kas, yatalak, taraf
+Feminist: kadın, hak, savunmak, eşitlik, hareket
+Ferman: emir, buyruk, yazı, padişah, tuğra
+Fermuar: dişli, mont, kürsör, çekmek, pantolon
+Fesleğen: pesto, yeşil yaprak, domates, makarna, reyhan
+Fethiye: muğla, ölüdeniz, tatil, akdeniz, kelebekler vadisi
+Fiber internet: cam lif, ışık, altyapı, hızlı, kablo
+Fil: hortum, büyük, Hindistan, gri, hafıza
+Fil dişi: kaçak av, beyaz, değerli, diş, yasak
+Fil hortumu: burun, su çekme, kas, uzun, kavrama
+File: pazar, torba, ip, basketbol, taşımak
+File torba: delikli, örgü, nostalji, ip, taşımak
+Filenin Sultanları: milli takım, kadın voleybol, avrupa şampiyonu, türkiye, unvan
+Filtre kahve: kağıt, süzmek, demlemek, kupa, berrak
+Final haftası: dönem sonu, kritik, geçmek, kalmak, üniversite
+Fincan tabağı: fincan altı, lokum, küçük tabak, porselen, sunum
+Firar: kaçma, asker, ceza, birlik, kaçak
+Fizik tedavi: egzersiz, kas, rehabilitasyon, hareket, felç
+Fizyoterapist: fizik tedavi, egzersiz, kas, masaj, hareket
+Flamingo: pembe, tek ayak, bacak, göl, tuz gölü
+Fobi: korku, örümcek, yükseklik, aşırı, panik
+Fok: buzul, kutup, memeli, bıyık, yüzgeç
+Fokurdamak: kaynamak, su, baloncuk, ses çıkarmak, buharlaşmak
+Fondöten: makyaj, sürmek, yüz, kapatıcı, pudra
+Forklift: çatal, istif, kaldırma, operatör, depo
+Forvet: golcü, hücum, santrfor, şut, ceza sahası
+Fos çıkmak: güvenmek, gerçekleşmek, ummak, boş, beklemek
+Fosforlu kalem: parlak, sarı, vurgulamak, çizmek, önemli
+Fosil: kemik, eski, dinozor, taş, kazı
+Fotosentez: güneş ışığı, klorofil, oksijen, besin, karbondioksit
+Fotoğraf albümü: fotoğraf, resim, sayfa, anı, kare
+Fotoğraf makinesi: çekmek, flaş, objektif, poz, deklanşör
+Fotoğraf çekmek: kamera, anı, manzara, poz, hatıra
+Frikik: baraj, şut, falso, serbest vuruş, doksan
+Futbol: top, gol, maç, on bir, kale
+Futbol sahası: çim, dikdörtgen, çizgiler, yeşil alan, stadyum
+Futbol topu: meşin yuvarlak, hava basıncı, şut, deri, yuvarlak
+Fön çekmek: kuaför, saç, düzleştirmek, makine, sıcak
+Füniküler: dik, yokuş, kablo, ray, taksim
+Fırıncı: ekmek, un, hamur, kürek, taş fırın
+Galata Kulesi: İstanbul, yüksek, Hezarfen, Beyoğlu, manzara
+Ganimet: savaş, toplamak, yağma, korsan, çalmak
+Garanti belgesi: bozulmak, tamir, yıl, taahhüt, eşya
+Gardiyan: cezaevi, hapishane, koğuş, mahkum, anahtar
+Gardırop: elbise, kıyafet, dolap, askılık, çekmece
+Garfield: lazanya, pazartesi, tembel, turuncu, kedi
+Gargamel: büyücü, altın, kazan, şirinler, azman
+Garnizon: birlik, kışla, şehir, kale, savunma
+Garson: restoran, sipariş, tepsi, bahşiş, menü
+Gasp: yağma, zorla alma, cebir, silah zoru, tehdit
+Gayda: iskoçya, etek, torba, hava, boru
+Gaz lambası: gaz, tüp, sarı ışık, nostalji, aydınlatma
+Gazete: haber, okumak, kağıt, sabah, manşet
+Gazeteci: haber, gazete, manşet, basın, röportaj
+Gazi: kahraman, yaralı, madalya, muharip, hayatta kalan
+Gazoz kapağı: metal kapak, ezmek, çizgi, fırlatmak, toplamak
+Gece kulübü: kulüp, gece, dj, dans, mekan
+Gelgit: ay, çekim, deniz, alçalma, yükselme
+Gelincik: ince gövde, fare avı, küçük, hızlı, tünel
+Gelinlik: evlilik, duvak, giymek, beyaz, elbise
+Gemi: deniz taşıtı, tekne, kaptan, deniz, yolculuk
+Geri sayım: zaman, sıfır, ateşleme, kronometre, t-eksi
+Gezmek: şehir, sokak, dolaşmak, turist, yeni yer
+Gitar: tel, çalmak, akor, pena, elektro
+Giymek: elbise, üzerine, pantolon, kıyafet, takmak
+Giyotin: kesim, kağıt, bıçak, tabaka, matbaa
+Gizli bölme: bölme, saklamak, zula, bavul, çift taban
+Gizli geçit: tünel, kaçış, duvar, saklı, çıkış
+Gizli kamera: gözetleme, eşya, priz, çekim, fark edilmez
+Gişe: vezne, sıra, nakit, memur, şube
+Gişe rekoru: box office, hasılat, milyon bilet, izleyici sayısı, rekor
+Go kart: kiralık, eğlence, minik araba, pist, arkadaşlar
+Gol atmak: kale, top, file, sevinç, şut
+Gong: ses, zil, tokmak, çınlamak, vurmak
+Gramofon: plak, huni, iğne, taş plak, nostalji
+Granit: derinlik, kuvars, feldispat, magmatik, sert
+Grönland: ada, en büyük, buzul, danimarka, kuzey
+Göbeklitepe: şanlıurfa, tarih, tapınak, arkeoloji, sütun
+Gök gürültüsü: şimşek, yıldırım, ses, bulut, çakmak
+Gökdelen: yüksek, bina, kat, asansör, cam
+Gökkuşağı: renk, yağmur, yedi, güneş, altın
+Göktaşı: meteor, atmosfer, kaya, düşme, krater
+Gölge oyunu: karagöz, hacivat, perde, tasvir, ışık
+Görgü kuralları: adap, saygı, terbiye, toplum, uymak
+Görgü tanığı: delil, olay, mahkeme, çağırmak, cinayet
+Görüntülü arama: kamera, kameralı, facetime, ekran, arama
+Gövde: dal, sap, kök üstü, ağaç gövdesi, taşıyıcı
+Göz bebeği: pupilla, iris, ışık, büyüme, küçülme
+Göz doktoru: göz, gözlük, görme, katarakt, lens
+Göz kulak olmak: ilgilenmek, çocuk, bakmak, korumak, bırakmak
+Gözleme: sac, patates, ıspanak, katlama, köy
+Gözlemevi: rasathane, teleskop, kubbe, dağ, astronom
+Gözlük: göz, görmek, cam, numara, burun
+Göç: taşınma, yer değiştirme, muhacir, yurt, şehir
+Gül: diken, kırmızı, çiçek, sevgili, Isparta
+Güllaç: ramazan, süt, tatlı, nar, yaprak
+Gümrük memuru: denetim, sınır, beyan, eşya, memur
+Günbatımı: ufuk, kızıllık, akşam, batmak, güneş
+Güneş gözlüğü: cam, uv, koyu, yaz, çerçeve
+Güneş kremi: faktör, plaj, sürmek, koruma, yanık
+Güneş paneli: güneş, şarj, telefon, enerji, panel
+Güneş tutulması: ay, gündüz, gölge, karanlık, taç
+Güneş yanığı: kızarıklık, soyulma, güneş, acı, yanık
+Güneşlenmek: d vitamini, güneş ışığı, sabah, sentez, kemik
+Güreş: yağlı, Kırkpınar, pehlivan, minder, tuş
+Güreşçi: pehlivan, minder sporcusu, tuş yapan, sporcu, güreş
+Gürgen: sert, odun, ağaç, yaprak, sağlam
+Güvenlik görevlisi: üniformalı, kimlik sormak, ziyaretçi kartı, bina girişi, nöbet
+Güvercin: barış, meydan, yem, takla, cami avlusu
+Güverte: taban, zemin, açık alan, kat, köprüüstü
+Güveç: toprak kap, fırın, çömlek, kuzu eti, ağır pişirme
+Güveç kabı: toprak, fırın, lezzet, et, kil
+Güzellik yarışması: kraliçe, mayo, kainat, jüri, kız
+Gıcırtı: ses, kapı, yağlamak, tahta, pas
+Gıdık: öpmek, bebek, çene, gerdan, şişman
+Gıdıklamak: gülmek, ayak, parmak, koltuk altı, dokunmak
+Haber bülteni: spiker, televizyon, akşam, gündem, sunmak
+Haciz: icra dairesi, borçlu, mallar, satış, paraya çevirme
+Hacker: bilgisayar, sızma, siber, korsan, klavye
+Hademe: paspas, temizlik, süpürmek, koridor, emektar
+Hades: yeraltı, ölü, cehennem, kerberos, görünmezlik
+Hakan: kağan, türk, orta asya, imparator, han
+Hakaret etmek: küfür, söz, kötü, söylemek, çirkin
+Hakem: düdük, maç, kart, futbol, penaltı
+Halay: düğün, mendil, sıra, davul, oynamak
+Halter: ağırlık, kaldırmak, Naim Süleymanoğlu, kilo, güçlü
+Halı: yer, dokumak, desen, süpürmek, uçan
+Hamak: sallanmak, asma, file, ağaç, tatil
+Hamam: kese, tellak, göbek taşı, yıkanmak, sıcak
+Hamle: sıra, oynamak, dokunmak, taş sürmek, saate basmak
+Hamlet: kahraman, olmak ya da olmamak, shakespeare, tiyatro, sinema
+Hamsi: Karadeniz, balık, tava, küçük, Trabzon
+Hanedan: aile, soy, sülale, akraba, yönetim
+Hapishane: suç, parmaklık, mahkum, gardiyan, kaçmak
+Hapşırmak: çok yaşa, burun, grip, toz, mendil
+Hardal: sarı, tohum, sosis, keskin, sos
+Harem: saray, kadın, padişah, cariye, bölüm
+Harita: kroki, atlas, ölçek, yeryüzü, projeksiyon
+Harry Potter: büyü, asa, gözlük, Hogwarts, yara izi
+Hashtag: Twitter, etiket, diyez, gündem, paylaşmak
+Hastalanmak: ateş, yatak, virüs, grip, zayıf düşmek
+Hastane: doktor, hasta, ameliyat, hemşire, randevu
+Hasır şapka: plaj, güneş, örgü, siperlik, yaz
+Hat trick: üç gol, aynı maç, skor, forvet, başarı
+Hatırlamak: hafıza, anı, geçmiş, bellek, canlandırmak
+Hava durumu: spiker, harita, sunucu, derece, bülten
+Hava yastığı: araba, kaza, şişmek, direksiyon, güvenlik
+Havaalanı: uçak, pist, terminal, uçuş, kule
+Havai fişek: patlama, gökyüzü, kutlama, renkli, kapanış
+Havalimanı: havaalanı, uçak pisti, terminal, uçuş merkezi, istasyon
+Havlu: kurulamak, banyo, ıslak, deniz, plaj
+Havyar: yumurta, mersin balığı, lüks, siyah, tuzlu
+Hayalet: çarşaf, korku, ruh, ev, ölü
+Hayran kulübü: fan club, hayran, üyeler, topluluk, destek
+Hayvan barınağı: rehabilitasyon, tedavi, kurtarma, bakım, merkez
+Hayvanat bahçesi: kafes, aslan, gezmek, bilet, maymun
+Hazine: sandık, korsan, altın, harita, gömmek
+Hazine sandığı: kutu, altın, eşya, açmak, ganimet
+Hazırcevap: soru, laf, çabuk, bulmak, hızlı
+Haşhaş: çörek, ezme, tohum, afyon, kapsül
+Heavy metal: sert, metal, çığlık, bateri, riff
+Hece: harf, kelime, bölmek, ses, okumak
+Hediye paketi: sürpriz, kurdele, sarmak, doğum günü, kâğıt
+Heidi: alp dağları, dede, keçi, peter, clara
+Helikopter: pervane, uçmak, pilot, hava, kurtarma
+Hellim peyniri: kıbrıs, salata, kaşar, kızartmak, kahvaltı
+Helsinki: finlandiya, başkent, baltık, kuzey, sauna
+Helva kavurmak: un, irmik, tereyağı, şerbet, kandil
+Hemşire: hastane, iğne, serum, ilaç, doktor
+Hera: evlilik, tavus kuşu, kraliçe, zeus, kıskançlık
+Herakles: görev, güç, aslan, zeus, yarı tanrı
+Hesap silme: kalıcı, yok etmek, veriler, kapatmak, tamamen
+Heykel: taş, yontmak, meydan, sanat, müze
+Hilal: ay, şekil, dolunay, yıldız, bayrak
+Himalayalar: everest, asya, sıradağ, kar, tibet
+Hipodrom: at arabası, yarış, pist, tribün, sultanahmet
+Hisse senedi: pay, lot, şirket, temettü, borsa
+Hissetmek: duygu, iç dünya, hüzün, kaygı, yaşamak
+Hiyerarşi: ast, üst, kademe, makam, derece
+Hiyeroglif: mısır, piramit, resim, taş, tablet
+Hologram: üç boyutlu, görüntü, lazer, güvenlik, ışık
+Horlamak: uyku, ses, gece, burun, eş
+Horon: karadeniz, laz, tulum, tepmek, halk oyunu
+Horoz: tavuk, sabah, ötmek, ibik, kümes
+Horozlanmak: dayılanmak, kafa tutmak, dikleşmek, kavga, cesaret
+Hortum: tornado, huni, dönme, yıkım, fırtına
+Hoşgörü: tolerans, farklılığa saygı, anlayış, kabullenme, sabır
+Humus: nohut, tahin, sarımsak, meze, zeytinyağı
+Huni: dar ağız, şişe, dökmek, koni, aktarmak
+Hükümdar: kral, yönetici, taht, devlet, padişah
+Hıdırellez: bahar, ateşten atlamak, hızır, altı mayıs, dilek
+Hız sınırı: limit, kilometre, radar, azami, sürat
+Hızlı tren: yht, ankara, demir yolu, sürat, ray
+Hıçkırık: su, nefes, korkutmak, ses, durmak
+İfade vermek: tutanak, ifade, savcı, karakol, anlatmak
+İfade özgürlüğü: sansürsüz, fikrini söyleme, demokratik hak, konuşma hakkı, özgürlük
+İflas etmek: haciz, banka, şirket, borç, batmak
+İhbar: bildirim, muhbir, şikayet, ele verme, telefon
+İhtimal: belki, olası, vermemek, olmak, umut
+İkiz: aynı, kardeş, iki, benzemek, doğmak
+İlaç içmek: hap, su, yutmak, şifa, hasta
+İlkokul: okuma, yazma, alfabe, dört yıl, öğrenmek
+İllüstrasyon: metin, kitap, çizim, görselleştirme, yayın
+İmparator: imparatorluk, çar, sezar, devlet, hükümdar
+İmparatoriçe: imparator, saray, kadın, yönetici, taht
+İmsak: iftar, oruç, sahur, ramazan, ezan
+İmza atmak: onay, kalem, evrak, belge, mühür
+İmza günü: yazar, imza, kuyruk, okur, buluşma
+İmzalamak: imza, kalem, sözleşme, onay, belge
+İnanmak: şüphe, kabul, iman, tanrı, güven
+İncil: isa, hristiyan, müjde, havari, yeni ahit
+İncir: ağaç, meyve, Aydın, kuru, dikmek
+İndirim kodu: kupon, yazmak, düşmek, ucuz, rakam
+İndirim kuponu: kod, indirim, ucuzluk, girmek, kampanya
+İniş takımı: bacak, ayak, darbe, şok, yüzey
+İnsan hakları: evrensel beyanname, temel haklar, özgürlük, yaşam hakkı, eşitlik
+İnsan kaynakları: işe alım, mülakat, özlük hakları, izin yönetimi, ik
+İnsan sarrafı: anlamak, tanımak, iyi, kötü, bilmek
+İnsansı robot: android, insan, yapay zeka, yürüme, robotik
+İnternet: Wi-Fi, bağlanmak, modem, site, bilgisayar
+İnşa etmek: bina, yapmak, şantiye, yapı, dikmek
+İp atlama: zıplamak, sallamak, spor, çocuk, ayak
+İp atlamak: zıplamak, ip, çevirmek, ayak, ritim
+İpek: koza, ipekböceği, kumaş, parlak, eşarp
+İpotek: taşınmaz, tapu, tescil, rehin, kredi
+İpucu: dedektif, polis, çözmek, delil, aramak
+İrmik: helva, tatlı, buğday, un, dağıtmak
+İshal: sulu, mide, bozmak, tuvalet, bağırsak
+İsim şehir: harf seçmek, kağıt kalem, puan, bitki hayvan, hayvan
+İspanyol paça: pantolon, kot, geniş, uç, moda
+İstakoz: kıskaç, kabuklu, deniz dibi, kırmızı, büyük
+İstatistik: veri, sayı, analiz, grafik, matematik
+İstifa: ayrılma, bırakma, dilekçe, görev, vazgeçme
+İstihbarat: bilgi, mit, cia, casusluk, rapor
+İstila: işgal, zapt, ordu, toprak, ele geçirme
+İstiridye: inci, çift kabuk, limon, lüks, deniz
+İstiridye mantarı: ağaç kütüğü, yelpaze, etli, lezzetli, kültür mantarı
+İsyankar: asi, genç, delikanlı, başkaldırmak, kavga
+İtfaiye: yangın, su, kırmızı, siren, merdiven
+İtfaiye eri: alev, itfaiye, merdiven, hortum, kask
+İtfaiyeci: yangın, hortum, itfaiye aracı, kurtarma, duman
+İtiraz etmek: üst mahkeme, dilekçe, karar, avukat, süre
+İyilik: hayırseverlik, karşılıksız, şefkat, kötülük tersi, faydalı olma
+İzlanda: buz, ateş, ada, kuzey, reykjavik
+İzmir köfte: patates, fırın, uzun köfte, salçalı sos, domates
+İçerik üreticisi: üretici, video, özgün, yaratıcı, kanal
+İçi geçmek: uyumak, istemek, yatmak, isteksiz, yaşlı
+İçine doğmak: hissetmek, önce, bilmek, malum olmak, sezmek
+İçli köfte: dış hamur, kıyma, ceviz, kızartma, haşlama
+İş kurmak: dükkan, açmak, patron, kendi, şirket
+İş stresi: baskı, yetiştirme telaşı, gerginlik, kortizol, psikolojik yük
+İşaret dili: sağır, konuşmak, el, hareket, iletişim
+İşgal: istila, kontrol, asker, toprak, yönetim
+İşlemci: cpu, intel, amd, çekirdek, hız
+İşsizlik: iş arama, istihdam, işkur, maaşsız, kriz
+Jack Sparrow: johnny depp, karayip, korsan, kaptan, film
+Jaguar: güney amerika, benekli, amazon, güçlü, kedi
+Jambon: kahvaltı, salam, et, sandviç, dana
+Jenga: tahta, kule, denge, blok, devrilmek
+Jeton: otomat, turnike, metro, oyun, metal
+John Lennon: müzisyen, beatles, yoko ono, şarkıcı, imagine
+Joker kartı: soytarı, yedek kart, yerine geçen, deste dışı, ekstra kart
+Jokey: binici, at, hipodrom, yarış, ganyan
+Jurassic Park: dinozor, steven spielberg, ada, klonlama, t-rex
+Jüpiter: roma tanrısı, zeus, şimşek, baştanrı, gökyüzü
+Kabak dolması: kabak, oymak, kıyma, dereotu, yoğurt
+Kabakulak: çocuk, hastalık, kızamık, suçiçeği, şişmek
+Kabasakal: düşman, sakal, kaba, güçlü, temel reis
+Kabuk: ağaç dışı, koruma, mantar, soyulma, sert tabaka
+Kabus: rüya, kötü, uyanmak, korkmak, gece
+Kadeh: içecek, bardak, şarap, cam, rakı
+Kader: alın yazısı, takdir, kaza, zaman, plan
+Kadife: tüylü, yumuşak, koltuk kumaşı, parlak, fitilli
+Kadınlar günü: sekiz mart, çiçek vermek, kadın hakları, tebrik mesajı, kutlama
+Kafa dengi: arkadaş, uyumlu, anlaşmak, aynı, zevk
+Kafa golü: alın, hava topu, orta, zıplamak, ağlar
+Kafa tutmak: kavga etmek, tartışmak, karşı gelmek, boyun eğmek, diklenmek
+Kafadan atmak: uydurmak, sallamak, bilmek, yallah, test
+Kafein: uyarıcı, uyanıklık, enerji, uyku, madde
+Kaftan: giysi, padişah, ipek, elbise, işleme
+Kahire: mısır, başkent, piramit, nil, afrika
+Kahve falı: telve, fincan, kapatmak, yorum, şekiller
+Kahve fincanı: porselen, kulp, tabak, küçük, içmek
+Kahve makinesi: filtre, demlemek, çekirdek, sıcak su, kupa
+Kahve molası: dinlenmek, ara, iş yeri, ofis, kupa
+Kahve çekirdeği: tohum, kavurmak, ağaç, meyve, öğütmek
+Kahveci: çay, türk kahvesi, ocak, kahvehane, tepsi
+Kaktüs: diken, çöl, saksı, sulamak, bitki
+Kalamar: tava, halka, kollu, zoka, deniz ürünü
+Kale direği: üst direk, yan direk, çerçeve, çarpmak, beyaz
+Kaleci: gol, top, eldiven, futbol, direk
+Kalem kutusu: fermuar, muhafaza, koymak, çanta, kalemlik
+Kalemtıraş: açmak, uç, bıçak, çevirmek, çöp
+Kaligrafi: güzel yazı, hat, divit, fırça, mürekkep
+Kalpazan: sahte, suçlu, dolandırıcı, basmak, matbaa
+Kameraman: kamera, çekim, omuz, televizyon, görüntü
+Kamp: çadır, orman, ateş, uyku tulumu, izci
+Kamp ateşi: odun, kıvılcım, yakmak, ısınmak, köz
+Kamp kurmak: çadır, kamp, uyku tulumu, gece, ateş
+Kamp sandalyesi: katlanır, oturmak, bardaklık, kumaş, koltuk
+Kamuflaj: gizleme, renk, saklanma, çevre, üniforma
+Kamyon: kasa, şoför, nakliye, yük, karayolu
+Kamyonet: panelvan, küçük, nakliye, hafif, şoför
+Kamçı: kırbaç, vurmak, hızlandırmak, el, uyarı
+Kan tahlili: kan alma, laboratuvar, tüp kan, değerler, check up
+Kanalizasyon: lağım, tuvalet, pis, su, yer altı
+Kanarya: sarı, kafes, fenerbahçe, ötüş, şarkı
+Kanaviçe: elişi, kasnak, iplik, iğne, bez
+Kandil: fitil, lamba, zeytinyağı, aydınlatma, yağ lambası
+Kanepe: koltuk, salon, oturmak, minder, çekyat
+Kangal: köpek, Sivas, çoban, sürü, tasma
+Kanguru: Avustralya, kese, zıplamak, yavru, boks
+Kantin: okul, tost, kafeterya, öğrenci, yemek
+Kanun: yasa, tbmm, resmi gazete, maddeler, meclis kabulü
+Kanyon: derin vadi, dar boğaz, dik yamaç, aşınma, geçit
+Kapadokya: balon, peri bacası, Nevşehir, turist, Göreme
+Kapalıçarşı: İstanbul, dükkan, turist, altın, alışveriş
+Kaplan: çizgili, kedi, asya, büyük, turuncu
+Kaplumbağa: yavaş, kabuk, tavşan, ev, sırt
+Kapı zili: basmak, melodi, misafir, kurye, çalmak
+Kapıcı: apartman, çöp, ekmek, servis, bodrum
+Kapıda ödeme: kapı, gelince, nakit, kurye, seçenek
+Kapıyı kilitlemek: anahtar, kilit, güvenlik, ev, çıkmak
+Kar: beyaz, kış, soğuk, tatil, yağmak
+Kar küresi: cam, sallamak, küre, süs, hediyelik
+Kara delik: uzay, ışık, çekmek, yıldız, yutmak
+Kara kutu: kayıt cihazı, uçak kazası, veri, turuncu, uçuş kaydı
+Karabiber: değirmen, tane, keskin, baharat, tuz
+Karacaoğlan: toroslar, aşk, koşma, güzelleme, saz
+Karaciğer: safra, organ, detoks, sağ, metabolizma
+Karadeniz: kuzey, fındık, çay, türkiye, hamsi
+Karagöz: Hacivat, gölge, perde, Bursa, ramazan
+Karantina: tecrit, izolasyon, kuluçka, ayırma, bulaş
+Karaoke: şarkı, mikrofon, söylemek, sözler, ekran
+Karar vermek: seçenek, tercih, tartmak, seçim, irade
+Karavan: çekme, motokaravan, tatil, tekerlek, ev
+Karbonat: doğal, köpürmek, sirke, beyaz toz, temizlik
+Karbonhidrat: kalori, ekmek, diyet, makarna, protein
+Kardan adam: havuç, kış, burun, yuvarlak, erimek
+Karga: gak, siyah, ceviz, zeki, uzun ömür
+Kargo: paket, beklemek, kapı, teslim, sipariş
+Kargo poşeti: cep, yapışkan, yırtmak, plastik, paket
+Kargo takibi: kargo, takip numarası, nerede, teslimat, kurye
+Kargo uçağı: hava yolu, taşımacılık, hava kargo, uçuş, hızlı
+Karides: deniz, kabuklu, jumbo, ıstakoz, güveç
+Karlar Ülkesi: buz, kış, soğuk, kraliçe, donmak
+Karnabahar: sebze, meyve, yemek, beyaz, brokoli
+Karne: okul, not, zayıf, tatil, hediye
+Karnıyarık: patlıcan, kıyma, fırınlama, yarık, türk mutfağı
+Karpuz: yaz, kırmızı, çekirdek, peynir, Diyarbakır
+Kartal: yırtıcı, pençe, gaga, kanat, gökyüzü
+Kartvizit: tanıtım, iş, telefon, cüzdan, isim
+Karyola: yatak, iskelet, ayaklı, ahşap, metal
+Karınca: küçük, çalışkan, yuva, ağustos böceği, sıra
+Karıncalanma: iğne batması, uyuşma, ayak, kol, his
+Kasa fişi: fatura, kdv, harcama, makbuz, çıktı
+Kasap: et, kıyma, bıçak, satır, pirzola
+Kase: çorba, çukur tabak, porselen, salata, sofra
+Kasiyer: market, barkod, pos cihazı, kasa, para
+Kasko: araba, araç, çarpma, çalınma, otomobil
+Katalog: ürün, mağaza, tanıtım, fiyat, alışveriş
+Katil balina: orka, siyah beyaz, avcı, kutup, büyük yunus
+Katmer: antep fıstığı, kaymak, ince hamur, fırın, tatlı
+Kavak: uzun, pamuk, dere, kibrit, gövde
+Kaval: çoban, kır, koyun, kamış, üflemek
+Kavurma: et, kendi yağı, tuz, kurban, tencere
+Kavşak: dört yol, araba, kesişmek, birleşmek, dönmek
+Kayak: kar, dağ, Uludağ, sopa, kış
+Kaydırak: oyun, park, çocuk, salıncak, tahterevalli
+Kaykay: binmek, çocuk, tekerlek, tahta, paten
+Kaymakam: vali, ilçe, yönetmek, memur, belediye
+Kaynakçı: maske, demir, kıvılcım, metal, ısı
+Kayık: kürek, tekne, ahşap, motor, kıyı
+Kayın: ağaç, odun, kereste, mobilya, orman
+Kayınvalide: gelin, damat, anne, eş, kavga
+Kaz Dağları: oksijen, çanakkale, balıkesir, orman, ida
+Kazandibi: tatlı, muhallebi, tepsi, yanık, süt
+Kazmak: kürek, kazma, toprak, çukur, kazı
+Kaçak çay: güneydoğu, sert dem, iri yaprak, koyu, kaçak
+Kaçakçılık: gümrük, yasa dışı, sokmak, sınır, gizli
+Kağan: hakan, göktürk, kut, bozkır, hükümdar
+Kağıt havlu: silmek, rulo, kurulamak, dökülmek, mutfak
+Kağıt helva: yiyecek, tatlı, yuvarlak, dondurma, külah
+Kağıt para: banknot, bozukluk, nakit, cüzdan, harcama
+Kaşmir: keçi yünü, lüks, atkı, kazak, yumuşak
+Kebap: şiş, mangal, adana, urfa, lavaş
+Kehanet: gelecek, tahmin, işaret, fal, öngörü
+Kekik: dağ, ızgara et, akdeniz, kuru ot, baharat
+Keklik: hayvan, kuş, avlamak, güvercin, vurmak
+Kelebek: tırtıl, kanat, koza, uçmak, renkli
+Kellik: saç, dökülme, kafa, tepe, erkek
+Keloğlan: saç, masal, anne, kel, eşek
+Kemal Sunal: Şaban, film, gülmek, oyuncu, İnek
+Keman: yay, tel, çene, çalmak, orkestra
+Kemençe: üç tel, horon, karadeniz, yay, çalmak
+Kemer: kavis, sütun, köprü, kapı, eğri
+Kepek: saç, pul, beyaz, dökülme, kafa derisi
+Kepçe operatörü: kepçe, kazmak, toprak, iş makinesi, hafriyat
+Kereste: kalas, tomruk, tahta, biçme, hammadde
+Kereviz: kök sebze, portakal suyu, zeytinyağlı, yoğurtlu meze, sap
+Kermes: hayır, bağış, el işi, börek, yardım
+Kervansaray: kervan, konaklama, ipek yolu, tarihi, han
+Kese kağıdı: kahverengi, fırın, fındık, torba, ambalaj
+Kesme tahtası: ahşap, plastik, doğramak, tezgah, bıçak
+Kesme şeker: küp, beyaz, eritmek, tatlı, kıtlama
+Kestane: soba, kış, sokak, kebap, kabuk
+Keten: kumaş, pantolon, yazlık, ceket, buruşmak
+Ketçap: domates, şeker, patates kızartması, kırmızı, şişe
+Kibritçi Kız: kibrit, soğuk, kar, kış, yılbaşı
+Kil: çamur, toprak, hamur, şekil, vazo
+Kilim: dokuma, yaygı, motif, halı, yün
+Kilogram: ölçü, tartmak, litre, ağırlık, birim
+Kimlik hırsızlığı: dolandırıcılık, kişisel veri, çalma, tc kimlik, sahte
+Kira: ev, ay, para, sahip, kontrat
+Kiremit: çatı, kırmızı, yağmur, toprak, örtü
+Kirpi: diken, batmak, küçük, top, hayvan
+Kitap kapağı: ön yüz, kapak resmi, grafik, yazar adı, dış yüzey
+Kitap okumak: sayfa, metin, ders kitabı, okuma, kütüphane
+Kitaplık: raf, okuma, roman, dizmek, kütüphane
+Klarnet: kamış, bek, üflemek, perde, hüzün
+Klavye: tuş, yazmak, bilgisayar, harf, Q
+Klima: soğuk, sıcak, hava, yaz, serinlemek
+Klip: müzik, video, televizyon, izlemek, çekmek
+Klonlama: dolly, kopya, aynı genetik, üretmek, koyun
+Koala: avustralya, hayvan, ayı, okaliptüs, ağaç
+Kokarca: pis koku, püskürtme, siyah beyaz, savunma, korku
+Kokoreç: bağırsak, ekmek, baharat, gece, kuzu
+Kolaj: resim, birleştirmek, kağıt, kesmek, yapıştırmak
+Koleksiyoncu: biriktirmek, meraklı, hobi, antika, nadir
+Kolera: hastalık, salgın, tifo, ishal, bulaşıcı
+Koli: mukavva, karton, kutu, paket, kargo
+Koli bandı: yapışkan, kahverengi, ambalaj, bant, kapatmak
+Kolonya: limon, misafir, el, dökmek, koku
+Koma: bilinç, uyku, uyanma, hastane, yoğun bakım
+Komando: asker, özel kuvvet, arazi, bere, sızma
+Komi: garson, mutfak, lokanta, restoran, yardımcı
+Komiser: rütbe, yıldız, karakol, amir, soruşturma
+Komisyon: ücret, kesinti, aracılık payı, yüzde, hizmet bedeli
+Komutan: subay, emir, ordu, general, lider
+Kondisyon: dayanıklılık, güç, form, fiziksel durum, fitness
+Kondisyon bisikleti: spor, ev, çevirmek, koşu bandı, zayıflamak
+Konfeti: kağıt, maç, renkli, atmak, düğün
+Konforlu: rahat, döşemek, mobilya, otel, ev
+Konser: şarkıcı, sahne, bilet, müzik, kalabalık
+Konser bileti: giriş, barkod, satın almak, kapı, etkinlik
+Konserve açacağı: teneke, kapak, ton balığı, kesmek, kutuyu açmak
+Konsolosluk: vize, pasaport, işlem, şehir, elçilik
+Kont: kontes, soylu, şato, unvan, feodal
+Kontes: kont, soylu, kadın, unvan, avrupa
+Konteyner: gemi, liman, çelik, yük, kilit
+Kontrbas: enstrüman, müzik, alet, keman, yaylı
+Konuşma balonu: diyalog, yazı, kuyruk, replik, çerçeve
+Konuşmak: söz, ses, anlatmak, dinleyici, kelime
+Kopenhag: danimarka, başkent, deniz kızı, bisiklet, liman
+Kopya çekmek: sınav, bakmak, öğretmen, yakalanmak, okul
+Kopyala yapıştır: seçmek, metin, hafıza, aktarmak, kısayol
+Koridor: geçit, uzun, dar, oda, kapı
+Korkmak: tehlike, kaçmak, ürkmek, tepki, panik
+Korku filmi: izlemek, çığlık, karanlık, hayalet, gece
+Korkuluk: düşmek, güvenlik, parmaklık, demir, balkon
+Korna çalmak: ses, uyarı, direksiyon, gürültü, ikaz
+Korner: köşe, orta açmak, kafa, bayrak, atış
+Koro: topluluk, şarkı, vokal, şef, birlikte
+Korsan: gemi, bacak, papağan, hazine, kanca
+Kot pantolon: mavi, giymek, bacak, Levi's, kumaş
+Kota: doldurmak, kontenjan, sınırlama, kısıtlama, sayı
+Kozalak: çam, odunsu pul, koni, iğne yaprak, açık tohum
+Koşmak: koşu bandı, park, tempo, adım, ter
+Koşu bandı: treadmill, spor salonu, cihaz, yürüyüş, hız ayarı
+Kral: kraliçe, prens, saray, yönetici, taç
+Kraliyet ailesi: windsor, saray, akraba, prens, kraliçe
+Kraliçe: kral, saray, taç, kadın, hükümdar
+Kramp: kasılma, acı, kilitlenme, magnezyum, istemsiz
+Krater: ay, göktaşı, çukur, yanardağ, volkan
+Kravat: takım elbise, bağlamak, boyun, resmi, gömlek
+Kredi: borç, anapara, faiz, taksit, finansman
+Kredi kartı: para, banka, borç, taksit, limit
+Krem şanti: çırpmak, krema, beyaz, pasta süsü, vanilya
+Krep: ince, tava, akışkan hamur, tatlı tuzlu, akıtma
+Kripto para: bitcoin, coin, cüzdan, dijital, para
+Kriz masası: belediye, kurul, felaket, deprem, oluşturmak
+Kromozom: x, y, genetik, dna, hücre
+Kronometre: sayaç, zaman, saniye, saat, hakem
+Kruvasan: hilal, fransız, kahvaltı, tereyağlı, çörek
+Kuaför: kadın, saç boyası, fön, kesim, makas
+Kubbe: cami, yuvarlak, ayasofya, küre, çatı
+Kulak zarı: organ, duymak, patlamak, yüz, burun
+Kulak çubuğu: pamuk, uç, aplikatör, banyo, plastik
+Kulaklık: müzik, kulak, dinlemek, kablo, bluetooth
+Kullanıcı adı: et işareti, nick, kimlik, giriş, hesap
+Kum fırtınası: çöl, rüzgar, toz, görüş, savurmak
+Kumanda: televizyon, kanal, düğme, pil, uzaktan
+Kumpir: patates, Ortaköy, fırın, kaşar, mısır
+Kupa: kazanmak, şampiyon, kaldırmak, altın, içmek
+Kupa kızı: kırmızı kalp, dam, kız figürü, iskambil, elmas
+Kurbağa: vırak, zıplamak, prens, yeşil, göl
+Kurbağa Prens: öpücük, kuyu, prenses, yeşil, lanet
+Kurtlar Vadisi: Polat, Memati, mafya, dizi, Çakır
+Kuru boya: ahşap, renk, kalem, açacak, resim
+Kuru fasulye: pilav üstü, güveç, sucuklu, tencere, turşu
+Kuru kayısı: malatya, gün kurusu, sindirim, lif, tatlı isteği
+Kuru yaprak: çıtır, hışırtı, sonbahar, kahverengi, adım
+Kurutma makinesi: tambur, sıcak hava, program, kazan, nem
+Kurye: taşıyıcı, elden, mektup, paket, aracı
+Kutup ayısı: kuzey kutbu, beyaz, buzul, fok, soğuk
+Kutup tilkisi: beyaz tilki, kuzey, tundra, kamuflaj, kuyruk
+Kuvöz: prematüre, ısı, yoğun bakım, kabin, bebek
+Kuyruk: beklemek, sıra, banka, hayvan, uzun
+Kuyruklu yıldız: buz, kuyruk, yörünge, toz, güneş
+Kuyumcu: altın, bilezik, takı, yüzük, pırlanta
+Kuzgun: büyük karga, kara, tok ses, zeka, efsane
+Kuzu pirzola: kaburga, kemikli, ızgara, kuzu, mangal
+Kuğu: zarif, beyaz, göl, boyun, bale
+Kuş cenneti: balıkesir, manyas, göl, milli park, göçmen
+Kuş kafesi: tel, evcil, muhabbet kuşu, kanarya, tünek
+Kuş sürüsü: sürü, gökyüzü, kalabalık, birlikte, topluluk
+Kuş yuvası: çalı çırpı, yumurta, ağaç dalı, yavru, barınak
+Kuşatma: abluka, çevreleme, kale, şehir, muhasara
+Kuşkonmaz: sürgün, sap, tereyağı, hollandez, yeşil
+Kuşku: şüphe, tereddüt, kararsızlık, güvensizlik, skeptik
+Köfte: kıyma, yoğurmak, ızgara, ekmek içi, kasap
+Kölelik: esaret, özgürlük yok, zincir, sömürü, efendi
+Köpek: hav hav, sadık dost, tasma, kemik, kuyruk sallama
+Köpek gezdirmek: tasma, yürüyüş, park, dolaşmak, dışarı
+Köpekbalığı: deniz, diş, yüzgeç, balık, tehlike
+Köprü: Boğaz, geçmek, nehir, karşı, İstanbul
+Kördüğüm: ip, açılmak, karışık, çözmek, bağlamak
+Körebe: göz, bağlamak, yakalamak, oyun, çocuk
+Köse: kılsız, bıyık, sakal, tüy, traş
+Köstebek: içeriden, sızma, casus, ajan, ihanet
+Köstek olmak: engel, mani, destek, yardım, önlemek
+Kötü adam: villain, baş düşman, cani, entrika, savaş
+Köşe kapmaca: köşe, yer değiştirmek, duvar, ebe, koşmak
+Köşe koltuk: salon, kanepe, duvar, uzanmak, dinlenme
+Külah: şapka, kağıt, dondurma, değişmek, anlatmak
+Külkedisi: ayakkabı, prens, balo, kabak, gece yarısı
+Külçe altın: kalıp, blok, banka, kasa, ağır
+Küre: daire, fal, dünya, yuvarlak, şekil
+Küresel ısınma: sıcaklık, iklim, artış, buzul, dünya
+Küreselleşme: globalleşme, dünya, sınırlar, iletişim, kültür
+Kütüphane: kitap, sessiz, ödünç, okumak, raf
+Kütüphaneci: kitap, sessizlik, ödünç alma, raf, kütüphane
+Küçük düşürmek: dalga geçmek, gülmek, alay, aşağılamak, utandırmak
+Kıdem tazminatı: işçi, tazminat, yıl, işten çıkarma, toplu para
+Kılıç balığı: uzun burun, avcı, açık deniz, büyük balık, zıpkın
+Kılıç kuşanmak: tören, eyüp sultan, kılıç, padişah, cülus
+Kına gecesi: gelin, düğün, ağlamak, el, kırmızı
+Kırağı: donma, beyaz, kristal, çimen, süblimleşme
+Kırlangıç: çatal kuyruk, çamur yuva, bahar, hızlı uçuş, saçak
+Kırlent: süs yastığı, koltuk, kılıf, renkli, dekorasyon
+Kırmızı Başlıklı Kız: kurt, büyükanne, sepet, orman, masal
+Kırmızı görmek: boğa, sinir, öfke, renk, kızmak
+Kırmızı kart: ihraç, hakem, ceza, on kişi, sarı kart
+Kırmızı ışık: durmak, yanmak, ceza, dur, kavşak
+Kısa film: sinema, uzun, festival, dakika, yönetmen
+Kıskançlık: sevgili, aşk, çekememek, komşu, yeşil
+Kısrak: dişi, anne, at, doğurmak, aygır
+Kısır: bulgur, gün, nar ekşisi, salata, teyze
+Kız Kulesi: deniz, İstanbul, yılan, Üsküdar, Boğaz
+Kızak: denize indirme, eğik ray, karaya çekme, tersane, kaydırma
+Kızamık: koplik, kırmızı döküntü, öksürük, ateş, aşı
+Kızartma: sıvı yağ, kızgın, tava, çıtır, patates
+Kızartmak: tava, yağ, patates, kızgın, köfte
+Kış uykusu: ayı, yatmak, soğuk, sürüngen, hayvan
+Kışla: bina, yatakhane, asker, birlik, eğitim
+Laborant: tahlil, kan, laboratuvar, test, tüp
+Lahana sarması: beyaz lahana, kıyma, tencere, sarmak, salçalı sos
+Lahit: mezar, tabut, mermer, sanduka, sarkofag
+Lahmacun: kıyma, hamur, ince, limon, Antep
+Lale: Osmanlı, Hollanda, çiçek, devir, soğan
+Lama: tükürmek, and dağları, peru, yün, deve akrabası
+Larva: kurtçuk, kurbağa, sinek, yumurta, yavru
+Lastik: elastik, esnek, bel, etek, paça
+Lastik patlaması: patlak, gümlemek, hava kaçırma, parçalanma, kaza
+Lastik çizme: su, çamur, yağmur, plastik, ayakkabı
+Latin Amerika: güney, kıta, brezilya, ülke, arjantin
+Lazer: ışın, kırmızı, yeşil, nokta, yoğun
+Lehçe: dil, konuşmak, şive, ağız, farklı
+Leke çıkarıcı: kumaş, giysi, yağ lekesi, çamaşır, sıkmak
+Leopar: benekli, ağaç, panter, kedi, av
+Leylek: bebek, göç, bacak, gaga, baca
+Limon: ekşi, sarı, sıkmak, çay, C vitamini
+Lizbon: portekiz, başkent, tramvay, fado, atlantik
+Lobi: otel, giriş, resepsiyon, oturma, salon
+Lodos: rüzgar, poyraz, esmek, deniz, karayel
+Logo: şirket, sembol, isim, amblem, kurumsal
+Londra: ingiltere, başkent, big ben, kraliçe, thames
+Lord: leydi, baron, unvan, ingiltere, asalet
+Lunapark: dönme dolap, çarpışan araba, eğlence, çocuk, bilet
+Maaş: para, ay, iş, zam, patron
+Macera: olay, heyecan, adrenalin, yaşamak, sakin
+Madalya: ödül, spor, altın, gümüş, bronz
+Madeni para: demir, metal, kuruş, bozukluk, yuvarlak
+Madrid: ispanya, başkent, avrupa, boğa, kraliyet
+Magma: yer altı, volkan, erimek, yanardağ, lav
+Mahcup: çekingen, utangaç, güvensiz, rahat, girişken
+Mahkeme: duruşma salonu, yargılama, hakim savcı, hüküm verme, adliye
+Makale: bilimsel, kanıt, belge, nesnel, araştırma
+Makarna: İtalya, salça, haşlamak, spagetti, sos
+Makas: kesmek, kağıt, taş, berber, terzi
+Makbuz: aidat, bağış, ödeme, kağıt, fatura
+Makinist: tren, lokomotif, ray, gar, istasyon
+Makyaj masası: ayna, kozmetik, bakım, parfüm, yatak odası
+Maldivler: hint okyanusu, balayı, atol, deniz, turizm
+Mama sandalyesi: bebek, yemek, oturmak, yüksek, çocuk
+Mamut: fil, buzul çağı, kürk, fildişi, hortum
+Manav: meyve, sebze, kasa, elma, terazi
+Manavgat Şelalesi: dökülmek, antalya, su, akmak, nehir
+Manga: çizgi roman, animasyon, japon, asker, tabur
+Mangal: et, kömür, yelpaze, piknik, ateş
+Mantı: yoğurt, hamur, kıyma, Kayseri, sarımsak
+Marakas: sallamak, tohum, çıngırak, latin, kabak
+Marangoz: ahşap, tahta, çivi, testere, mobilya
+Maraton: koşmak, uzun, kırk iki, yarış, kilometre
+Market arabası: sepet, tekerlek, sürmek, kasa, market
+Marmaray: boğaz, tüp geçit, asya, avrupa, tren
+Marshmallow: şeker, çubuk, tatlı, kızartmak, ateş
+Martı: simit, deniz, vapur, beyaz, kıyı
+Masal: peri, dev, hayal ürünü, bir varmış, padişah
+Mat etmek: satranç, yenmek, bitirmek, şah, alt etmek
+Matara: su, içmek, alüminyum, askı, şişe
+Matbaa: kitap, gazete, basım, mürekkep, gutenberg
+Matkap: duvar, delmek, ses, komşu, delik
+Mavi balina: en büyük, dev, okyanus, ağırlık, kril
+Mavi tik: onay, rozet, doğrulama, resmi, ünlü
+Mavi yolculuk: ege, gezi, yat, kiralamak, akdeniz
+Maydanoz: yeşillik, salata, kıymak, yaprak, sap
+Mayo: deniz, yüzmek, giymek, plaj, havuz
+Mağara: karanlık, yarasa, taş devri, dağ, sarkıt
+Maşallah: altın, sünnet, nazar, güzel, beğenmek
+Meddah: hikaye, baston, mendil, taklit, tek kişilik
+Meditasyon: odaklanma, farkındalık, zihin, dinginlik, nefes
+Medrese: osmanlı, selçuklu, eğitim, öğrenci, tarihi
+Medusa: yılan, taş, göz, gorgon, perseus
+Mekik çekmek: karın kası, egzersiz, göbek, spor, şınav çekmek
+Melodika: okul, üflemek, tuş, plastik, hortum
+Meltem: ege, günlük, kıyı, serin, deniz meltemi
+Mendil kapmaca: mendil, hakem, koşmak, kapmak, grup
+Menemen: yumurta, domates, biber, soğan, kahvaltı
+Mercek: cam, odak, büyüteç, kırılma, gözlük
+Mercimek köftesi: kırmızı mercimek, ince bulgur, marul, limon, yeşillik
+Merdiven: çıkmak, basamak, kat, inmek, asansör
+Merdiven basamağı: ayak, basmak, çıkmak, inmek, kat
+Merhamet: acıma, şefkat, yardımseverlik, vicdan, iyilik
+Mermer: taş, kalker, oyma, beyaz, damar
+Meteor yağmuru: kayma, perseid, göktaşı, atmosfer, iz
+Meteoroloji: hava durumu, tahmin, yağmur, kar, sıcaklık
+Metro: yer altı, istasyon, tren, ray, kart
+Metro istasyonu: durak, peron, turnike, merdiven, yeraltı
+Metronom: ritim, tıkırtı, sarkaç, tempo, alet
+Metropol: büyükşehir, mega kent, nüfus, kültür merkezi, şehir
+Mevlana: mesnevi, rumi, konya, sema, hoşgörü
+Meydan savaşı: arazi, açık, ordu, çarpışma, malazgirt
+Mezar taşı: kabir, kitabe, ölü, taş, servi
+Mezarlık: ölü, taş, gömmek, korku, dua
+Meze: rakı sofrası, küçük tabak, başlangıç, soğuk, akdeniz
+Mezuniyet: okul, kep, diploma, cübbe, bitirmek
+Mezuniyet balosu: takım elbise, abiyeler, dans, veda, gece
+Mezuniyet kepi: püskül, tören, başlık, fırlatmak, bitirmek
+Mezuniyet töreni: diploma, sahne, kutlama, cübbe, bitirmek
+Mezura: santimetre, ölçü, terzi, şerit, esnek
+Meşe: palamut, ağaç, kereste, orman, sert
+Michael Jackson: thriller, ay yürüyüşü, kral, dans, eldiven
+Mickey Mouse: fare, disney, kulak, kırmızı şort, çizgi film
+Mide: asit, sindirim, yemek borusu, açlık, karın
+Midilli: poni, küçük, binek, çocuk, kısa
+Midye: pilav, limon, deniz, kabuk, dolma
+Migren: baş ağrısı, zonklama, ışık, bulantı, ağrı
+Mihrap: cami, imam, kıble, namaz, duvar
+Mikrofon: ses, şarkı, konuşmak, sahne, tutmak
+Mikroskop: küçük, laboratuvar, büyütmek, hücre, bakmak
+Mikroçip: yonga, yarı iletken, işlemci pulu, silikon, devre
+Millet: ulus, vatandaş, devlet, bayrak, halk
+Milli park: devlet koruması, yaban hayatı, doğa koruma, turizm, park
+Mimar Sinan: cami, Osmanlı, Süleymaniye, Selimiye, yapı
+Mimik: yüz, anlatmak, ifade, hareket, duygu
+Minare: cami, ezan, şerefe, alem, kule
+Minber: cami, hutbe, cuma, kürsü, basamak
+Minibüs: şoför, para, bozukluk, durak, hat
+Minyatür: nakış, el yazması, gölgesiz, osmanlı, kitap
+Minyonlar: sarı, muz, gözlük, gru, tulum
+Miras kalmak: veraset, hazine, oğul, baba, devir
+Misket: bilye, kuyu, başparmak, cam, çizgi
+Mizansen: yaratmak, taklit, sinema, düzenlemek, sahne
+Modem: internet, wifi, router, kablo, ışık
+Mona Lisa: tablo, Leonardo, gülümsemek, Louvre, kadın
+Monarşi: krallık, yönetim, tek adam, saltanat, rejim
+Monitör: ekran, piksel, çözünürlük, hertz, görüntü
+Monopoly: emlak, iflas, otel, tapu, oyun parası
+Mors: uzun diş, kutup, bıyık, deniz, şişman
+Mors alfabesi: nokta, çizgi, telgraf, kısa, uzun
+Moskova: rusya, başkent, kremlin, kızıl meydan, soğuk
+Motivasyon: teşvik, kırmak, istek, moral, heves
+Motorlu testere: benzinli, zincir, ağaç kesme, hızar, sesli
+Motosiklet: kask, iki, tekerlek, hız, kurye
+Motosiklet yarışı: iki teker, motor, viraj, hız, kask
+Mozaik: küçük, taş, pasta, duvar, parça
+Mucize: peygamber, olağanüstü, kanıt, doğa dışı, ayet
+Muhabbet kuşu: evcil, kafes, küçük papağan, yem, konuşma
+Muhabir: canlı yayın, mikrofon, olay yeri, haber, kamera önü
+Muhasebeci: hesap, vergi, fatura, defter, para
+Muhtar: köy, mahalle, seçim, ikametgah, mühür
+Mum: ateş, doğum günü, pasta, elektrik, erimek
+Muska: üçgen, dua, boyun, koruma, muskacı
+Mutant: x-men, ninja kaplumbağalar, insan, değişmek, yaratık
+Mutasyon: gen, dna, değişim, radyasyon, hasar
+Mutfak robotu: elektrikli, doğramak, bıçak, hazne, motor
+Mutfak önlüğü: leke, yağ sıçraması, askılı, bağlamak, kıyafet
+Mutlu son: hikaye, masal, film, aşk, bitmek
+Muz: sarı, maymun, soymak, Anamur, meyve
+Müdür yardımcısı: yardımcı, devamsızlık, idare, evrak, nöbet
+Müfettiş: denetim, teftiş, inceleme, soruşturma, rapor
+Mühür: damga, imza, resmi, onay, tasdik
+Mühür basmak: kaşe, damga, mürekkep, resmi, ıslak
+Mülakat: soru sormak, görüşme, işe almak, röportaj, özgeçmiş
+Mülteci: sığınmacı, savaş, kaçış, göçmen, iltica
+Müzikal: broadway, tiyatro, şarkı, dans, sahne
+Müzikal film: dans performansı, şarkı söyleme, koreografi, müzikli sahne, broadway
+Müşteri hizmetleri: arama, arıza, bağlanmak, çağrı merkezi, kayıt
+Mıknatıs: çekmek, demir, kutup, buzdolabı, metal
+Mısır Çarşısı: baharat, istanbul, lokum, tarihi, eminönü
+Mızıka: ağız, üflemek, cep, blues, metal dil
+Naif: saf, hassas, duygusal, masum, iyi niyetli
+Nakavt: yer, saymak, bayılmak, bitiş, darbe
+Nakliye: kamyon, taşıma, evden eve, eşya, kamyonet
+Nalbant: nal, usta, tırnak, demir, çekiç
+Nane: mentol, ferah, limonata, kuru, yeşillik
+Nar: kırmızı, tane, meyve, bereket, ekşi
+Nar ekşisi: nar, kısır, salata sosu, ekşi, kaynatmak
+Narsist: hayran, bencil, egoist, sevmek, kendi
+Nasreddin Hoca: eşek, fıkra, göl, kavuk, Akşehir
+Nasır: ayak, sürtünme, sertleşme, baskı, acı
+Navigasyon: yol, harita, tarif, araba, dönmek
+Nazar: kem göz, bakış, değmek, kıskançlık, kaza
+Nazar boncuğu: mavi, göz, uğur, takmak, kem
+Nemrut Dağı: adıyaman, arkeoloji, heykel, günbatımı, tanrı
+Neon: ışık, tabela, renkli, lamba, gaz
+Nesli tükenmek: ölüm, son birey, yok olmak, dinozor, kırmızı liste
+Nevresim: kılıf, yorgan, takım, çarşaf, yastık
+Newton: elma, yerçekimi, ağaç, fizik, düşmek
+Neşeli Günler: turşu, sirke, limon, kazım efendi, saadet hanım
+Neşter: ameliyat, bıçak, kesmek, cerrah, doktor
+Niagara Şelalesi: şelale, kanada, abd, su, turist
+Nikâh şahidi: tanıklık etmek, masada oturmak, şahitlik, büyük defter, imza atmak
+Ninni: bebek, uyutmak, ezgi, beşik, anne
+Nişan: yüzük, evlenmek, tepsi, kurdele, düğün
+Noel Baba: hediye, geyik, sakal, kırmızı, baca
+Not almak: defter, kalem, tahta, yazmak, bilgi
+Noter: tasdik, imza, vekalet, onay, mühür
+Nüfus cüzdanı: kimlik kartı, kimlik, fotoğraf, vatandaş, cüzdan
+Nüfus memuru: kimlik kartı, doğum belgesi, nüfus cüzdanı, müdürlük, randevu
+Nüfus sayımı: ülke, yaşamak, insan, memur, ev
+Objektif: fotoğraf, mercek, kamera, cam, tarafsız
+Obruk: çökme kuyu, konya, yeraltı suyu, ani delik, derin kuyu
+Oda kokusu: çubuklu, parfüm, bambu, güzel koku, esans
+Odin: iskandinav, kuzgun, tek göz, valhalla, asgard
+Ofis koltuğu: çalışma koltuğu, tekerlekli, bel desteği, oturma, ayarlanabilir
+Ofsayt: futbol, çizgi, yan hakem, gol, bayrak
+Okey: taş, ıstaka, çift, kahvehane, dört
+Oklava: hamur, açmak, börek, merdane, sopa
+Okul bahçesi: bahçe, teneffüs, koşmak, tören, açık alan
+Okul birincisi: kütük, plaket, en yüksek, şampiyon, konuşma
+Okul forması: kıyafet, giyinmek, tek tip, forma, gömlek
+Okul kantini: tost, büfe, simit, atıştırmalık, satın almak
+Okul müdürü: yönetici, idare, oda, disiplin, okul
+Okul numarası: rakam, kod, özel, yazmak, sıra no
+Okul servisi: öğrenci, hostes, okul, çocuk, zil
+Okul çantası: sırt, taşımak, defter, kitap, askı
+Okuldan kaçmak: duvar, atlamak, gizlice, devamsızlık, kırma
+Okyanus: büyük su, deniz, pasifik, atlantik, hint
+Okçuluk: ok, yay, hedef, Mete Gazoz, atmak
+Olasılık: ihtimal, şans, yüzde, zar, hesap
+Olimpiyat: dört yıl, halka, altın, oyunlar, dünya
+Omurilik: omurga, sinir, felç, refleks, kanal
+Onarmak: tamir, tadilat, eski, hasar, düzeltmek
+Opera: sahne, arya, solist, tiyatro, orkestra
+Org: boru, kilise, tuş, pedal, hava
+Orhan Gencebay: müzisyen, arabesk, ferdi tayfur, müslüm gürses, batsın bu dünya
+Orhan Pamuk: roman, nobel, yazar, benim adım kırmızı, masumiyet müzesi
+Origami: kağıt, katlamak, japon, turna, şekil
+Orkestra: şef, müzik, keman, senfoni, enstrüman
+Orman yangını: alev, duman, kül, rüzgar, felaket
+Orman yolu: toprak yol, güzergah, stabilize, ormancı, araç
+Ortaokul: lise, ilkokul, branş, sınav, kademe
+Otel: tatil, oda, yıldız, resepsiyon, kalmak
+Otizm: spektrum, iletişim, göz teması, farklılık, sosyal
+Oto tamircisi: araba, motor, sanayi, tamir, usta
+Otoban: otoyol, şerit, hız, sürat, bariyer
+Otobüs: durak, muavin, şoför, kart, kalabalık
+Otobüs bileti: otogar, muavin, koltuk, otobüs, sefer
+Otobüs durağı: bekleme, cam, levha, tabela, yolcu
+Otobüs şoförü: otobüs, direksiyon, yolcu, durak, sefer
+Otogar: otobüs, yazıhane, peron, yolcu, şehirlerarası
+Otopsi: adli tıp, ceset, ölüm sebebi, kesi, savcı
+Otostop çekmek: başparmak, ücretsiz, yol kenarı, araç, seyahat
+Oyun havası: göbek, dans etmek, oryantal, müzik, eğlenmek
+Oyun konsolu: televizyon, cihaz, oyun kolu, playstation, xbox
+Oyun yayını: canlı, izleyici, twitch, internet, ekran
+Padişah: osmanlı, sultan, hakan, saray, hükümdar
+Pala bıyık: sakal, yüz, yanak, uzun, kıvrık
+Palyaço: burun, kırmızı, sirk, komik, çocuk
+Palyaço balığı: nemo, anemon, turuncu, çizgili, mercan
+Pamuk: beyaz, lif, kumaş, t-shirt, bitki
+Pamuk Prenses: elma, yedi, cüce, ayna, üvey anne
+Pamuk şeker: pembe, lunapark, çubuk, tatlı, panayır
+Pamukkale: traverten, Denizli, beyaz, su, horoz
+Panama Kanalı: orta amerika, okyanus, gemi, havuz, geçiş
+Panayır: şenlik, kasaba, eğlence, dönme dolap, açık hava
+Pancar: kırmızı, kök sebze, turşu, şeker, mor
+Pandemi: küresel, dünya, kıta, salgın, koronavirüs
+Pankek: kalın, şurup, kahvaltı, süngerimsi, tava
+Pansiyon: mütevazı, oda, aile, konaklama, ucuz
+Pansuman: yara, temizlemek, bakmak, hemşire, pamuk
+Panzehir: şırınga, iyileştirmek, madde, sokmak, yılan
+Papatya: seviyor, sevmiyor, yaprak, çiçek, beyaz
+Papatya çayı: sakinleştirici, uyku, sarı beyaz, çiçek, rahatlama
+Papağan: konuşmak, tekrar, kuş, renkli, kafes
+Para: nakit, ödeme, alışveriş, banknot, bozukluk
+Para çekmek: atm, gişe, nakit, kart, bankamatik
+Para üstü: kalan, bozuk, iade, kasiyer, vermek
+Paradoks: çelişki, mantık, çıkmaz, akıl, yanılgı
+Paraşüt: atlamak, uçak, düşmek, açmak, gökyüzü
+Paraşütçü: atlamak, uçak, hava, gökyüzü, iniş
+Paris: fransa, başkent, eyfel, louvre, ışık şehri
+Park etmek: araba, otopark, araç, yer, yanaşmak
+Park görevlisi: park, sulama, çiçek, bahçe, belediye
+Park yeri: araba, bulmak, otopark, çizgi, dar
+Parke: yer, döşemek, laminat, yürümek, ahşap
+Parmak izi: iz, parmak, kimlik, delil, olay yeri
+Parmak kaldırmak: el, söz hakkı, öğretmen, cevap, soru
+Parmak Çocuk: küçük, boy, parmak, dev, kardeş
+Parmaklık: hapishane, hırsız, pencere, demir, takmak
+Parodi: alaycı taklit, ironi, biçim, gülünçleştirme, gönderme
+Parola: şifre, işaret, gizli sözcük, tanıma, giriş
+Pas vermek: arkadaş, top, aktarmak, ayak, isabet
+Pasaj: çarşı, dükkan, beyoğlu, alışveriş, kapalı
+Pasaport: vize, ülke, yurt dışı, damga, havaalanı
+Pasaport kontrolü: polis, damga, vize, yurt dışı, gişe
+Paskalya: bahar, çörek, yumurta, hristiyan, bayram
+Paspas: kapı önü, ayak silmek, çamur, eşik, toz
+Pastacı: yaş pasta, krema, doğum günü, kurabiye, tatlı
+Pastel boya: yağlı, yumuşak, kâğıt, tombul, renk
+Paten: dört teker, asfalt, dizlik kask, kaymak, hız
+Patent: almak, tescil, buluş, telif hakkı, kanıtlamak
+Patika: dar yol, yürüyüş, toprak, orman, iz
+Patlamış mısır: sinema, tuz, patlamak, kova, film
+Pazar arabası: çekmek, haftalık, sebze, meyve, teker
+Pazar poşeti: şeffaf, ince, pazarcı, kilo, doldurmak
+Pazar yeri: tezgah, sebze, bağırmak, ucuz, poşet
+Pazarlık: indirim, fiyat, pazar, satıcı, ucuz
+Pazarlık etmek: fiyat, indirim, satıcı, pazar, anlaşmak
+Pazarlık yapmak: fiyat, indirim, satıcı, pazar, anlaşmak
+Paça: pantolon, kıvırma, ayak bileği, terzi, dar paça
+Pedagog: çocuk psikoloğu, eğitimci, uzman, ebeveyn, gelişim
+Pegasus: kanat, at, uçmak, bellerofon, beyaz
+Pehlivan: güreşçi, yiğit, çayır, er meydanı, kuvvetli adam
+Pekin: çin, başkent, yasak şehir, asya, büyük
+Pekmez: tahin, üzüm, dut, tatlı, reçel
+Pelerin: kumaş, omuz, dalgalanmak, kostüm, süpermen
+Pelikan: kese, balık, gaga, su, büyük
+Penaltı: kaleci, on bir metre, gol, faul, hakem
+Penguen: kutup, buz, kuş, siyah beyaz, smokin
+Pense: tutma aleti, tel bükme, kıskaç, el aleti, sıkıştırma
+Pepee: şarkı, çocuk, şapka, halay, öğrenme
+Perde: pencere, güneş, tiyatro, kapatmak, kumaş
+Periskop: denizaltı, ayna, su yüzeyi, gözlem, boru
+Perspektif: derinlik, üç boyutlu, çizim, ufuk, açı
+Peruk: saç, takmak, kel, sahte, baş
+Peter Pan: büyümek, ada, uçmak, kanca, yeşil
+Pide: kayık, kaşarlı, kıymalı, fırın, karadeniz
+Pijama: uyumak, gece, giymek, rahat, çizgili
+Pikachu: elektrik, sarı, poketop, ash, pokemon
+Piknik: mangal, çim, sepet, doğa, örtü
+Pil: enerji, kumanda, bitmek, şarj, takmak
+Pilates: spor, egzersiz, top, yoga, esnetmek
+Pilot: uçak, uçmak, kokpit, hostes, kaptan
+Pinokyo: burun, yalan, tahta, uzamak, Geppetto
+Piramit: Mısır, firavun, üçgen, mezar, çöl
+Pirinç: sarı, bakır, çinko, alaşım, musluk
+Pisa Kulesi: eğik, İtalya, düşmek, yamuk, fotoğraf
+Pisboğaz: obur, yemek, açgözlü, tok, doymak
+Piyade: asker, tüfek, yaya, kara, birlik
+Piyano: tuş, siyah beyaz, Fazıl Say, çalmak, kuyruklu
+Piyon: satranç, taş, şah, vezir, oyun
+Pizza: İtalya, peynir, hamur, dilim, sucuk
+Pişirmek: ocak, tencere, tava, ısı, yemek
+Pişmaniye: yiyecek, tel tel, tatlı, izmit, yolculuk
+Plaj: deniz, kum, güneş, havlu, şemsiye
+Plaj şemsiyesi: şezlong, kum, gölge, deniz, açmak
+Plaket: ödül, tören, teşekkür, ahşap, yazı
+Planör: uçmak, hava, gökyüzü, motor, kanat
+Poker: kumar, iskambil kağıdı, oyun, floş, döper
+Polar: sıcak, hırka, tüylü, kışlık, yumuşak
+Polen: çiçek tozu, sarı toz, alerji, tozlaşma, arı
+Polis memuru: emniyet, üniforma, suçlu, telsiz, kelepçe
+Polisiye roman: cinayet, dedektif, suç, ipucu, katil
+Pop müzik: şarkı, tür, hit, ritim, dinlemek
+Porselen: tabak, fincan, beyaz, takım, kırılgan
+Portmanto: koridor, ayna, askılık, palto, giriş
+Postacı: mektup, köpek, zarf, dağıtmak, kapı
+Powerbank: batarya, şarj, telefon, usb, enerji
+Poyraz: kuzeydoğu, soğuk, kar, keskin, sert
+Poz vermek: duruş, gülümsemek, kamera, bakmak, model
+Poşet çay: ipli, torba, fincan, daldırmak, pratik
+Prag: çekya, başkent, köprü, kale, tarihi şehir
+Prens: kral, oğul, saray, prenses, soylu
+Prenses: kraliçe, kral, kız, saray, soylu
+Profil fotoğrafı: resim, vesikalık, yuvarlak, avatar, yüz
+Projektör: yansıtmak, sinema, sunum, ışık, perde
+Protokol: kural, düzen, tören, resmi, sıralama
+Psikolog: terapi, ruh, akıl, konuşma, seans
+Psikoloji: sosyoloji, psikiyatri, ruhbilim, depresyon, freud
+Puantiye: benekli, noktalı, yuvarlak, elbise, desen
+Puf: koltuk, oturmak, minder, yumuşak, armut
+Pul biber: kırmızı, acı, biber, kuru, çorba
+Pul koleksiyonu: pul, albüm, mektup, posta, damga
+Puma: dağ aslanı, amerika, kedi, yırtıcı, kayalık
+Pusula: yön, kuzey, kaybolmak, iğne, harita
+Ramazan: oruç, iftar, sahur, davul, pide
+Ramen: erişte, çorba, kase, kemik suyu, japon
+Ranza: yatak, iki, kat, koğuş, uyumak
+Rapunzel: saç, kule, altın, tava, cadı
+Rastgele: herhangi, gelişigüzel, seçmek, seslenmek, balıkçı
+Recep İvedik: şahan gökbakar, antalya, cüzdan, kaba, büğdüz
+Red Kit: kovboy, gölge, tabanca, vahşi batı, dalton
+Rekabet: hırs, çekişme, yarışma, rakip, spor
+Reklam: ürün, ara, televizyon, satmak, YouTube
+Reklam engelleyici: adblock, reklam, gizlemek, eklenti, sayfa
+Rengi atmak: korkmak, yıkamak, solmak, yüz, sararmak
+Renk körlüğü: kırmızı, yeşil, renk, ayırt etme, test
+Resepsiyon: giriş bankosu, karşılama, misafir kaydı, danışma, sekreter
+Resepsiyonist: karşılama, giriş, banko, anahtar, personel
+Resim defteri: çizim, boyama, yaprak, kalın, görsel
+Rest çekmek: poker, hepsi, para, son vermek, karşı çıkmak
+Rimel: göz, makyaj, kadın, sürmek, kirpik
+Ritüel: ayin, tören, kutsal, gelenek, sembol
+Robot: makine, metal, insan, yapay, programlamak
+Robot süpürge: akıllı, şarj, harita, otomatik, istasyon
+Roka: balık, acımtırak, salata, hardal tadı, yeşillik
+Roket: füze, atmak, savaş, silah, menzil
+Rol yapmak: karakter, canlandırmak, oyuncu, taklit, sahne
+Roma: italya, başkent, kolezyum, vatikan, tarih
+Roman: kitap, yazar, karakter, kurgu, sayfa
+Roman kahramanı: başkarakter, kahraman, kurmaca, başrol, şahıs
+Rumeli Hisarı: boğaz, fatih, hisar, fetih, kule
+Röportaj: söyleşi, soru, gazeteci, fotoğraf, görüşme
+Rüya: uyumak, görmek, gece, kabus, yorum
+Rüşvet: para, menfaat, memur, yolsuzluk, haram
+Sabotaj: patlatma, yıkım, hasar, tesis, eylem
+Sabun: el, yıkamak, köpük, banyo, kaygan
+Sadakat: bağlılık, vefa, ihanet etmeme, sözünde durma, güven
+Sadrazam: başbakan, veziriazam, padişah, mühür, hükümet
+Safran: kırmızı tepecik, sarı renk, çiğdem, pahalı baharat, pilav
+Sahil yolu: kıyı, deniz, asfalt, yürüyüş, bulvar
+Sahlep: orkide kökü, süt, tarçın, kış, sıcak fincan
+Sahte kimlik: pasaport, belge, nüfus, sahtecilik, gizli isim
+Sahte para: kalpazan, taklit, kopya, yasadışı, dolandırıcılık
+Sahte pasaport: kimlik, sahte, vize, sınır, belge
+Saka kuşu: kırmızı yüz, sarı kanat, ötücü, küçük, kafes
+Sakarya Nehri: karadeniz, adapazarı, porsuk, karasu, ova
+Saklama kabı: buzdolabı, kapak, taze, plastik kutu, hava almaz
+Saklambaç: saymak, ebe, sobe, bulmak, çocuk
+Saksafon: caz, kamış, metal, üflemek, pirinç
+Saksı: toprak, çiçek, bitki, sulama, altlık
+Sakız: çiğnemek, balon, naneli, yapışmak, şişirmek
+Salda Gölü: burdur, maldivler, magnezyum, turkuaz, beyaz kum
+Salgın: virüs, hastalık, yayılma, vaka, pandemi
+Sallanan sandalye: ileri geri, dinlenme, ahşap, kavis, balkon
+Salsa: latin dansı, küba, kalça hareketi, dönüşler, enerjik ritim
+Salyangoz: yavaş, kabuk, sümük, yağmur, bahçe
+Salıncak: zincir, ileri geri, sallanmak, park, uçmak
+Samanyolu: galaksi, güneş sistemi, sarmal, uzay, yıldız
+Sanal gözlük: üç boyut, başlık, gözlük, gerçeklik, görüntü
+Sandık: çeyiz, tahta, eşya, seçim, oy atmak
+Sansür: yasak, kısıtlama, baskı, ototepki, denetim
+Santra: orta yuvarlak, başlama, gol sonrası, nokta, düdük
+Santrfor: futbol, oyuncu, saha, forvet, gol
+Sanık: şüpheli, hükümlü, mahkeme, duruşma, savunma
+Sapan: çatal dal, lastik, taş fırlatmak, hedef, kuş
+Saray: köşk, kale, kral, padişah, topkapı
+Saraybosna: bosna, başkent, başçarşı, tarih, balkanlar
+Sargı bezi: bandaj, rulo, sarma, sabitleme, yara kapatma
+Sarnıç: yeraltı, su, yerebatan, depo, sütun
+Sarpa sarmak: karışmak, çözmek, iş, bozulmak, zorluk
+Sarı kart: ihtar, hakem, uyarı, ceza, ikinci sarı
+Sarı ışık: hazırlanmak, geçiş, yanmak, ara, dikkat
+Sarık: kumaş, başlık, hoca, sarmak, fes
+Sarımsak: koku, vampir, diş, yemek, nefes
+Saten: parlak, pürüzsüz, ipeksi, çarşaf, elbise
+Satmak: ürün, hizmet, müşteri, bedel, para
+Satranç: şah, mat, vezir, tahta, piyon
+Satranç kulübü: hamle, taş, şah, mat, strateji
+Satranç saati: zaman, buton, basmak, dakika, bayrak
+Satranç tahtası: kare, altmış dört, tahta, siyah beyaz, zemin
+Satır: bıçak, et, doğramak, yazı, kesmek
+Sauna: sıcak, terlemek, buhar, Finlandiya, havlu
+Savana: otlak, tropikal, kurak, afrika, biyom
+Savcı: adliye, iddianame, mahkeme, soruşturma, dava
+Saygı: hürmet, değer verme, özen, haddini bilme, kabul
+Saz: Âşık Veysel, türkü, tel, bağlama, çalmak
+Sağanak: yağmur, hava, kar, bulut, şemsiye
+Scooby Doo: köpek, bisküvi, korkak, hayalet, shaggy
+Sedir: şark köşesi, minder, geleneksel, yastık, alçak
+Seferberlik: hazırlık, askere alma, ilan, ordu, savaş hali
+Sehpa: çay, kahve, masa, bardak, üzerine
+Sekreter: telefon, randevu, ofis, not almak, yönetici
+Seksek: zıplamak, tebeşir, tek ayak, taş, kare
+Selfie: fotoğraf, çekmek, telefon, çubuk, kendi
+Selimiye Camii: edirne, mimar sinan, ustalık, kubbe, dört minare
+Semaver: musluk, kömürlü, boru, piknik, geleneksel
+Sembol: simge, işaret, temsil, soyutluk, metafor
+Semer: eyer, eşek, at, sırt, oturmak
+Seminer: konuşma, sunum, konferans, eğitim, toplantı
+Semt pazarı: haftalık, mahalle, köylü, meyve, sebze
+Senfoni: orkestra, beethoven, beste, klasik, şef
+Sensör: algılayıcı, ışık, sıcaklık, sinyal, dedektör
+Sera etkisi: karbon, küresel, ısınma, gaz, atmosfer
+Serbest atış: faul çizgisi, tek başına, bir sayı, savunmasız, ceza atışı
+Serbest vuruş: frikik, faul, baraj, duran top, düdük
+Sertifika: belge, almak, vermek, eğitim, kurs
+Servis atmak: oyun, başlatmak, top, raket, hata
+Servis şoförü: okul servisi, minibüs, öğrenci, sabah, plaka
+Serçe: minik, ekmek kırıntısı, kahverengi, pencere, ötücü
+Ses hızı: hava, hız, saniye, mesafe, sıcaklık
+Sesli mesaj: WhatsApp, konuşmak, dinlemek, kayıt, uzun
+Sessiz sinema: konuşmadan, el hareketleri, anlatmak, film adı, parmakla hece
+Seul: güney kore, başkent, teknoloji, asya, han nehri
+Sezon indirimi: yaz, kış, bitim, koleksiyon, fiyat
+Seçenek: şık, sınav, opsiyon, alternatif, başka
+Sfenks: mısır, piramit, insan, aslan, heykel
+Shrek: bataklık, yeşil, dev, fiona, eşek
+Siber saldırı: internet, virüs, şebeke, çökertme, dijital
+Siber suç: bilişim, hacker, internet, dijital, zararlı yazılım
+Sidney: avustralya, opera binası, liman, köprü, en büyük
+Sigarayı bırakmak: tütün, bırakma, akciğer temizliği, nikotin, sağlık
+Sigortacı: kasko, poliçe, kaza, hasar, prim
+Sihirbaz: şapka, tavşan, numara, değnek, kart
+Sihirli değnek: peri, dokunmak, çubuk, dönüştürmek, ışık
+Sikke: madeni para, eski, altın, gümüş, tarih
+Silgi: kalem, silmek, hata, okul, kurşun
+Silo: tahıl, buğday, çimento, silindir, kule
+Simetri: ayna etkisi, ikiz görüntü, geometrik denge, yansıma, eşitlik
+Simge: sembol, anlam, arketipler, işaret, figür
+Simit: susam, yuvarlak, çay, sokak, ekmek
+Simitçi: simit, susam, tepsi, sokak, çıtır
+Sincap: ağaç, fındık, kuyruk, kemirgen, park
+Sinek kovucu: sivrisinek, losyon, koruma, vücut, kaşıntı
+Sinek kuşu: kolibri, minicik, nektar, çiçek, geriye uçan
+Sineklik: pencere, sivrisinek, tel, açılır kapanır, böcek
+Sinema: film, salon, patlamış mısır, bilet, perde
+Siper: hendek, kazmak, çukur, korunma, mevzi
+Sis: görmek, hava, araba, beyaz, bulut
+Sivilce: akne, ergenlik, yüz, patlatmak, cilt
+Sivrisinek: kan, ısırmak, kaşınmak, yaz, vızıldamak
+Siyah kuşak: uzak doğu, judo, karate, spor, aikido
+Siyah çay: demlik, türkiye, kırmızı, sabah, yaprak
+Skorbord: skor, dakika, ekran, tabela, goller
+Slogan: atmak, miting, parti, propaganda, söz
+Soba: kömür, kış, odun, sıcak, boru
+Sol anahtarı: porte, başlangıç, nota, çizgi, tiz
+Solak: sağlak, el, yazmak, tutmak, kullanmak
+Solaryum: güneş, yanmak, bronzlaşmak, ten, esmer
+Solucan: toprak, canlı yem, kıvrılmak, tatlı su, kırmızı
+Somon: pembe et, nehir tırmanışı, okyanus, yumurtlama, alabalık türü
+Somun: cıvata, altıgen, iç diş, anahtar, sıkma
+Sonradan görme: zengin, fakir, gösteriş, övünmek, abartmak
+Sorgu: soru, ifade, gözaltı, itiraf, baskı
+Soruşturma: tahkikat, savcı, disiplin, delil, ifade
+Sosyal medya: instagram, twitter, facebook, paylaşım, takipçi
+Sosyal mesafe: aralık, iki metre, virüs, temas, kural
+Soya sosu: soya fasulyesi, tuzlu, suşi, uzak doğu, koyu sos
+Soyunma odası: devre arası, taktik, duş, dolap, maç öncesi
+Soğan: ağlamak, doğramak, kat, yemek, koku
+Soğuk algınlığı: nezle, üşütmek, hasta, burun, boğaz
+Soğuk savaş: abd, sovyetler, nükleer, ideoloji, blok
+Spagetti: uzun, çatal, makarna, bolonez, çubuk
+Spor salonu: ağırlık, kas, üyelik, terlemek, koşu bandı
+Spor yapmak: egzersiz, zindelik, hareket, fitness, antrenman
+Sprint: kısa mesafe, hızlı, yüz metre, patlayıcı, koşucu
+Squat: çömelme, kalça, bacak, diz, kalkma
+Stajyer: üniversite, tecrübe kazanmak, fotokopi çekmek, yaz dönemi, öğrenci
+Stockholm: isveç, başkent, nobel, adalar, iskandinavya
+Su aygırı: hipopotam, memeli, hayvan, iri, afrika
+Su baskını: sel, yağmur, musluk, açık, taşmak
+Su birikintisi: çizme, yağmur, çukur, basmak, sıçramak
+Su içmek: iki litre, bardak, tüketim, susuzluk, hidrasyon
+Su samuru: sırtüstü, akarsu, kabuk kırma, yüzücü, kürk
+Sucuk: yumurta, mangal, et, sarımsak, kangal
+Sudoku: bulmaca, sayı, yerleştirmek, kare, japonya
+Sufle: akışkan, kabarmak, sıcak, çikolata, fırın
+Suikast: öldürme, cinayet, hedef, keskin nişancı, zehir
+Sultan: hükümdar, padişah, saray, islam, devlet
+Suluboya: yağlıboya, resim, fırça, palet, renk
+Survivor: Acun, ada, yarışma, açlık, ödül
+Susam: simit, tahin, tohum, kavrulmuş, yağ
+Sushi: Japonya, balık, pirinç, çiğ, çubuk
+Suspus: sinmek, konuşmak, sessiz, suçlu, cevap vermek
+Susturucu: namlu, silah, tabanca, ses, ateş
+Suçiçeği: varisella, kaşıntı, kabarcık, kabuk, çiçek
+Suçlu: fail, hükümlü, mahkum, ceza alan, suç işleyen
+Sözleşme imzalamak: kontrat, madde, anlaşma, taraflar, kalem
+Sözlük: kelime, anlam, bakmak, alfabetik, TDK
+Süet: deri, ayakkabı, kadifemsi, çanta, mat
+Sükunet: durgun, sessiz, huzurlu, dingin, gürültülü
+Sülale: aile, akraba, soy, teyze, amca
+Sümela Manastırı: trabzon, maçka, kaya, rum, fresk
+Sünger Bob: deniz dibi, ananas, kare pantolon, yengeç burger, patrick
+Sünnet: çocuk, kesmek, kirve, düğün, kıyafet
+Sünnet düğünü: çocuk, şölen, kıyafet, ziyafet, merasim
+Süper kahraman: kurtarıcı, adalet, güç, kostüm, iyilik
+Süper lig: türkiye, şampiyonluk, lig, puan cetveli, derbi
+Süpermarket: reyon, bakkal, gıda, sepet, büyük
+Süpermen: pelerin, uçmak, kahraman, kriptonit, S harfi
+Süpürmek: süpürge, toz, kırıntı, faraş, zemin
+Süt Kardeşler: gulyabani, hüsamettin, şaban, ramazan, konak
+Sütlaç: pirinç, süt, tarçın serpmek, kase, güveçte
+Sütlü kahve: ılık süt, yumuşatmak, ev, kahvaltı, kupa
+Süvari: at, atlı, kılıç, hücum, birlik
+Süveyş Kanalı: mısır, akdeniz, kızıldeniz, kanal, gemi
+Sıcak hava balonu: Kapadokya, uçmak, sepet, ateş, turist
+Sıcak süt: ısıtmak, buhar, fincan, eklemek, derece
+Sıkılmak: yapacak, esnemek, boş, ders, can
+Sınava girmek: kağıt, test, not, soru, puan
+Sınıf başkanı: seçim, düzen, yazmak, öğrenci, nöbet
+Sınıf öğretmeni: ilkokul, okuma yazma, öğrenci, dört yıl, ders
+Sıra arkadaşı: yanında, paylaşmak, dost, oturmak, beraber
+Sıra numarası: numaratör, bilet, kuyruk, bekleme, fiş
+Sıraya girmek: kasa, kuyruk, beklemek, müşteri, sıra
+Sırt çantası: okul, omuz, taşımak, kitap, askı
+Sıvacı: mala, harç, kum, çimento, duvar
+Sıvı sabun: pompa, el, köpük, lavabo, hijyen
+Sığınak: savaş, bomba, saklanmak, kaçmak, yer altı
+Tabu: yasak, kutsal, dokunulmaz, toplum, korku
+Tac Mahal: hindistan, tarihi, saray, bina, kubbe
+Tahin: susam, pekmez, ezme, humus, kavrulmuş
+Taht: koltuk, kral, saltanat, oturmak, hükümdar
+Taht kavgası: veraset, şehzade, savaş, iktidar, isyan
+Tahta kalemi: beyaz tahta, silinir, mürekkep, koku, yazmak
+Tahta kaşık: geleneksel, karıştırmak, tencere, çorba, ağaç
+Takdir belgesi: not, karne, seksen beş, üstün, başarı
+Takipten çıkmak: unfollow, takip bırakma, çıkış, liste, profil
+Takipçi: takip, profil, kullanıcı, hesap, abone
+Takma diş: ağız, yemek, yaşlı, dökülmek, damak
+Taksi: sarı, taksimetre, şoför, açılış, para
+Taksi durağı: telefon, durak, kulübe, sıra, araç
+Taksi şoförü: sarı araba, taksimetre, müşteri, durak, ücret
+Taksimetre: sayaç, ücret, para, tarife, açılış
+Taksit: aylık, bölünmüş, ödeme, parça, vade
+Takımyıldız: gökyüzü, şekil, mitoloji, küme, burç
+Tandır: çukur, lavaş, hamur yapıştırma, köy, ateş
+Tanker: akaryakıt, benzin, süt, sıvı, tehlikeli
+Tanrı: allah, ilah, yaratıcı, rab, kudret sahibi
+Tanrı misafiri: konuk, ev, gelmek, beklemek, aniden
+Tapınak: tanrı, kutsal, ibadet, sütun, adak
+Taraftar: futbol, takım, tutmak, fanatik, tezahürat
+Tarak: saç, kel, diş, kuaför, berber
+Tarantula: dev örümcek, tüylü bacak, ağ, zehir, korkunç
+Tarhana çorbası: kurutulmuş, yoğurt, toz, kış, anadolu
+Tarot: büyük arkana, kart, falcılık, sembol, deli
+Tartmak: terazi, gram, ölçü, dijital, dara
+Tartışmak: fikir, görüş, karşıt, konuşmak, diyalog
+Tarçın: ağaç kabuğu, tatlı, salep, boza, toz
+Tavla: zar, pul, düşeş, kahvehane, kapı
+Tavuk suyu: tavuk, şehriye, hasta, limon, çorba
+Tavuk şiş: tavuk, şiş, marine, mangal, lavaş
+Tavukgöğsü: tatlı, süt, muhallebi, kazandibi, yemek
+Tavus kuşu: kuyruk, tüy, renk, açmak, güzel
+Tay: yavru, genç, büyümek, anne, kısrak
+Taze fasulye: yeşil fasulye, zeytinyağlı, domates, soğan, yaz
+Taziye: başsağlığı, cenaze, ziyaret, acı paylaşma, vefat
+Tazmanya canavarı: hortum, dönmek, looney tunes, obur, avustralya
+Tazminat: para, bedel, onarım, ceza, mağlubiyet
+Taç: baş, altın, mücevher, krallık, tören
+Taç atışı: çizgi, el, dışarı, baş üstü, fırlatmak
+Tedbirli: önlemek, hazırlıklı, almak, önce, düşünmek
+Tef: çember, deri, parmak, ritim, kasnak
+Teflon: emaye, tava, yapışmak, çelik, çizmek
+Tek yön: sokak, giriş yok, ters yön, ok, işaret
+Teleferik: halat, kabin, dağ, tepe, hava
+Telefon: ahize, arama, konuşma, numara, alo
+Teleskop: yıldız, uzay, bakmak, gezegen, uzak
+Televizyon: kanal, izlemek, kumanda, ekran, dizi
+Telgraf: mors alfabesi, kablo, eski, metin, mesaj
+Telif hakkı: yasal hak, yazar hakkı, sözleşme, ücret, patent
+Telsiz: polis, mandal, anons, frekans, kanal
+Temassız ödeme: yaklaştırma, şifresiz, nfc, hızlı, pos
+Tembel hayvan: yavaş, baş aşağı, ağaç, hareketsiz, güney amerika
+Teneffüs: okul, zil, ders, bahçe, ara
+Tenis: raket, top, kort, file, Federer
+Tenten: gazeteci, perçem, köpek, haddock, macera
+Tepegöz: tek göz, dev, dede korkut, basat, masal
+Terapist: seans, konuşma, iyileşme, tedavi, danışan
+Teras: balkon, çatı, manzara, geniş, açık hava
+Tereyağı: süt, kaymak, yayık, kahvaltı, hayvansal yağ
+Terfi: yükselme, kıdem, makam, derece, rütbe
+Terlik: ayak, ev, anne, fırlatmak, giymek
+Termal kamera: ısı, sıcaklık, kızılötesi, insan, karanlık
+Termometre: ateş, sıcaklık, derece, cıva, hasta
+Terzi: dikiş, iğne, kumaş, paça, sökük
+Tesisatçı: boru, su, musluk, tıkanıklık, lavabo
+Testere: film, korku, alet, kesmek, ağaç
+Tevrat: musa, yahudilik, tora, kutsal kitap, on emir
+Tezahürat: beste, marş, bağırmak, ritim, şarkı
+Teşekkür belgesi: karne, ortalama, yetmiş, çalışkan, takdim
+Thor: çekiç, şimşek, mjolnir, asgard, fırtına
+Timsah: nehir, diş, çanta, gözyaşı, sürüngen
+Titanik: gemi, buzdağı, batmak, Leonardo, aşk
+Tiyatro: sahne, oyuncu, perde, alkış, oyun
+Tohum: çekirdek, çimlenme, tane, ekim, embriyo
+Tokyo: şehir, japonya, ada, asya, başkent
+Tolerans: hoşgörü, anlayış, göstermek, müsamaha, hata
+Tombala: yılbaşı, oyun, çinko, çekmek, kart
+Ton balığı: sandviç, konserve, orkinos, salata, yemek
+Top sektirmek: ayak, diz, yere düşürmeme, beceri, oyun
+Toplantı salonu: büyük masa, cam duvar, projeksiyon, görüşme, rezervasyon
+Toplum: insan, halk, kültür, birey, birlikte yaşam
+Toprak kayması: heyelan, yamaç, yağış, çökme, kaya
+Topuklu ayakkabı: kadın, yüksek, yürümek, ses, giymek
+Topçu: top, ağır silah, ateş, havan, batarya
+Tornavida: vida, sıkmak, yıldız, alet, tamir
+Toroslar: akdeniz, sedir, yayla, antalya, sıradağ
+Tost: kaşar, ekmek, makine, sucuk, karışık
+Tost makinesi: kaşar, ekmek, bastırmak, plaka, kahvaltı
+Toynak: tırnak, ayak, sert, nal, keratin
+Toz almak: bez, mobilya, sehpa, silmek, kir
+Toz bezi: silmek, mobilya, toz almak, bez, temizlik
+Trafik: araba, İstanbul, korna, beklemek, yol
+Trafik konisi: kuka, turuncu, plastik, üçgen, yönlendirme
+Trafik levhası: tabela, işaret, kural, direk, üçgen
+Trafik polisi: düdük, ehliyet, ceza, trafik, çevirme
+Trafik ışığı: kırmızı, yeşil, durmak, araba, sarı
+Traktör: tarla, köy, çiftçi, tekerlek, römork
+Trampet: kordon, keskin, bando, baget, vuruş
+Tramvay: ray, cadde, elektrik, istiklal, vagon
+Tren bileti: tren, gar, vagon, demiryolu, kondüktör
+Tren istasyonu: gar, haydarpaşa, bekleme, peron, bilet
+Tren rayı: çelik, travers, demir yolu, lokomotif, yol
+Trompet: piston, bakır, üflemek, madeni, bando
+Truva atı: çanakkale, homeros, mitoloji, ahşap, savaş
+Trüf: yer altı, kara elmas, mantar, köpek, aromalı
+Tsunami: dev dalga, deprem, japonya, felaket, okyanus
+Tulum peyniri: deri tulum, erzincan, koyun sütü, cevizli, tereyağı yanı
+Tunik: giysi, pantolon, etek, uzun, elbise
+Turist: yabancı, ziyaretçi, tatil, gezi, fotoğraf
+Turist rehberi: anlatmak, tarih, kültür, grup, gezdirmek
+Turşu: salatalık, sirke, tuz, kavanoz, ekşi
+Tutanak: zabıt, kayıt, imza, tespit, olay
+Tutulma: güneş, ay, karanlık, gözlük, dünya
+Tuvalet kağıdı: rulo, silmek, banyo, beyaz, pandemi
+Tuz Gölü: tuz, flamingo, şereflikoçhisar, beyaz, sığ
+Tuzak: yakalamak, fare, düşmek, kurmak, av
+Tuğla: kırmızı, duvar, inşaat, harç, toprak
+Tuğra: osmanlı, imza, padişah, sembol, isim
+Tuş kilidi: telefon, açık, kapalı, basmak, aramak
+Tökezlemek: sendelemek, düşmek, ayak, takılmak, taş
+Tören: bayrak, nikah, resmi, açılış, merasim
+Tükenmez kalem: mürekkep, mavi, bilye, silinmez, yazmak
+Tül: perde, duvak, şeffaf, gelinlik, pencere
+Tünel: karanlık, dağ, araba, tren, ışık
+Tüplü dalış: oksijen, scuba, palet, mercan, derinlik
+Türk kahvesi: fal, fincan, telve, cezve, köpük
+Türkü: anadolu, bağlama, halk, saz, anonim
+Tütsü: duman, yakmak, koku, arındırma, nazar
+Tır: çekici, dorse, otoyol, şoför, nakliye
+Tırnak makası: kesmek, tırnak, törpü, çelik, el
+Tırsmak: korkmak, çekinmek, ürkmek, cesaret, bırakmak
+Ufuk: çizgi, yer, gök, kesişim, görüş
+Ufuk çizgisi: göz hizası, perspektif, çizgi, yatay, seviye
+Ukrayna: ülke, rusya, kiev, doğalgaz, karadeniz
+Ukulele: hawaii, dört tel, küçük, naylon, gitar
+Ultrason: bakmak, bebek, hamile, çektirmek, röntgen
+Uludağ: bursa, kayak, teleferik, oteller, kar
+Un helvası: un kavurma, tereyağlı, kaşık şekli, kandil ikramı, kahverengi
+Urfa kebap: acısız, kıyma, şiş, kebap, lavaş
+Utanmak: kızarmak, yüz, mahcup, yanak, rezil
+Utanç: toplum, bakış, küçük düşme, kusur, leke
+Uyku tulumu: kamp, çadır, yatmak, fermuar, sıcak
+Uyumak: 8 saat, gece, yatak, dinlenme, kaliteli uyku
+Uyuyan Güzel: çıkrık, yüz yıl, prens, öpücük, saray
+Uzanmak: yorgun, hasta, yatmak, televizyon, dinlenmek
+Uzatma dakikaları: ilave süre, durdurma, tabela, kayıp zaman, doksan artı
+Uzatma kablosu: üçlü priz, kordon, yetişmek, elektrik, uzatmak
+Uzay yürüyüşü: astronot, dışarı, boşluk, istasyon, kıyafet
+Uzaylı: UFO, dünya, yeşil, gezegen, uzay
+Uçak: uçmak, pilot, hava, hostes, bilet
+Uçak bileti: havayolu, uçuş, koltuk, uçak, sefer
+Uçak modu: kapatmak, uçak, tuş, bağlantı, sinyal
+Uçan halı: alaaddin, gökyüzü, hava, binmek, seyahat
+Uçuk: dudak, virüs, kabarcık, yara, herpes
+Uçurtma: rüzgar, ip, gökyüzü, kuyruk, çocuk
+Uçuş görevlisi: hostes, uçak, ikram, kabin, anons
+Vadi: dağ arası, akarsu yatağı, alçak zemin, dere yatağı, oluk
+Vaftiz: su, ilk günah, ayin, sakrament, arınma
+Vakıf: hayır işi, bağış, kuruluş, dernek, yardım
+Vale: otopark, araba, anahtar, bahşiş, kapı
+Valiz: bavul, eşya, kıyafet, bagaj, fermuar
+Vals: dans, üç dörtlük, viyana, dönmek, strauss
+Vampir: kan, sarımsak, tabut, diş, Drakula
+Vampir köylü: gece gündüz, kurban seçmek, gizli kimlik, köylüler, kan emici
+Vanilya: orkide, çubuk, koku, tatlı, kapsül
+Vantilatör: pervane, serinlemek, rüzgar, yaz, dönmek
+Vapur: martı, İstanbul, deniz, simit, iskele
+Vapur düdüğü: korna, ses, kalkış, sis, boru
+Varşova: polonya, başkent, vistül, tarih, avrupa
+Vatandaş: ülke, millet, yurttaş, yaşamak, pasaport
+Vazelin: yumuşak, sürmek, el, ayak, krem
+Vazo: çiçek, salon, su, cam, dekorasyon
+Vaşak: püskül, kulak, orman, kedi, türkiye
+Vefa: iyiliği unutmama, minnet, dostluk bağı, sadakat, hatır
+Veli toplantısı: anne, baba, öğretmen, başarı, buluşma
+Veliaht: varis, prens, oğul, sonraki, taht
+Venüs: aşk tanrıçası, afrodit, güzellik, roma, deniz köpüğü
+Veresiye defteri: yazmak, borç, hesap, çizgili, kapatmak
+Vergi dairesi: maliye, beyanname, borç, tahsilat, mükellef
+Vergi memuru: vergi dairesi, maliye, fatura, ödeme, beyanname
+Vesikalık: kimlik fotoğrafı, pasaport, küçük boy, cepheden çekim, resmi belge
+Veteriner: hayvan, köpek, kedi, aşı, klinik
+Vicdan azabı: çekmek, duymak, üzülmek, acı, kötü
+Vinç operatörü: kule vinç, kabin, yük kaldırma, inşaat, halat
+Virüs: hücre, kapsit, grip, mikrop, konak
+Virüs taraması: antivirüs, temizlemek, tarama, zararlı, bulmak
+Vitray: renkli cam, pencere, kurşun, cami, kilise
+Vitrin: cam, porselen, tabak, salon, kristal
+Vitrin mankeni: cansız, plastik, elbise, giyinik, heykelsi
+Viyana: avusturya, başkent, müzik, saray, tuna
+Viyola: keman, yaylı, orta ses, arşe, orkestra
+Vize: konsolosluk, giriş, pasaport, izin, elçilik
+Vizontele: yılmaz erdoğan, deli emin, belediye başkanı, anten, van
+Vokal: ses, şarkı, söylemek, müzik, yapmak
+Voleybol: file, top, Filenin Sultanları, smaç, el
+Volkan: lav, patlamak, dağ, sıcak, kül
+Washington: abd, başkent, beyaz saray, kongre, federal
+Web kamerası: görüntülü konuşma, canlı yayın, video çekimi, usb kamera, lens
+Web sitesi: sayfa, internet, adres, ziyaret, tarayıcı
+Wifi şifresi: şifre, modem altı, giriş, kablosuz, harf
+Yaban mersini: mavi, mor, likapa, meyve, yayla
+Yabancı dil: lisan, anadil, öğrenmek, konuşmak, dünya
+Yaka: gömlek, boyun, kravat, dik yaka, ütü
+Yalan: doğru, burun, Pinokyo, söylemek, kandırmak
+Yalan makinesi: poligraf, nabız, test, doğruluk, sensör
+Yangın tüpü: söndürücü, alev, kırmızı, köpük, basınç
+Yankı: ses, yansıma, ses dalgası, mağara, tekrarlama
+Yapay zeka: robot, ChatGPT, bilgisayar, akıllı, sormak
+Yapboz: parça, tablo, birleştirmek, puzzle, kutu
+Yaprak: yeşil, ağaç, fotosentez, dökülme, bitki organı
+Yaprak dökümü: sonbahar, sarı, ağaç, dökülmek, hazan
+Yaprak sarması: asma yaprağı, kalem gibi, zeytinyağlı, limon, pirinç
+Yapışkan not: post-it, renkli kare, ekrana yapıştırmak, hatırlatma, not almak
+Yara bandı: yapışkan, küçük koruyucu, yara, diz, eczaneden
+Yara izi: iz, ameliyat, iyileşme, dikiş, yara
+Yarasa: gece, vampir, mağara, uçmak, baş aşağı
+Yardım etmek: destek, iyilik, ihtiyaç, el uzatmak, paylaşmak
+Yastık: baş, uyumak, yatak, yumuşak, kılıf
+Yastık kılıfı: yastık, kumaş, yıkamak, takım, baş
+Yat: lüks tekne, marina, gezi, zenginlik, özel tekne
+Yatak: uyumak, çarşaf, baza, yastık, gece
+Yatak örtüsü: sermek, düzen, yatak, dekorasyon, gündüz
+Yaya geçidi: zebra, çizgi, karşıdan karşıya, yaya, öncelik
+Yayla çorbası: yoğurt, nane, pirinç, beyaz, çorba
+Yaz okulu: tatil, kalan, ders geçmek, temmuz, ağustos
+Yaz tatili: okulun kapanması, üç ay, deniz, sokakta oynamak, özgürlük
+Yazlık: ev, oturmak, gitmek, deniz, tatil
+Yazıcı: kağıt, kartuş, bilgisayar, basmak, çıktı
+Yağlı güreş: zeytinyağı, kısbet, çayır, kırkpınar, pehlivan
+Yağmur ormanı: tropik, amazon, bol yağış, nem, balta girmemiş
+Yedekleme: backup, kopya, bulut, harici disk, kurtarma
+Yedi cüceler: pamuk prenses, maden, kazma, küçük, ev
+Yele: saç, boyun, kıl, taramak, ense
+Yelkenli: rüzgar gücü, direk, bez, seren, tekne
+Yemek masası: akşam yemeği, tabak, sandalye, sofra, öğün
+Yengeç: kıskaç, kabuk, yan yan, kumsal, deniz
+Yeniyetme: çocuk, delikanlı, yaşlı, genç, yetişkin
+Yer bezi: pamuk, sıkmak, zemin, kurulamak, yer
+Yerebatan Sarnıcı: medusa, sütun, bizans, su deposu, ayasofya
+Yerçekimi: Newton, düşmek, elma, dünya, uzay
+Yetinmek: az, çok, istemek, idare etmek, sahip olmak
+Yeşil çay: antioksidan, oksitlenmemiş, açık renk, sağlık, hafif
+Yeşil ışık: geçmek, serbest, hareket, yol, yanmak
+Yin yang: zıt kutup, karanlık aydınlık, denge, daire, çin
+Yoga: mat, nefes, esnemek, meditasyon, poz
+Yoksulluk: fakirlik, gelirsizlik, açlık sınırı, muhtaç, yetersiz
+Yorgan: yatak, örtmek, sıcak, uyumak, ayak
+Yorum: yazmak, görüş, cevap, alt, iletmek
+YouTube: video, paylaşmak, yüklemek, internet, site
+Yoğurmak: şekerpare, hamur, tereyağı, kurabiye, un
+Yumak: iplik, kedi, örgü, şiş, yuvarlak
+Yumuşatıcı: koku, lavanta, yumuşak, çamaşır makinesi, kapak
+Yunus: deniz, balık, akıllı, zıplamak, memeli
+Yönlendirici: router, modem, paket, bağlantı, ip
+Yüklem: fiil, cümle, yargı, son, eylem
+Yükleme ekranı: beklemek, ipucu, açılış, çubuk, yüklemek
+Yüksek lisans: master, fakülte sonrası, tez, uzmanlık, akademik
+Yüksük: parmak, metal koruyucu, iğne, terzi, batma
+Yün: koyun, kazak, sıcak, kırkma, örgü
+Yürüyen merdiven: basamak, kat, elektrikli, çıkmak, inmek
+Yüzgeç: kuyruk, sırt, yüzme organı, perde, denge
+Yüzme: su, havuz, kulaç, mayo, deniz
+Yüzmek: deniz, havuz, yaz, serinlemek, su
+Yüzüklerin Efendisi: Frodo, Gandalf, hobbit, Mordor, film
+Yıl dönümü: kutlama, evlilik, ölüm, gün, kuruluş
+Yılan derisi: piton, pul, sürüngen, egzotik, desen
+Yılbaşı: Noel, geri sayım, aralık, hindi, ağaç
+Yıldırım: paratoner, toprak, çarpma, akım, ağaç
+Yıldız Savaşları: ışın kılıcı, güç, george lucas, galaksi, jedi
+Yıllık izin: tatil, gün, dinlenme, hak, sene
+Yırtık kot: pantolon, delik, punk, moda, giyim
+Zafer: galibiyet, kazanma, düşmanı yenme, zafer bayramı, başarı
+Zam: fiyat, maaş, artmak, para, yüzde
+Zamir: adıl, ben, sen, o, isim
+Zebra: çizgili, siyah beyaz, at, sürü, afrika
+Zencefil: kök, yakıcı, keskin, çay, bal
+Zerdeçal: sarı, köri, kök, renk verici, baharat
+Zeus: şimşek, olimpos, yunan, tanrı, yıldırım
+Zeytinyağı: zeytin, soğuk sıkım, akdeniz, salata, sızma
+Zil: bronz, çarpmak, metal, daire, mehter
+Zinedine Zidane: futbol, jubile, cezayir, fransa, real madrid
+Zombi: ölü, beyin, ısırmak, yürümek, mezar
+Zoruna gitmek: bozulmak, üzülmek, gücüne gitmek, dokunmak, onur
+Zurna: davul, üflemek, düğün, halay, nefes
+Zümrüdüanka: kaf dağı, kuş, tüy, uçmak, kül
+Zürafa: boyun, uzun, Afrika, hayvan, benek
+Zımba: kağıt, tel, birleştirmek, ofis, delgeç
+Zımpara: kum, aşındırma, kağıt, pürüzsüz, kum oranı
+Zıpkın: su altı, dalış, ok, lastik, tüfek
+Zırh: şövalye, korumak, savaş, metal, giymek
+Çadır: kamp, uyumak, doğa, kurmak, fermuar
+Çakal: köpek, leş, uluma, gece, küçük kurt
+Çakmak: ateş, sigara, yakmak, gaz, mum
+Çakmak taşı: kıvılcım, ateş, sürtmek, taş, çakmak
+Çakı: bıçak, isviçre, makas, çok amaçlı, cep
+Çalar saat: uyanmak, sabah, zil, ertelemek, erken
+Çalı süpürgesi: bahçe, sert, sokak, çalı, avlu
+Çalışma masası: ofis mobilyası, yükseklik, bilgisayar, oturma, çalışma alanı
+Çam ağacı: iğne yapraklı, reçine, yumuşak, sarı, inşaat
+Çamaşır asmak: ip, mandal, kurutmak, ıslak, balkon
+Çamaşır ipi: mandal, balkon, asmak, germek, ıslak
+Çamaşır makinesi: yıkamak, kirli, deterjan, kıyafet, sıkma
+Çamaşır sepeti: plastik, kirli, taşımak, banyo, kulplu
+Çamaşır suyu: klor, mikrop, beyazlatmak, koku, hijyen
+Çan eğrisi: ortalama, bağıl, geçme notu, sınıf, sistem
+Çanak: çanak çömlek, toprak kap, yemek, kase, killi
+Çanak anten: uydu, çanak, lnb, televizyon, balkon
+Çapak: göz, sabah, kurumak, uyku, kenar
+Çar: rusya, petro, padişah, kral, yönetmek
+Çarşaf: yatak, sermek, lastikli, pamuk, kumaş
+Çatı: ev, kiremit, üst, kedi, akmak
+Çay: demlemek, bardak, Rize, şeker, sıcak
+Çay bahçesi: açık hava, ağaç altı, manzara, semaver, oturmak
+Çay bardağı: cam, şeffaf, simge, küçük, kırmızı çay
+Çay demlemek: demlik, kaynar su, kuru çay, beklemek, çaydanlık
+Çay molası: dinlenme, iş yeri, ara, yorgunluk, bardak
+Çay ocağı: esnaf, askılı tepsi, çarşı, kazan, sipariş
+Çay saati: börek, kurabiye, öğleden sonra, kek, ikram
+Çayır: otlamak, inek, yeşil, çimen, piknik
+Çağlayan: şelale, su, akmak, nehir, yüksek
+Çekiç: çivi, vurmak, alet, tahta, tamir
+Çekyat: yatak, açılmak, misafir, altı, sandık
+Çelik kasa: para, değerli, mücevher, ev, saklamak
+Çelişki: tutarsızlık, zıt, karşıt, ters, mantıksız
+Çello: viyolonsel, yay, bacak, kalın ses, orkestra
+Çerçeve: fotoğraf, resim, duvar, kenarlık, cam
+Çevirmen: tercüman, tercüme, çeviri, yabancı dil, aktarma
+Çevre kirliliği: hava, su, toprak, bozulma, zarar
+Çeyiz: evlilik, gelin, sandık, dantel, eşya
+Çikolata: kakao, tatlı, kahverengi, sütlü, yemek
+Çil: güneş, leke, yüz, açık ten, kahverengi
+Çilingir: kilit, anahtar, kapıda kalmak, maymuncuk, açmak
+Çin Seddi: duvar, uzun, uzay, asker, uzak doğu
+Çini: iznik, kütahya, motif, fayans, sırlı
+Çita: hızlı, benekli, koşmak, av, savan
+Çivi yazısı: ilkçağ, eski, asur, sümer, taş
+Çizer: ressam, kalem, sanatçı, resimlemek, tasarım
+Çizgi film: resim karesi, çocuk kuşağı, sevimli figür, televizyon saati, çizgili
+Çizgi roman: karakter, panel, balon, kahraman, kitap
+Çizme: ayakkabı, uzun, kadın, etek, bot
+Çizmek: kalem, kağıt, hat, desen, kontur
+Çizmeli Kedi: çizme, kılıç, gözler, şapka, ispanyol
+Çizmeyi aşmak: ileri gitmek, haddini aşmak, sınır, bilmek, çizgi
+Çiçek: taç yaprak, üreme, renkli, koku, bitki
+Çiçek sulamak: saksı, su, ibrik, yaprak, büyümek
+Çiçekçi: gül, buket, papatya, saksı, çiçek satmak
+Çiğ börek: yiyecek, hamur, kızartmak, mantı, puf böreği
+Çiğ köfte: acı, bulgur, marul, Urfa, dürüm
+Çoban salatası: domates, salatalık, küp doğranmış, zeytinyağı, soğan
+Çocuk doktoru: bebek, pediatri, çocuk, aşı, ateş
+Çorba: kase, kaşık, sıcak, mercimek, başlangıç
+Çöl: kum, sıcak, deve, su, Sahra
+Çömlekçi: çark, toprak, testici, avanos, kap
+Çöp atmak: çöp torbası, konteynır, bağlamak, atık, kovası
+Çöpçü: çöp kamyonu, konteyner, süpürge, atık, sokak
+Çıkmaz sokak: son, kapalı, sokak, duvar, dönüş
+Çınar: asırlık, gölge, yaprak, ulu, yaşlı
+Çıngıraklı yılan: çıngırak, kuyruk sesi, zehirli, çöl, uyarı
+Çığ: kar, dağ, düşmek, ses, kayak
+Ödev: okul, yapmak, öğretmen, köpek, ders
+Öfke: hiddet, sinir, saldırganlık, bağırma, kontrol kaybı
+Önsöz: giriş, başlangıç, yazar notu, takdim, mukaddime
+Önyargı: peşin fikir, yargı, kalıp yargı, ayrımcılık, önyargılı
+Örs: çekiç, dövme, demir, boynuz, çelik blok
+Örümcek: ağ, sekiz, bacak, böcek, adam
+Örümcek Adam: ağ, bina, Peter Parker, Marvel, kostüm
+Öykü: hikaye, kısa roman, kesit, olay, anlatı
+Özel ders: birebir, öğretmen, ücretli, ev, eksik
+Özel güvenlik: avm, dedektör, kimlik sorma, üniforma, nöbet
+Özgeçmiş: cv, eğitim bilgisi, iş tecrübesi, yetenekler, başvuru belgesi
+Özgüven: saygı, kendi, inanmak, başarmak, ego
+Özne: eylem, fail, kim, cümle, yüklem
+Özür dilemek: hata, pişman, af, bağışlanma, kusur
+Öğrenci kartı: abonman, meb, indirim, okul, üniversite
+Öğrenci servisi: minibüs, ev, taşımak, sabah, ulaşım
+Öğrenci yurdu: barınmak, kalmak, oda, şehir dışı, bina
+Öğretim görevlisi: üniversite, fakülte, ders, akademik, amfi
+Öğretmek: ders anlatmak, bilgi vermek, göstermek, eğitmek, öğretmen
+Öğretmen: okul, öğrenci, ders, tahta, sınıf
+Öğretmenler odası: çay, dinlenmek, hoca, ara, ortak
+Ücretsiz kargo: bedava, taşıma, limit, kurye, avantaj
+Üniversite sınavı: YKS, soru, stres, puan, lise
+Ünlem: duygu, eyvah, hey, nida, işaret
+Üst geçit: merdiven, köprü, cadde üstü, havadan, basamak
+Ütü: kırışık, sıcak, gömlek, buhar, kıyafet
+Ütü masası: katlanır, örtü, kol, demir, üzerinde
+Ütü yapmak: buhar, kırışık, gömlek, sıcak, ütü masası
+Üzengi: ayak, basmak, demir, eyer, kayış
+Üzülmek: keder, mutsuzluk, depresyon, ağlamak, moral
+Ihlamur: çay, çiçek, koku, soğuk algınlığı, demleme
+Ihlara Vadisi: aksaray, melendiz, kanyon, kilise, merdiven
+Irkçılık: ırk, üstünlük, ayrımcılık, nefret, etnik
+Islak mendil: paket, kapak, nemli, parfüm, çanta
+Ismarlamak: istemek, para, yemek, sipariş, ödemek
+Isırmak: lokma, çıtır simit, tost, ağız, koparmak
+Izgara: mangal, pişirmek, et, tavuk, barbekü
+Işık yılı: mesafe, zaman, boşluk, kilometre, hız
+Şadırvan: cami, avlu, abdest, su, musluk
+Şahin: kartal, doğan, kuş, yırtıcı, araba
+Şakşuka: patlıcan, kızartma, domates sosu, biber, meze
+Şalvar: geniş ağ, bol, köylü, uçkur, pantolon
+Şamandıra: yüzer, işaret, fener, bağlama, fıçı
+Şamdan: mum, kollu, romantik, yemek masası, gümüş
+Şampiyona: turnuva, şampiyonluk, kupa, birincilik, yarışma
+Şampiyonlar ligi: dev kupa, avrupa, marş, yıldızlar, şampiyon
+Şantaj: tehdit, korkutma, ifşa, para, zorlama
+Şarj aleti: telefon, kablo, priz, pil, bitmek
+Şarkı sözü: güfte, söz, beste, yazmak, kafiye
+Şebeke: ağ, donanım, örgüt, elektrik, tesisat
+Şebnem Ferah: şarkıcı, kadın, rock, volvox, vokal
+Şehitlik: ölüm, vatan, kutsal, mertebe, mezar
+Şehzade: padişah, çocuk, sultan, prens, erkek
+Şekerpare: tatlı, şerbet, hamur, yuvarlak, yemek
+Şelale: su, akmak, yüksek, Manavgat, Niagara
+Şempanze: maymun, genetik, insan benzeri, zeka, alet kullanma
+Şemsiye: yağmur, ıslanmak, açmak, rüzgar, siyah
+Şerit metre: çelik metre, rulo metre, uzunluk ölçümü, esnek şerit, santimetre
+Şifre: gizli, parola, unutmak, hesap, giriş
+Şifre sıfırlama: unutmak, yeni parola, kurtarma, link, sıfırlamak
+Şifreleme: kriptografi, şifre, kod, gizlilik, anahtar
+Şifreli mesaj: kripto, metin, anahtar, gizli, kod
+Şiir: şair, mısra, dize, kafiye, dörtlük
+Şimşek: gök gürültüsü, yağmur, ışık, elektrik, McQueen
+Şirine: sarışın, beyaz elbise, kadın, gargamel, şirinler
+Şirinler: mavi, mantar, üç elma, orman, gargamel
+Şişirmek: balon, lastik, üflemek, pompa, hava
+Şnorkel: solunum, boru, hava, yüzey, nefes
+Şube: fiziksel, bina, ofis, müşteri, yerel
+Şölen: kutlama, yemek, içmek, ziyafet, eğlence
+Şövale: sehpa, ayak, tuval, ahşap, atölye
+Şövalye: zırh, kılıç, at, orta çağ, soylu
+Şüpheli: sanık, soruşturma, ifade alma, suç şüphesi, hükümlü
