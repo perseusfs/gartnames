@@ -36,11 +36,11 @@ Her mod hem **çizimli** hem **kelimeli** oynanır. Oda sahibi lobide seçer.
 
 | Mod | Kart | İçinde |
 | --- | --- | --- |
-| Sade | 25 (9 / 8 / 7 / 1) | Bildiğiniz Codenames |
-| Sabotajlı | 25 | Kasa, sabotaj, kalkan, ayna, ses |
-| Kaos | 36 (13 / 12 / 10 / 1) | Sabotajlının hepsi, bomba, can yeleği, takas, riskli tahmin, roller |
+| Sade | 25 (9 / 8 / 7 / 1) | Tek ipucu, birkaç kart. Sabotaj yok |
+| Sabotaj | 25 | Kasa, sabotaj, kalkan, ayna, ses |
+| Kaos | 36 (13 / 12 / 10 / 1) | Sabotaj modundaki her şey, bomba, can yeleği, takas, riskli tahmin, roller |
 | Yarış | 25 (7 renkli / 1 siyah / 17 boş) | Takım yok, tek şef, 3 kişiden başlar. Gizli seçim ve kilit, X puana ilk ulaşan kazanır |
-| Tabu | Kart yok | Kelimeli: şefler sırayla sesli anlatır, rakip yasakları yakalar. Çizimli: iki şef aynı kelimeyi aynı anda çizer, ilk bilen takım alır |
+| Yasak | Kart yok | Kelimeli: şefler sırayla sesli anlatır, rakip yasakları yakalar. Çizimli: iki şef aynı kelimeyi aynı anda çizer, ilk bilen takım alır |
 | Harf | Kart yok | Takım yok, 2 kişiden başlar. Karışık, Bomba ya da Aynı Harfler |
 
 ## Kurallar
@@ -52,7 +52,7 @@ Her mod hem **çizimli** hem **kelimeli** oynanır. Oda sahibi lobide seçer.
 - **Kelimeli:** tahtada kapalı duran kelimeler ve ekli halleri ipucu olamaz; sunucu reddeder.
 - **Çizimli:** harf ve rakam yasak, bunu rakip şef denetler. Mürekkep sınırlıdır (Az, Normal, Sınırsız): çizginin uzunluğu kadar harcanır, geri alınca geri gelir, silgi harcamaz ve geri vermez. Miktarlar `public/ops.js` içindeki `INK`.
 - **İtiraz:** rakip şef ipucu başına bir kez itiraz eder. İpucunu veren şef kabul ederse ya da 20 saniye yanıt vermezse sıra geçer.
-- **Kasa:** Sabotajlıda 2, Kaos'ta 4 puanla başlar, en çok 8 tutar. Doğru kart +1, ipucundaki sayının tamamını bilmek +1, rakibin yanlış kartı +1, tura en az 3 kart geride başlamak +1.
+- **Kasa:** Sabotaj modunda 2, Kaos'ta 4 puanla başlar, en çok 8 tutar. Doğru kart +1, ipucundaki sayının tamamını bilmek +1, rakibin yanlış kartı +1, tura en az 3 kart geride başlamak +1.
 - **Sabotaj:** her ipucunda, şefe ve ajanlara ayrı ayrı, herkese rastgele 6 sabotaj çıkar (en az ikisi ucuz). Kişi başı 1; şefe takımca 3, ajanlara 2. 6 ve üstü puanlıklar elden bağımsız hep açıktır. `endless: true` olanlar aşama bitene kadar sürer.
 - **Kalkan ve ayna:** sırası olan takım kurar, rakip görmez. Sabotaj gelmezse yanar.
 - **Bomba (4):** sırasını bekleyen şef, tarafsız bir karta gizlice koyar. Kim açarsa sonraki ipucu sırasını kaybeder.
@@ -73,10 +73,10 @@ Bütün fiyat ve süreler `public/sabotage.js` dosyasında.
 - Her turda şef ve tahtadaki bütün kelimeler değişir. Seçilen puana (15, 20, 30, 40) ulaşan kazanır; başta eşitlik varsa bir tur daha oynanır.
 - **Hayatta kal:** Herkes birer kez şef olunca sonuncu elenir. Üç kişi kalınca eleme durur. Elenen hayalet olur: turda bir bedava sabotaj, çizerken şefe, tahminde seçtiği bir kişiye. Bir turda toplam en çok üç sabotaj atılır.
 
-## Tabu
+## Yasak
 
 - Her takımda en az iki kişi. Her turda şef değişir, seçilen puana (10, 15, 20, 30) önce ulaşan kazanır.
-- **Kelimeli:** Konuşma oyunun dışında (Discord gibi) yapılır. Kelimeyi ve beş yasağı anlatan şef ile rakip görür. Bildiler +1, Tabu! −1, turda üç pas. Oda sahibi son kelimeyi geri alabilir. Maç iki takım eşit sayıda anlatınca biter.
+- **Kelimeli:** Konuşma oyunun dışında (Discord gibi) yapılır. Kelimeyi ve beş yasağı anlatan şef ile rakip görür. Bildiler +1, Yasak! −1, turda üç pas. Oda sahibi son kelimeyi geri alabilir. Maç iki takım eşit sayıda anlatınca biter.
 - **Çizimli:** Takım yalnızca kendi şefini görür, tahminini yazar. Büyük harf, boşluk ve Türkçe harf farkı sayılmaz. İlk bilen takım +1.
 - **Kartlar:** `data/tabu/kartlar.txt`, her satır `kelime: yasak, yasak, yasak, yasak, yasak`. Çizimlide lobideki kategoriler kullanılır.
 
@@ -86,7 +86,7 @@ Giriş ekranı, lobi ve menüden oda kodu gizlenebilir. Kod başlıkta ve adres 
 
 ## Kelimeler
 
-28 kategoride 5.900'den fazla kelime ve 2.000'den fazla Tabu kartı var.
+28 kategoride 5.900'den fazla kelime ve 2.000'den fazla Yasak kartı var.
 
 `data/` içindeki her `.txt` bir kategoridir, her satır bir kelime. Yeni dosya eklersen lobide kendiliğinden görünür; görünen adını `words.js` içindeki `LABELS` listesine yazabilirsin.
 
@@ -107,7 +107,7 @@ Zorluk `data/zorluk/zor.txt` dosyasından gelir: oradaki kelimeler Kolay destede
 | `public/sabotage.js` | Sabotaj listesi ve hakları |
 | `public/sabotage-ui.js` | Sabotaj paneli ve efektler |
 | `public/roles.js` | Kaos rolleri |
-| `tabu.js`, `public/tabu-ui.js` | Tabu modunun kuralları ve ekranları |
+| `tabu.js`, `public/tabu-ui.js` | Yasak modunun kuralları ve ekranları |
 | `letters.js`, `public/letters-ui.js` | Harf modunun kuralları ve ekranları |
 | `public/letters-data.js` | Harf modunun puanları ve sabotajları |
 | `race.js`, `public/race-ui.js` | Yarış modunun kuralları ve ekranları |
@@ -118,4 +118,4 @@ Zorluk `data/zorluk/zor.txt` dosyasından gelir: oradaki kelimeler Kolay destede
 | `public/draw.js` | Tuval |
 | `public/app.js` | Ekranlar |
 
-Yazı tipi Barlow, SIL Open Font License (`public/fonts/OFL.txt`). Simgeler Lucide, ISC lisansı.
+Yazı tipi Barlow, SIL Open Font License (`public/fonts/OFL.txt`). Simgeler Lucide, ISC lisansı. Bütün kaynaklar ve lisans metinleri: `public/lisanslar.txt`.

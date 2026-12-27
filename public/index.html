@@ -26,7 +26,7 @@
     <h1 class="mark" aria-label="Uydur"><span aria-hidden="true"><i class="b">U</i><i>Y</i><i class="r">D</i><i class="torn"><svg viewBox="0 0 100 125" preserveAspectRatio="none"><path d="M0 2.500L12 0L25 3.100L40 .6L55 3.800L70 0L86 2.800L100 .5L100 124.500L86 122.200L70 125L55 121.200L40 124.400L25 121.900L12 125L0 122.500Z"/></svg><b>U</b></i><i>R</i></span></h1>
     <p class="lead">İpucu bul, kartlara uydur.</p>
     <ul class="modes" aria-label="Oyun modları">
-      <li><b>Sade</b>Tek ipucu, birkaç kart</li><li><b>Sabotajlı</b>Rakibin ekranını boz</li><li><b>Kaos</b>Bomba, takas ve roller</li><li><b>Yarış</b>Takım yok, herkes tek</li><li><b>Tabu</b>Yasak kelimeyi söyleme</li><li><b>Harf</b>Kelime türet, 2 kişi yeter</li>
+      <li><b>Sade</b>Tek ipucu, birkaç kart</li><li><b>Sabotaj</b>Rakibin ekranını boz</li><li><b>Kaos</b>Bomba, takas ve roller</li><li><b>Yarış</b>Takım yok, herkes tek</li><li><b>Yasak</b>Yasak kelimeyi söyleme</li><li><b>Harf</b>Kelime türet, 2 kişi yeter</li>
     </ul>
     <form id="entry" class="entry">
       <div class="who-field"><label for="name">Adın</label><input id="name" maxlength="16" autocomplete="nickname" required></div>
@@ -57,7 +57,7 @@
         <p id="lobbyScore" class="score-line"><span></span> <button type="button" class="link" data-act="score">Skoru sıfırla</button></p>
         <section id="chaosNote" class="chaos-note" hidden><h2>Kaos'ta herkese bir rol çıkar</h2><ul id="roleList" class="role-list"></ul></section>
         <section id="tabuNote" class="race-note" hidden><h2>Bir tur nasıl geçer?</h2>
-          <ol class="tn-word"><li>Şefler sırayla <b>sesli</b> anlatır. Kelimeyi ve beş yasağı şef ile rakip görür.</li><li>Takımı bilince şef <b>Bildiler</b>'e basar, +1. Turda üç pas hakkı var.</li><li>Yasak kelime çıkarsa rakip <b>Tabu!</b> der, −1.</li></ol>
+          <ol class="tn-word"><li>Şefler sırayla <b>sesli</b> anlatır. Kelimeyi ve beş yasağı şef ile rakip görür.</li><li>Takımı bilince şef <b>Bildiler</b>'e basar, +1. Turda üç pas hakkı var.</li><li>Yasak kelime çıkarsa rakip <b>Yasak!</b> der, −1.</li></ol>
           <ol class="tn-draw"><li>İki şefe aynı anda aynı kelime gelir, ikisi de çizer.</li><li>Takımlar yalnızca kendi şefini görür, tahminini <b>yazar</b>.</li><li>İlk bilen takım +1 alır, iki çizim yan yana açılır.</li></ol>
           <p>Her turda şef değişir. <span class="tn-word">Maç, iki takım eşit sayıda anlatınca biter.</span></p></section>
         <section id="letterNote" class="race-note" hidden><h2>Nasıl oynanır?</h2>
@@ -80,11 +80,11 @@
             <label><input type="radio" name="letterKind" value="karisik"><span>Karışık</span></label><label><input type="radio" name="letterKind" value="bomba"><span>Bomba</span></label><label><input type="radio" name="letterKind" value="ayni"><span>Aynı Harfler</span></label>
           </div>
           <div class="tiers" role="radiogroup" aria-labelledby="modeTitle" id="tiers">
-            <label><input type="radio" name="tier" value="plain"><span><b>Sade</b>25 kart. Bildiğiniz oyun.</span></label>
-            <label><input type="radio" name="tier" value="sab"><span><b>Sabotajlı</b>25 kart. Rakibin ekranını boz.</span></label>
+            <label><input type="radio" name="tier" value="plain"><span><b>Sade</b>25 kart. Tek ipucu, birkaç kart.</span></label>
+            <label><input type="radio" name="tier" value="sab"><span><b>Sabotaj</b>25 kart. Rakibin ekranını boz.</span></label>
             <label><input type="radio" name="tier" value="chaos"><span><b>Kaos</b>36 kart. Sabotaj, bomba ve roller.</span></label>
             <label><input type="radio" name="tier" value="race"><span><b>Yarış</b>Takım yok, tek şef. 3 kişiyle de olur.</span></label>
-            <label><input type="radio" name="tier" value="tabu"><span><b>Tabu</b>Kart yok. Anlat ya da çiz, takımın bilsin.</span></label>
+            <label><input type="radio" name="tier" value="tabu"><span><b>Yasak</b>Kart yok. Anlat ya da çiz, takımın bilsin.</span></label>
             <label><input type="radio" name="tier" value="letters"><span><b>Harf</b>Kelime türet. 2 kişiyle de olur.</span></label>
           </div>
         </section>
@@ -229,7 +229,7 @@
       <li><i class="chip rival"></i>Rakibin rengi: kart ona yazılır, sıra geçer.</li>
       <li><i class="chip assassin"></i>Siyah: oyunu hemen kaybedersin.</li>
     </ul>
-    <h3>Sabotajlı ve Kaos modları</h3>
+    <h3>Sabotaj ve Kaos modları</h3>
     <p><b>Kasa:</b> Doğru kart +1, ipucundaki sayının tamamını bilmek +1, rakibin yanlış kartı +1, tura üç kart geride başlamak +1. Kasa en çok 8 tutar.</p>
     <p><b>Sabotaj:</b> Sıra rakipteyken her ipucunda sana rastgele 6 sabotaj çıkar, birini atarsın. Kalıcı olanlar o aşama bitene kadar sürer. 6 ve 7 puanlıklar hep açıktır.</p>
     <p><b>Kalkan ve ayna:</b> Sıra sizdeyken alırsınız, rakip görmez. Kalkan ilk sabotajı boşa düşürür, ayna rakibe geri yollar. Sabotaj gelmezse puan yanar.</p>
@@ -245,11 +245,11 @@
     <p>En az üç kişi, takım yok. Şef her tur değişir, tahtadaki kelimeler de yenilenir. Şef yedi renkli karttan 1-3 hedef seçer ve tek ipucu verir. Diğerleri en çok hedef sayısı kadar kart seçip <b>kilitler</b>. Kimse başkasının seçimini görmez; süre bitince ya da herkes kilitleyince hepsi açılır.</p>
     <p><b>Puan:</b> Doğru kart +1, yanlış −1, siyah −3. Turun en iyisine +2, eşitse önce kilitleyene. Şef, her hedef için en az yarısı bulduysa +1, herkes bulduysa +2 alır. Seçilen puana ulaşan kazanır, başta eşitlik varsa bir tur daha oynanır.</p>
     <p><b>Hayatta kal:</b> Herkes birer kez şef olunca sonuncu elenir ve hayalet olur. Hayalet kazanamaz, ipucu vermez; her turda bedava bir sabotaj atar, tahminde kime atacağını seçer. Üç kişi kalınca eleme durur.</p>
-    <h3>Tabu modu</h3>
+    <h3>Yasak modu</h3>
     <p>İki takım, her takımda en az iki kişi. Her turda şef değişir. Seçilen puana önce ulaşan takım kazanır.</p>
-    <p><b>Kelimeli:</b> Şefler sırayla, sesli anlatır. Kelimeyi ve beş yasağı anlatan şef ile rakip takım görür. Bilinince şef <b>Bildiler</b>'e basar, +1. Turda üç pas hakkı var. Yasak kelime ya da kökü söylenirse rakip <b>Tabu!</b> der, −1. Yanlış basılanı oda sahibi geri alır. Maç, iki takım eşit sayıda anlatınca biter.</p>
+    <p><b>Kelimeli:</b> Şefler sırayla, sesli anlatır. Kelimeyi ve beş yasağı anlatan şef ile rakip takım görür. Bilinince şef <b>Bildiler</b>'e basar, +1. Turda üç pas hakkı var. Yasak kelime ya da kökü söylenirse rakip <b>Yasak!</b> der, −1. Yanlış basılanı oda sahibi geri alır. Maç, iki takım eşit sayıda anlatınca biter.</p>
     <p><b>Çizimli:</b> İki şef aynı kelimeyi aynı anda çizer. Takımlar yalnızca kendi şefini görür ve tahminini yazar. İlk bilen takım +1 alır. Büyük harf, boşluk ve Türkçe harf farkı sayılmaz.</p>
-    <p><b>Sabotaj:</b> Kelimelide bekleyen takım anlatana atar, çizimlide ajanlar rakip şefe. Tur sonunda iki kasaya da +1 gelir, çizimlide biri bildiyse yalnızca kaybedene. Yakalanan her tabu +1.</p>
+    <p><b>Sabotaj:</b> Kelimelide bekleyen takım anlatana atar, çizimlide ajanlar rakip şefe. Tur sonunda iki kasaya da +1 gelir, çizimlide biri bildiyse yalnızca kaybedene. Yakalanan her yasak +1.</p>
     <h3>Harf modu</h3>
     <p>Takım yok, iki kişiyle de oynanır. Üç oyundan birini seçersiniz.</p>
     <p><b>Karışık:</b> Karışık harflerden kelimeyi ilk bilen 3 puan alır. 10 saniye sonra kategorisi görünür ve kelime 2 puana, 20 saniye sonra ilk harfi açılır ve 1 puana düşer. Aynı harflerden çıkan başka bir kelime de sayılır.</p>
@@ -259,7 +259,7 @@
     <h3>Seri ve itiraz</h3>
     <p>Oda sahibi 1, 3, 5 ya da 7 oyunluk seri seçer, yarıdan fazlasını alan kupayı kaldırır. Rakip şef kurala aykırı bir ipucu görürse itiraz edebilir; ipucunu veren şef kabul ederse sıra geçer.</p>
     <p class="fine">0 "bu ipucu bizim kartlarımızla ilgili değil", ∞ "önceki ipuçlarına da bakın" demektir. İkisinde de tahmin sınırsızdır.</p>
-    <p class="fine">Üyelik ve reklam yok. Adın ve odan kendi tarayıcında saklanır; çizimler oda kapanınca sunucudan silinir.</p>
+    <p class="fine">Üyelik ve reklam yok. Adın ve odan kendi tarayıcında saklanır; çizimler oda kapanınca sunucudan silinir. <a href="/lisanslar.txt" target="_blank" rel="noopener">Kaynaklar ve lisanslar</a></p>
     <form method="dialog"><button class="btn">Kapat</button></form>
   </dialog>
   <div id="noises" class="noises" aria-hidden="true"></div>

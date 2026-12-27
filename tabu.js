@@ -1,6 +1,6 @@
-/* Tabu modu. Kelimeli: şefler sırayla, sesli anlatır; yasakları şef ve rakip görür, rakip Tabu'ya basar.
+/* Yasak modu. Kelimeli: şefler sırayla, sesli anlatır; yasakları şef ve rakip görür, rakip Yasak düğmesine basar.
    Çizimli: iki şef aynı kelimeyi aynı anda çizer, ilk doğru yazan takım puanı alır.
-   Metotlar yalnızca oda Tabu'dayken Room'dakilerin yerine geçer (game.js sonundaki install). */
+   Metotlar yalnızca oda Yasak modundayken Room'dakilerin yerine geçer (game.js sonundaki install). */
 const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
@@ -134,7 +134,7 @@ module.exports = ({ need, shuffle }) => {
     toLobby(id) { this.host(id); home(this); this.tb = null; base.toLobby.call(this, id); },
     shuffleTeams(id) { base.shuffleTeams.call(this, id); },
     seat(id, team, role, byHost) {
-      if (this.playing) need(role !== "spy" || team === null, "Tabu'da şef sırayla değişir.");
+      if (this.playing) need(role !== "spy" || team === null, "Yasak modunda şef sırayla değişir.");
       else if (this.phase === "lobby" && team) role = "agent";
       base.seat.call(this, id, team, role, byHost); check(this);
     },
@@ -151,7 +151,7 @@ module.exports = ({ need, shuffle }) => {
     tell(id, how, n) {
       const p = this.players.get(id); need(this.phase === "telling" && !this.paused && p?.team, "Şu anda yapılamaz.");
       const mine = this.tb.chef[this.turn] === id;
-      if (how === "tabu") need(p.team === other(this.turn), "Tabu'ya rakip takım basar."); else need(mine, "Bunu anlatan şef yapar.");
+      if (how === "tabu") need(p.team === other(this.turn), "Yasak düğmesine rakip takım basar."); else need(mine, "Bunu anlatan şef yapar.");
       need(["iyi", "pas", "tabu"].includes(how), "Geçersiz seçim.");
       if (n !== this.tb.card.id) return;
       if (how !== "tabu") need(!["dondur"].includes(eff(this, this.turn)?.type), "Donduruldun, çözülmeyi bekle.");
@@ -176,7 +176,7 @@ module.exports = ({ need, shuffle }) => {
       if (ok) reveal(this, p.team, p); else this.rec(p).wrong++;
       return { near: close, right: ok };
     },
-    canObject() { return false; }, setDraft() {}, submit() { need(false, "Tabu'da ipucu gönderilmez."); }, mark() { need(false, "Tabu'da kart yok."); }, reveal() { need(false, "Tabu'da kart yok."); }, pass() { need(false, "Tabu'da kart yok."); },
+    canObject() { return false; }, setDraft() {}, submit() { need(false, "Yasak modunda ipucu gönderilmez."); }, mark() { need(false, "Yasak modunda kart yok."); }, reveal() { need(false, "Yasak modunda kart yok."); }, pass() { need(false, "Yasak modunda kart yok."); },
     timeout() {
       if (!this.playing || !this.deadline || this.now() < this.deadline) return false;
       if (this.phase === "reveal") after(this);
@@ -255,7 +255,7 @@ module.exports = ({ need, shuffle }) => {
         mine: can ? { hand: this.hand(me), heavy: Object.keys(Sabotage[where]).filter(t => Sabotage[where][t].cost >= Sabotage.HEAVY && this.usable(where, t)), draw: used.some(x => x.id === me.id) ? 0 : 1, sound: this.words ? Sabotage.SOUNDS - (this.noises.get(me.id)?.count || 0) : 0 } : null
       };
     },
-    noise(id, type, clueId) { need(this.words, "Çizimli Tabu'da ses atılmaz."); return base.noise.call(this, id, type, clueId); },
+    noise(id, type, clueId) { need(this.words, "Çizimli Yasak'ta ses atılmaz."); return base.noise.call(this, id, type, clueId); },
 
     view(id) {
       const tb = this.tb, v = base.view.call(this, id); v.deck = CARDS.length; if (!tb) return v;
@@ -287,7 +287,7 @@ module.exports = ({ need, shuffle }) => {
     for (const [k, fn] of Object.entries(methods)) {
       base[k] = proto[k];
       proto[k] = k === "load" ? function (d) { return (d.settings?.tabu ? fn : base.load).call(this, d); }
-        : function (...a) { return this.tabu ? fn.apply(this, a) : base[k] ? base[k].apply(this, a) : k === "maySee" ? true : k === "paperOf" ? this.clue : need(false, "Bu yalnızca Tabu modunda var."); };
+        : function (...a) { return this.tabu ? fn.apply(this, a) : base[k] ? base[k].apply(this, a) : k === "maySee" ? true : k === "paperOf" ? this.clue : need(false, "Bu yalnızca Yasak modunda var."); };
     }
   }
   return { install, GOALS, TIMES, CARDS };

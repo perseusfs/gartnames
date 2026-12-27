@@ -60,7 +60,7 @@ function newCode() {
 
 function broadcast(room) {
   room.rev++;
-  // Tabu: tur kapanınca iki kâğıt da herkese açılır
+  // Yasak: tur kapanınca iki kâğıt da herkese açılır
   const open = room.tb && !room.words && (room.phase === "reveal" || room.phase === "over") ? room.tb.n : 0;
   if (open && room.opened !== open) for (const p of room.players.values()) if (p.socketId) io.to(p.socketId).emit("drawings", Object.fromEntries(Object.values(room.tb.paper).map(k => [k, room.drawings(p.id)[k]]).filter(x => x[1])));
   room.opened = open;

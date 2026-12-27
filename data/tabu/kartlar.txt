@@ -1,4 +1,4 @@
-# Tabu kartları. Her satır bir kart:  kelime: yasak, yasak, yasak, yasak, yasak
+# Yasak kartları. Her satır bir kart:  kelime: yasak, yasak, yasak, yasak, yasak
 29 Ekim: cumhuriyet, şiir okumak, bayraklar, okul bahçesi, milli bayram
 Abone: dergi, ay, gazete, gelmek, yonca evcimik
 Absürt: saçma, komedi, uyumsuz, tutarsız, film

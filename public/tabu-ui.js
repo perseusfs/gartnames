@@ -1,9 +1,9 @@
-/* Tabu modunun ekranları. app.js'in yardımcılarını kullanır. */
+/* Yasak modunun ekranları. app.js'in yardımcılarını kullanır. */
 const tellerOf = t => S.players.find(p => p.id === S.tabu.chef[t]);
 const isTeller = () => !!me().team && S.tabu.chef[me().team] === S.me && (!words() || me().team === S.turn);
 const pts = n => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "0");
 const tabuLeaders = () => (words()
-  ? [["En çok anlatan", s => s.good, 1], ["En çok tabu yapan", s => s.wrong, 1], ["En çok tabu yakalayan", s => s.caught, 1], ["En çok sabotaj", s => s.sab, 1]]
+  ? [["En çok anlatan", s => s.good, 1], ["En çok yasak söyleyen", s => s.wrong, 1], ["En çok yasak yakalayan", s => s.caught, 1], ["En çok sabotaj", s => s.sab, 1]]
   : [["En çok bilen", s => s.good, 1], ["En çok bildiren şef", s => s.told, 1], ["En çok yanlış tahmin", s => s.wrong, 1], ["En çok sabotaj", s => s.sab, 1]]);
 
 /* ---- lobi ---- */
@@ -28,7 +28,7 @@ function tabuStatus() {
   const T = S.tabu, w = words(), who = w ? tellerOf(S.turn)?.name || "Şef" : "", mine = isTeller();
   $("status").textContent = S.paused ? "Oyun durduruldu" : S.phase === "reveal" ? (w ? "Tur bitti" : "Çizimler açıldı")
     : S.phase === "ready" ? (w ? (mine ? "Anlatma sırası sende" : `Sıra ${who} adlı oyuncuda`) : mine ? "Çizmeye hazırlan" : "Tahmine hazırlan")
-    : mine ? (w ? "Anlat" : "Çiz") : w ? (me().team === S.turn ? "Dinle ve bil" : me().team ? "Tabu'yu yakala" : `${who} anlatıyor`) : me().team ? "Tahminini yaz" : "İki şef de çiziyor";
+    : mine ? (w ? "Anlat" : "Çiz") : w ? (me().team === S.turn ? "Dinle ve bil" : me().team ? "Yasağı yakala" : `${who} anlatıyor`) : me().team ? "Tahminini yaz" : "İki şef de çiziyor";
   $("last").textContent = S.last || (w && S.phase === "telling" && mine ? `${T.pass} pas hakkın var.` : mine && S.phase === "drawing" ? "Harf ve rakam çizmek yasak." : `Hedef ${S.settings.tabuGoal} puan`);
   if (S.phase === "drawing" && me().team) document.title = "● Yarış sürüyor";
 }
@@ -47,7 +47,7 @@ let sheetOf = null;
 function renderTabu() {
   const T = S.tabu, on = !!T, over = S.phase === "over", w = words();
   if (T?.card && T.card.id !== cardSeen) { cardSeen = T.card.id; cardAt = Date.now(); }
-  // Sabotaj paneli Tabu'da sağ sütunda durur, öbür modlarda kâğıdın altına döner
+  // Sabotaj paneli Yasak modunda sağ sütunda durur, öbür modlarda kâğıdın altına döner
   const panel = $("sabPanel"), inBox = panel.parentElement === $("tabuBox");
   if (on !== inBox) on ? $("tabuBox").insertBefore(panel, $("tellBox")) : $("history").before(panel);
   $("tabuBox").hidden = !on || over;
@@ -74,7 +74,7 @@ function renderButtons() {
   const T = S.tabu, box = $("tbtns"), w = words(), go = w && !S.paused, list = [], n = T.card?.id;
   if (go && S.phase === "ready" && isTeller()) list.push(["Başla", "ready", {}, "main"]);
   if (go && S.phase === "telling" && isTeller()) { const lock = S.sab?.endless?.type === "paskilit"; list.push(["Bildiler", "tell", { how: "iyi", n }, "good"], [lock ? "Pas kilitli" : `Pas (${T.pass})`, "tell", { how: "pas", n }, "", lock || !T.pass]); }
-  if (go && S.phase === "telling" && me().team && me().team !== S.turn) list.push(["Tabu!", "tell", { how: "tabu", n }, "taboo"]);
+  if (go && S.phase === "telling" && me().team && me().team !== S.turn) list.push(["Yasak!", "tell", { how: "tabu", n }, "taboo"]);
   box.hidden = !list.length; const sig = JSON.stringify(list); if (box.dataset.sig === sig) return; box.dataset.sig = sig; // basılıyken düğme kaybolmasın
   // Aynı düğmeler duruyorsa yalnızca kart numarası yenilenir
   const old = [...box.children]; if (old.length === list.length && old.every((b, i) => b.textContent === list[i][0])) return old.forEach((b, i) => { Object.assign(b.dataset, list[i][2]); b.disabled = !!list[i][4]; });

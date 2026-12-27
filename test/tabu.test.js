@@ -87,7 +87,7 @@ test("tabu: kayıttan sürer, eski kayıt açılır, mod değişince takımlar k
     const g = tabu(4, { clue }), { r, ids } = g; g.begin(); if (clue === "word") g.tell("iyi"); else g.ink("red");
     const s = JSON.parse(JSON.stringify(r.save())), q = new Room("TEST", loadCategories(), r.now); q.load(s); assert.deepEqual(q.tb.pts, r.tb.pts); assert.equal(q.tb.card.word, r.tb.card.word);
     if (clue === "word") { q.tell(q.tb.chef[q.turn], "iyi", q.tb.card.id); assert.equal(q.tb.pts[q.turn], 2); } else { assert.ok(q.missing.size === 2); assert.ok(q.restoreDrawing(r.tb.paper.red, r.drawings()[r.tb.paper.red])); q.guess(g.team("red")[0], q.tb.card.word); assert.equal(q.phase, "reveal"); }
-    r.toLobby(ids[0]); r.configure(ids[0], { tabu: false }); assert.equal(r.players.get(ids[1]).team, "blue"); r.seat(ids[0], "red", "spy"); r.seat(ids[1], "blue", "spy"); r.start(ids[0]); assert.equal(r.cards.length, 25); assert.throws(() => r.guess(ids[2], "a"), /Tabu/);
+    r.toLobby(ids[0]); r.configure(ids[0], { tabu: false }); assert.equal(r.players.get(ids[1]).team, "blue"); r.seat(ids[0], "red", "spy"); r.seat(ids[1], "blue", "spy"); r.start(ids[0]); assert.equal(r.cards.length, 25); assert.throws(() => r.guess(ids[2], "a"), /Yasak/);
     r.toLobby(ids[0]); r.configure(ids[0], { tabu: true }); r.configure(ids[0], { race: true }); assert.equal(r.settings.tabu, false);
   }
 });
