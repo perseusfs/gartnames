@@ -37,7 +37,7 @@ function pips(t) {
   return p;
 }
 function scoreText() {
-  if (S.settings.race) return S.wins?.length ? "Kazanılan yarışlar: " + S.wins.map(w => `${w.name} ${w.n}`).join(", ") : "Henüz yarış bitmedi";
+  if (alone()) return S.wins?.length ? (S.settings.race ? "Kazanılan yarışlar: " : "Kazanılan oyunlar: ") + S.wins.map(w => `${w.name} ${w.n}`).join(", ") : S.settings.race ? "Henüz yarış bitmedi" : "Henüz oyun bitmedi";
   const n = S.settings.series, s = `Kırmızı ${S.score.red}, Mavi ${S.score.blue}`;
   return n > 1 ? `Seri: ${s}. ${seriesNeed()} alan kazanır` : `Skor: ${s}`;
 }

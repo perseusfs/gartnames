@@ -8,14 +8,14 @@ const ranked = () => [...S.race.order].filter(byId).sort((a, b) => S.race.out.in
 /* ---- lobi ---- */
 function renderRaceLobby(box) {
   const inn = S.players.filter(p => !p.watch), out = S.players.filter(p => p.watch), sec = el("section", "lobby-team racers-box");
-  const top = el("header"); top.append(el("h2", "", "Yarışanlar"), el("span", "", `${inn.length} kişi`)); sec.append(top);
+  const top = el("header"); top.append(el("h2", "", S.settings.race ? "Yarışanlar" : "Oynayanlar"), el("span", "", `${inn.length} kişi`)); sec.append(top);
   const d = el("div", "role"), ul = el("ul"); inn.forEach(p => ul.append(person(p))); d.append(ul);
-  const mine = !!me().watch; d.append(btn(mine ? "Yarışa katıl" : "Sadece izle", "raceWatch", { on: mine ? "" : "1" }));
+  const mine = !!me().watch; d.append(btn(mine ? (S.settings.race ? "Yarışa katıl" : "Oyuna katıl") : "Sadece izle", "raceWatch", { on: mine ? "" : "1" }));
   sec.append(d); box.append(sec);
   $("lobbyIdle").replaceChildren(...(out.length ? ["İzleyenler:", ...out.map(p => el("b", p.connected ? "" : "away", p.name))] : []));
-  const n = inn.filter(p => p.connected).length, ready = n >= 3;
-  $("lobbyHint").textContent = !ready ? `Yarış için en az 3 kişi gerekiyor, ${3 - n} kişi daha çağır.` : isHost() ? "Herkes hazır, başlatabilirsin." : "Oda sahibinin başlatması bekleniyor.";
-  $("startBtn").hidden = !isHost(); $("startBtn").disabled = !ready || S.poolSize < 25; $("startBtn").textContent = "Yarışı başlat";
+  const harf = S.settings.letters, min = harf ? 2 : 3, n = inn.filter(p => p.connected).length, ready = n >= min;
+  $("lobbyHint").textContent = !ready ? `${harf ? "Harf" : "Yarış"} için en az ${min} kişi gerekiyor, ${min - n} kişi daha çağır.` : isHost() ? "Herkes hazır, başlatabilirsin." : "Oda sahibinin başlatması bekleniyor.";
+  $("startBtn").hidden = !isHost(); $("startBtn").disabled = !ready || (harf ? S.settings.letterKind === "karisik" && S.solo < 30 : S.poolSize < 25); $("startBtn").textContent = harf ? "Oyunu başlat" : "Yarışı başlat";
   $("shuffleBtn").hidden = true;
   $("lobbyScore").hidden = !S.wins?.length; $("lobbyScore").firstChild.textContent = scoreText(); $("lobbyScore").lastElementChild.hidden = !isHost();
 }

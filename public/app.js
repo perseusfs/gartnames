@@ -132,6 +132,7 @@ function flip(i, s) {
 }
 function announce(was) {
   if (!was || S.phase === "lobby") return;
+  if (S.letters) return announceLetters(was);
   if (S.race) return announceRace(was);
   const m = me(), my = m.team === S.turn;
   if (S.phase === "over") { if (was.phase !== "over" && was.phase !== "lobby") { banner(S.winner, `${TEAM[S.winner]} takım kazandı`); Fx.play("win", 150); } return; }
@@ -151,7 +152,7 @@ function goHome() {
   back.code = null; showReturn();
   if (history.state?.room) { back.quiet = true; history.back(); }
   document.body.dataset.table = "none"; document.title = "Uydur";
-  $("lobby").hidden = $("game").hidden = $("perkCard").hidden = true; $("welcome").hidden = false;
+  $("lobby").hidden = $("game").hidden = $("letters").hidden = $("perkCard").hidden = true; $("welcome").hidden = false;
 }
 
 /* ---- giriş ---- */
@@ -232,12 +233,16 @@ const me = () => S.players.find(p => p.id === S.me) || {};
 const words = () => S.settings.clue === "word";
 const isHeld = p => p.connected || (p.hold || 0) > Date.now() - S.at; // koltuğu dolu sayılır
 const isHost = () => S.hostId === S.me;
+const alone = () => S.settings.race || S.settings.letters; // takımsız modlar
 function render() {
   const lobby = S.phase === "lobby";
   $("welcome").hidden = true; $("lobby").hidden = !lobby; $("game").hidden = lobby;
   document.body.dataset.table = lobby ? "none" : S.phase === "over" ? S.winner : S.turn;
   if (aim && (lobby || aim.key !== aimKey())) aim = null;
-  if (lobby) { document.title = "Uydur lobi"; shown = null; renderLobby(); } else renderGame();
+  const harf = !!S.letters && !lobby; $("letters").hidden = !harf; if (harf) $("game").hidden = true;
+  const slot = harf ? $("ltSlot") : null; if (slot && !slot.children.length) slot.append(document.querySelector(".clock"), $("menu")); // süre ve menü açık ekrana taşınır
+  if (!harf && $("ltSlot").children.length) { $("teamBlue").before(document.querySelector(".clock")); $("teamBlue").after($("menu")); }
+  if (lobby) { document.title = "Uydur lobi"; shown = null; renderLobby(); } else if (harf) { renderMenu(); renderLetters(); } else renderGame();
   // Ekran değişince ya da çizim sırası gelince sayfanın başına dön (telefonda kaydırılmış olabilir)
   if (lobby !== prev.lobby || (isDrawer() && S.clue?.id !== prev.clue)) scrollTo(0, 0);
   prev = { lobby, clue: S.clue?.id };
@@ -247,9 +252,10 @@ function render() {
 const timeLabel = n => (n ? (n % 60 ? `${n} saniye` : `${n / 60} dakika`) : "Sınırsız");
 for (const n of [60, 90, 120, 180, 0]) $("guessTime").append(new Option(timeLabel(n), n));
 $("guessTime").onchange = e => ask("settings", { guessTime: +e.target.value });
-document.querySelectorAll("[data-set]").forEach(g => { g.onchange = e => ask("settings", { [g.dataset.set]: g.dataset.set === "ink" ? e.target.value : ["elim", "tabuSab"].includes(g.dataset.set) ? e.target.value === "1" : +e.target.value }); });
+document.querySelectorAll("[data-set]").forEach(g => { g.onchange = e => ask("settings", { [g.dataset.set]: g.dataset.set === "ink" ? e.target.value : ["elim", "tabuSab", "letterSab"].includes(g.dataset.set) ? e.target.value === "1" : +e.target.value }); });
 $("clueSeg").onchange = e => ask("settings", { clue: e.target.value });
-$("tiers").onchange = e => ask("settings", ["race", "tabu"].includes(e.target.value) ? { [e.target.value]: true } : { race: false, tabu: false, sabotage: e.target.value !== "plain", chaos: e.target.value === "chaos" });
+$("letterSeg").onchange = e => ask("settings", { letterKind: e.target.value });
+$("tiers").onchange = e => ask("settings", ["race", "tabu", "letters"].includes(e.target.value) ? { [e.target.value]: true } : { race: false, tabu: false, letters: false, sabotage: e.target.value !== "plain", chaos: e.target.value === "chaos" });
 const pickRadio = (name, value) => document.querySelectorAll(`#settings input[name=${name}]`).forEach(x => { x.checked = x.value === String(value); });
 const roleLine = d => { const li = el("li"); li.append(icon(d.icon, 26)); const t = el("span"); t.append(el("b", "", d.name), el("span", "", d.text)); li.append(t); return li; };
 $("roleList").append(...Object.values(Roles).map(roleLine));
@@ -283,7 +289,7 @@ function person(p, team) {
   if (p.id === S.hostId) li.append(el("small", "tag", "oda sahibi"));
   if (!p.connected) li.append(el("small", "", "bağlantı yok"));
   else if (p.id === S.me) li.append(el("small", "tag you", "sen"));
-  if (isHost() && !(S.settings.race && p.id === S.me)) li.append(manage(p));
+  if (isHost() && !(alone() && p.id === S.me)) li.append(manage(p));
   return li;
 }
 /* Oda sahibi: rol ver ya da çıkar */
@@ -296,7 +302,7 @@ function manage(p) {
 function openManage(id) {
   const p = S.players.find(x => x.id === id), d = $("manage"); if (!p) return;
   d.querySelector("h2").textContent = p.name;
-  if (S.settings.race) { d.querySelector("div").replaceChildren(btn("Odadan çıkar", "kick", { id }, "out")); if (!d.open) d.showModal(); return; }
+  if (alone()) { d.querySelector("div").replaceChildren(btn("Odadan çıkar", "kick", { id }, "out")); if (!d.open) d.showModal(); return; }
   const give = (team, role, text) => {
     const b = btn(text, "assign", { id, role, ...(team ? { team } : {}) }, team || "none");
     b.disabled = (p.team || "") === (team || "") && (!team || p.role === role); return b;
@@ -309,9 +315,9 @@ function openManage(id) {
 function renderLobby() {
   $("lobbyCode").textContent = hideOn() ? "••••" : S.code;
   const m = me(), box = $("lobbyTeams"); box.replaceChildren();
-  const race = S.settings.race; $("lobby").dataset.mode = race ? "race" : S.settings.tabu ? "tabu" : "team"; $("tabuNote").hidden = !S.settings.tabu; $("lobby").classList.toggle("race", race); $("lobby").classList.toggle("wordy", words()); $("raceNote").hidden = !race; $("elimNote").hidden = !S.settings.elim;
+  const race = S.settings.race; const harf = S.settings.letters; $("lobby").dataset.mode = race ? "race" : S.settings.tabu ? "tabu" : harf ? "letters" : "team"; $("lobby").dataset.kind = S.settings.letterKind; $("letterNote").hidden = !harf; $("clueSeg").hidden = harf; $("letterSeg").hidden = !harf; $("tabuNote").hidden = !S.settings.tabu; $("lobby").classList.toggle("race", alone()); $("lobby").classList.toggle("wordy", words()); $("raceNote").hidden = !race; $("elimNote").hidden = !S.settings.elim;
   renderSettings();
-  if (race) return renderRaceLobby(box);
+  if (alone()) return renderRaceLobby(box);
   if (S.settings.tabu) return renderTabuLobby(box);
   for (const t of ["red", "blue"]) {
     const sec = el("section", "lobby-team " + t);
@@ -342,14 +348,14 @@ function renderSettings() {
   $("rotate").value = S.settings.rotate ? "1" : "0";
   $("bonus").value = S.settings.bonus; $("level").value = S.settings.level;
   const set = S.settings;
-  pickRadio("clue", set.clue); pickRadio("tier", set.race ? "race" : set.tabu ? "tabu" : set.chaos ? "chaos" : set.sabotage ? "sab" : "plain");
-  for (const k of ["drawTime", "ink", "series", "goal", "raceTime", "tabuGoal", "tabuTime"]) pickRadio(k, set[k]); pickRadio("elim", set.elim ? 1 : 0); pickRadio("tabuSab", set.tabuSab ? 1 : 0);
-  $("inkRow").hidden = set.clue === "word"; $("chaosNote").hidden = !set.chaos || set.race || set.tabu;
+  pickRadio("clue", set.clue); pickRadio("tier", set.race ? "race" : set.tabu ? "tabu" : set.letters ? "letters" : set.chaos ? "chaos" : set.sabotage ? "sab" : "plain");
+  for (const k of ["drawTime", "ink", "series", "goal", "raceTime", "tabuGoal", "tabuTime", "letterKind", "letterGoal", "lives", "rounds"]) pickRadio(k, set[k]); pickRadio("elim", set.elim ? 1 : 0); pickRadio("tabuSab", set.tabuSab ? 1 : 0); pickRadio("letterSab", set.letterSab ? 1 : 0);
+  $("inkRow").hidden = set.clue === "word" || set.letters; $("chaosNote").hidden = !set.chaos || set.race || set.tabu || set.letters;
   $("guessTime").value = S.settings.guessTime;
   catInputs().forEach(i => { i.checked = S.settings.categories.includes(i.value); });
   if (document.activeElement !== $("custom")) $("custom").value = S.settings.custom.join(", ");
-  const deck = set.tabu && set.clue === "word"; document.querySelectorAll(".needs-words").forEach(x => { x.hidden = deck; }); $("more").hidden = deck;
-  $("poolSize").textContent = deck ? `${S.deck} yasak kelimeli kart hazır` : S.poolSize < S.size ? `${S.poolSize} kelime seçili, en az ${S.size} gerekiyor` : `${S.poolSize} kelime seçili`;
+  const deck = (set.tabu && set.clue === "word") || (set.letters && set.letterKind !== "karisik"); document.querySelectorAll(".needs-words").forEach(x => { x.hidden = deck; }); $("more").hidden = deck;
+  $("poolSize").textContent = set.letters ? (deck ? "53 bin kelimelik sözlükle oynanır" : S.solo < 30 ? `${S.solo} uygun kelime var, en az 30 gerekiyor` : `${S.solo} tek kelimelik kelime seçili`) : deck ? `${S.deck} yasak kelimeli kart hazır` : S.poolSize < S.size ? `${S.poolSize} kelime seçili, en az ${S.size} gerekiyor` : `${S.poolSize} kelime seçili`;
 }
 
 /* ---- oyun ---- */
@@ -499,12 +505,12 @@ function renderMenu() {
     if (S.phase !== "over") b.append(btn("Sırayı geç", "skip"), btn("Oyunu bitir, lobiye dön", "lobby"));
   }
   const ul = el("ul"); S.players.filter(p => p.team).sort((a, b) => a.team.localeCompare(b.team) * -1 || (a.role === "spy" ? -1 : 1)).forEach(p => {
-    const li = person(p); li.classList.add(p.team);
-    if (!S.race) li.firstChild.append(el("small", "", ` ${p.role === "spy" ? "şef" : "ajan"}${p.perk ? ", " + Roles[p.perk].name : ""}`)); ul.append(li);
+    const li = person(p); if (!alone()) li.classList.add(p.team);
+    if (!alone()) li.firstChild.append(el("small", "", ` ${p.role === "spy" ? "şef" : "ajan"}${p.perk ? ", " + Roles[p.perk].name : ""}`)); ul.append(li);
   });
   S.players.filter(p => !p.team).forEach(p => ul.append(person(p)));
   b.append(ul);
-  if (me().team && S.phase !== "over" && !S.race) b.append(btn("İzleyici ol", "watch"));
+  if (me().team && S.phase !== "over" && !alone()) b.append(btn("İzleyici ol", "watch"));
   b.append(btn("Odadan çık", "leave"));
 }
 
@@ -732,5 +738,5 @@ setInterval(() => {
   const s = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
   t.textContent = text(s);
   t.classList.toggle("low", s <= 15);
-  if (s !== tickAt) { tickAt = s; if (s > 0 && s <= 5 && me().team === S.turn && S.phase !== "over") Fx.play("tick"); }
+  if (s !== tickAt) { tickAt = s; if (s > 0 && s <= 5 && (S.letters ? S.phase === "letters" || S.phase === "ready" : me().team === S.turn) && S.phase !== "over") Fx.play("tick"); }
 }, 200);

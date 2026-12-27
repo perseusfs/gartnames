@@ -1,6 +1,6 @@
 # Uydur
 
-Çizerek ya da yazarak verilen ipuçları, beş mod, bol sabotaj. Node.js, Express ve Socket.IO ile çalışır; veritabanı gerekmez.
+Çizerek ya da yazarak verilen ipuçları, altı mod, bol sabotaj. Node.js, Express ve Socket.IO ile çalışır; veritabanı gerekmez.
 
 ## Bilgisayarında çalıştır
 
@@ -41,6 +41,7 @@ Her mod hem **çizimli** hem **kelimeli** oynanır. Oda sahibi lobide seçer.
 | Kaos | 36 (13 / 12 / 10 / 1) | Sabotajlının hepsi, bomba, can yeleği, takas, riskli tahmin, roller |
 | Yarış | 25 (7 renkli / 1 siyah / 17 boş) | Takım yok, tek şef, 3 kişiden başlar. Gizli seçim ve kilit, X puana ilk ulaşan kazanır |
 | Tabu | Kart yok | Kelimeli: şefler sırayla sesli anlatır, rakip yasakları yakalar. Çizimli: iki şef aynı kelimeyi aynı anda çizer, ilk bilen takım alır |
+| Harf | Kart yok | Takım yok, 2 kişiden başlar. Karışık, Bomba ya da Aynı Harfler |
 
 ## Kurallar
 
@@ -91,6 +92,10 @@ Giriş ekranı, lobi ve menüden oda kodu gizlenebilir. Kod başlıkta ve adres 
 
 Zorluk `data/zorluk/zor.txt` dosyasından gelir: oradaki kelimeler Kolay destede çıkmaz, Zor destede yalnızca onlar çıkar. Listeyi kendine göre düzenleyebilirsin.
 
+## Harf modunun sözlüğü
+
+`data/sozluk/sozluk.txt` kabul edilen kelimelerdir. "Bu kelime var ama kabul etmiyor" derseniz sonuna ekleyin: küçük harf, satır başına bir kelime. Kaynaklar `data/sozluk/KAYNAK.txt` içinde.
+
 ## Dosyalar
 
 | Dosya | Görevi |
@@ -103,6 +108,8 @@ Zorluk `data/zorluk/zor.txt` dosyasından gelir: oradaki kelimeler Kolay destede
 | `public/sabotage-ui.js` | Sabotaj paneli ve efektler |
 | `public/roles.js` | Kaos rolleri |
 | `tabu.js`, `public/tabu-ui.js` | Tabu modunun kuralları ve ekranları |
+| `letters.js`, `public/letters-ui.js` | Harf modunun kuralları ve ekranları |
+| `public/letters-data.js` | Harf modunun puanları ve sabotajları |
 | `race.js`, `public/race-ui.js` | Yarış modunun kuralları ve ekranları |
 | `public/icons.js` | Çizgi simgeler |
 | `public/results.js` | İstatistik, seri ve kupa |

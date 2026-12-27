@@ -70,13 +70,13 @@ function broadcast(room) {
 }
 function schedule(room) {
   clearTimeout(room.timer);
-  if (room.deadline) room.timer = setTimeout(() => { if (room.timeout()) { room.touched = true; broadcast(room); } else schedule(room); }, Math.max(20, room.deadline - Date.now() + 20));
+  if (room.deadline && !(room.letters && room.paused)) room.timer = setTimeout(() => { if (room.timeout()) { room.touched = true; broadcast(room); } else schedule(room); }, Math.max(20, room.nextAt - Date.now() + 20));
 }
 
 /* Kopan oyuncu: bir süre beklenir, sonra yetkisi ve lobideki yeri bırakılır. */
 function absent(r, p) {
   p.connected = false; p.socketId = null; p.goneAt = Date.now(); r.marks.delete(p.id);
-  setTimeout(() => { if (!p.connected && rooms.get(r.code) === r && r.phase === "guessing") { r.nudge(); if (r.phase !== "guessing") broadcast(r); } }, 5100).unref(); // Yarış: kopan beklenmesin
+  setTimeout(() => { if (!p.connected && rooms.get(r.code) === r && ["guessing", "letters"].includes(r.phase)) { const was = r.phase, moved = r.nudge(); if (moved || r.phase !== was) broadcast(r); } }, 5100).unref(); // Yarış ve Bomba: kopan beklenmesin
   setTimeout(() => { if (!p.connected && r.hostId === p.id && rooms.get(r.code) === r) { r.passHost(); broadcast(r); } }, HOST_GRACE).unref();
   clearTimeout(p.goneTimer);
   p.goneTimer = setTimeout(() => {
@@ -262,6 +262,10 @@ io.on("connection", socket => {
   on("ready", inRoom(() => room.ready(player.id)));
   on("tell", inRoom(({ how, n }) => room.tell(player.id, how, n)));
   on("untell", inRoom(() => room.undoTell(player.id)));
+  on("word", inRoom(({ text }) => room.word(player.id, text)));
+  on("hit", inRoom(({ type, who }) => room.hit(player.id, type, who)));
+  /* Bomba: yazılanı herkes canlı görür */
+  on("typing", inRoom(({ text }) => { if (room.lt?.turn === player.id && room.phase === "letters") socket.to(room.code).emit("typing", { id: player.id, text: String(typeof text === "string" ? text : "").slice(0, 24) }); }), true);
   on("guess", inRoom(({ text }) => room.guess(player.id, text)));
   on("target", inRoom(({ card }) => room.aimTarget(player.id, card)));
   on("lock", inRoom(({ clue }) => room.lock(player.id, clue)));

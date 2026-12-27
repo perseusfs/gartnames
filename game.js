@@ -33,6 +33,9 @@ function shuffle(a) {
 
 const Race = require("./race.js")({ need, shuffle });
 const Tabu = require("./tabu.js")({ need, shuffle });
+const Harf = require("./public/letters-data.js");
+const Letters = require("./letters.js")({ need, shuffle });
+const SOLO = { letters: false, letterKind: "karisik", letterGoal: 20, lives: 3, rounds: 3, letterSab: true };
 
 class Room {
   constructor(code, categories, now = Date.now) {
@@ -41,9 +44,9 @@ class Room {
     this.now = now;
     this.players = new Map();
     this.hostId = null;
-    this.settings = { drawTime: 90, guessTime: 120, bonus: 15, level: "mixed", clue: "draw", sabotage: true, chaos: false, ink: "normal", race: false, goal: 20, raceTime: 60, elim: true, tabu: false, tabuGoal: 15, tabuTime: 60, tabuSab: true, series: 1, rotate: true, categories: categories.map(c => c.id), custom: [] };
+    this.settings = { drawTime: 90, guessTime: 120, bonus: 15, level: "mixed", clue: "draw", sabotage: true, chaos: false, ink: "normal", race: false, goal: 20, raceTime: 60, elim: true, tabu: false, tabuGoal: 15, tabuTime: 60, tabuSab: true, ...SOLO, series: 1, rotate: true, categories: categories.map(c => c.id), custom: [] };
     this.phase = "lobby"; // lobby | drawing | guessing | reveal (yalnız Yarış) | over
-    this.rc = null; this.tb = null; this.wins = {}; // Yarış: tur bilgisi ve kazanılan oyunlar
+    this.rc = null; this.tb = null; this.lt = null; this.wins = {}; // Yarış: tur bilgisi ve kazanılan oyunlar
     this.used = new Set();
     this.score = { red: 0, blue: 0 }; this.champion = null; // seriyi alan takım
     this.total = new Map(); // seri boyunca istatistikler
@@ -67,7 +70,9 @@ class Room {
   startPurse() { const n = this.chaos ? Sabotage.CHAOS_START : Sabotage.START; return { red: n, blue: n }; }
   get race() { return !!this.settings.race; }
   get tabu() { return !!this.settings.tabu; }
-  get chaos() { return !!this.settings.chaos && !this.race && !this.tabu; }
+  get letters() { return !!this.settings.letters; }
+  get nextAt() { return this.deadline; } // sunucunun bir sonraki uyanışı
+  get chaos() { return !!this.settings.chaos && !this.race && !this.tabu && !this.letters; }
   get size() { return this.chaos ? 36 : 25; }
   /* Herkesin ekranında kısa süre beliren haber */
   say(icon, text, kind = "") { this.notice = { id: ++this.noteSeq, icon, text, kind }; }
@@ -101,7 +106,7 @@ class Room {
   spy(team) { return [...this.players.values()].find(p => p.team === team && p.role === "spy"); }
   agents(team) { return [...this.players.values()].filter(p => p.team === team && p.role === "agent"); }
   get words() { return this.settings.clue === "word"; } // ipucu çizilmez, tek kelime yazılır
-  get playing() { return ["drawing", "guessing", "reveal", "ready", "telling"].includes(this.phase); }
+  get playing() { return ["drawing", "guessing", "reveal", "ready", "telling", "letters"].includes(this.phase); }
 
   /* Oda sahibi başkasına rol verir. Saklanan şef koltuğunu da başkasına verebilir; lobide şefler yer değiştirir. */
   assign(hostId, id, team, role) {
@@ -151,9 +156,14 @@ class Room {
     if (typeof s.sabotage === "boolean") n.sabotage = s.sabotage;
     if (typeof s.chaos === "boolean") n.chaos = s.chaos;
     if (n.chaos) n.sabotage = true;
-    if (typeof s.race === "boolean") n.race = s.race;
-    if (typeof s.tabu === "boolean") n.tabu = s.tabu;
-    if (n.race && n.tabu) n[s.race === true ? "tabu" : "race"] = false;
+    const modes = ["race", "tabu", "letters"]; // aynı anda yalnızca biri
+    for (const m of modes) if (typeof s[m] === "boolean") n[m] = s[m];
+    if (modes.filter(m => n[m]).length > 1) { const on = modes.find(m => s[m] === true) || modes.find(m => n[m]); for (const m of modes) n[m] = m === on; }
+    if (typeof s.letterKind === "string" && Object.hasOwn(Harf.KINDS, s.letterKind)) n.letterKind = s.letterKind;
+    if (Harf.GOALS.includes(s.letterGoal)) n.letterGoal = s.letterGoal;
+    if (Harf.LIVES.includes(s.lives)) n.lives = s.lives;
+    if (Harf.ROUNDS.includes(s.rounds)) n.rounds = s.rounds;
+    if (typeof s.letterSab === "boolean") n.letterSab = s.letterSab;
     if (Tabu.GOALS.includes(s.tabuGoal)) n.tabuGoal = s.tabuGoal;
     if (Tabu.TIMES.includes(s.tabuTime)) n.tabuTime = s.tabuTime;
     if (typeof s.tabuSab === "boolean") n.tabuSab = s.tabuSab;
@@ -163,7 +173,7 @@ class Room {
     if (typeof s.ink === "string" && Object.hasOwn(Ops.INK, s.ink)) n.ink = s.ink;
     if (Array.isArray(s.categories)) n.categories = this.categories.map(c => c.id).filter(c => s.categories.includes(c));
     if (typeof s.custom === "string") n.custom = parseCustom(s.custom);
-    if ((n.race !== this.settings.race || n.tabu !== this.settings.tabu) && this.phase === "over") this.toLobby(id); // eski sonuç ekranı kapansın
+    if ((modes.some(m => n[m] !== this.settings[m]) || n.letterKind !== this.settings.letterKind) && this.phase === "over") this.toLobby(id); // eski sonuç ekranı kapansın
     this.settings = n;
   }
   pool() {
@@ -744,7 +754,7 @@ class Room {
   }
   load(d) {
     for (const k of ["rev", "hostId", "settings", "phase", "score", "clueSeq", "cards", "turn", "starting", "winner", "reason", "last", "objection"]) this[k] = d[k];
-    this.settings = { clue: "draw", sabotage: true, chaos: false, ink: "normal", race: false, goal: 20, raceTime: 60, elim: true, tabu: false, tabuGoal: 15, tabuTime: 60, tabuSab: true, series: 1, rotate: true, ...d.settings };
+    this.settings = { clue: "draw", sabotage: true, chaos: false, ink: "normal", race: false, goal: 20, raceTime: 60, elim: true, tabu: false, tabuGoal: 15, tabuTime: 60, tabuSab: true, ...SOLO, series: 1, rotate: true, ...d.settings };
     for (const k of ["bombs", "vests", "swaps", "skips"]) if (d[k]) this[k] = d[k];
     this.seed = d.seed || this.seed; this.noteSeq = d.noteSeq || 0;
     this.champion = d.champion || null; this.games = d.games || 0; this.lastStart = d.lastStart || null;
@@ -776,5 +786,6 @@ const validNumber = n => Number.isInteger(n) && n >= UNLIMITED && n <= 9;
 
 Race.install(Room.prototype);
 Tabu.install(Room.prototype);
+Letters.install(Room.prototype);
 
 module.exports = { Room, Rule };

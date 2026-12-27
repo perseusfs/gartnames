@@ -1,0 +1,8 @@
+Harf modunun sözlüğü.
+sozluk.txt: kabul edilen 53.490 kelime. yaygin.txt: sorularda ve örneklerde kullanılan bilinen kelimeler.
+Satır ekleyip silerek düzenleyebilirsin: küçük harf, şapkasız, satır başına bir kelime.
+
+Kaynaklar:
+- Zemberek NLP sözlüğü, Apache License 2.0 (github.com/ahmetaa/zemberek-nlp)
+- Vikisözlük kelime listesi, CC BY-SA (tr.wiktionary.org, github.com/mertemin/turkish-word-list)
+- Bu oyunun kendi kelime havuzu (data/*.txt)
