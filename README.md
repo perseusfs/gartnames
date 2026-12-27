@@ -1,6 +1,6 @@
-# Gartnames
+# Uydur
 
-İki takım, 25 kelime, çizilerek verilen ipuçları. Node.js, Express ve Socket.IO ile çalışır; veritabanı gerekmez.
+Çizerek ya da yazarak verilen ipuçları, beş mod, bol sabotaj. Node.js, Express ve Socket.IO ile çalışır; veritabanı gerekmez.
 
 ## Bilgisayarında çalıştır
 
@@ -20,7 +20,7 @@ Tek başına denemek için dört sekme aç: her sekme ayrı bir oyuncudur.
 2. Render'da **New > Blueprint** seç, repoyu bağla ve onayla. Ayarlar `render.yaml` dosyasından okunur.
 3. Verilen `https://....onrender.com` adresini aç.
 
-`render.yaml` içindeki servis adı `gartnames`; adres genellikle `gartnames.onrender.com` olur, ad alınmışsa Render sonuna ek koyar.
+`render.yaml` içindeki servis adı `uydur`; adres `uydur.onrender.com` olur, ad alınmışsa Render sonuna ek koyar. Render adresi servis kurulurken belirler, sonradan ad değiştirmek adresi değiştirmez.
 
 Static Site olarak yükleme; oyun sunucu ister.
 
@@ -90,10 +90,6 @@ Giriş ekranı, lobi ve menüden oda kodu gizlenebilir. Kod başlıkta ve adres 
 `data/` içindeki her `.txt` bir kategoridir, her satır bir kelime. Yeni dosya eklersen lobide kendiliğinden görünür; görünen adını `words.js` içindeki `LABELS` listesine yazabilirsin.
 
 Zorluk `data/zorluk/zor.txt` dosyasından gelir: oradaki kelimeler Kolay destede çıkmaz, Zor destede yalnızca onlar çıkar. Listeyi kendine göre düzenleyebilirsin.
-
-## Açılış resmi
-
-`public/img/acilis.png` (ya da jpg, webp) koyarsan açılışta örnek çizim yerine o görünür. HTML değiştirmek gerekmez.
 
 ## Dosyalar
 

@@ -1,7 +1,7 @@
 {
-  "name": "Gartnames",
-  "short_name": "Gartnames",
-  "description": "İki takım, çizilerek verilen ipuçları, bol sabotaj. Tarayıcıda oynanır, üyelik gerekmez.",
+  "name": "Uydur",
+  "short_name": "Uydur",
+  "description": "Çizerek ya da yazarak ipucu ver, takımın bulsun, rakip bozsun.",
   "lang": "tr",
   "start_url": "/",
   "display": "standalone",

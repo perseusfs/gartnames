@@ -150,7 +150,7 @@ function goHome() {
   document.querySelectorAll("dialog[open]").forEach(d => d.close());
   back.code = null; showReturn();
   if (history.state?.room) { back.quiet = true; history.back(); }
-  document.body.dataset.table = "none"; document.title = "Gartnames";
+  document.body.dataset.table = "none"; document.title = "Uydur";
   $("lobby").hidden = $("game").hidden = $("perkCard").hidden = true; $("welcome").hidden = false;
 }
 
@@ -165,10 +165,17 @@ function setHide(on) {
   store(disk, "hideCode", on ? "1" : null);
   document.body.classList.toggle("hidecode", on); $("hideCode").checked = on;
   $("hideBtn").textContent = on ? "Kodu göster" : "Kodu gizle";
-  showUrl(); showReturn(); if (S) { if (S.phase === "lobby") renderLobby(); else renderMenu(); }
+  showUrl(); showReturn(); showCode(); if (S) { if (S.phase === "lobby") renderLobby(); else renderMenu(); }
 }
 $("hideCode").onchange = e => setHide(e.target.checked);
 $("name").value = store(disk, "name") || "";
+/* Kod tek alana yazılır, dört kutuda görünür: yapıştırmak ve silmek bildiğin gibi çalışır */
+function showCode() {
+  const v = $("code").value.toUpperCase(), on = document.activeElement === $("code");
+  document.querySelectorAll(".code-field span").forEach((b, i) => { b.textContent = v[i] ? (hideOn() ? "•" : v[i]) : ""; b.classList.toggle("at", on && i === Math.min(v.length, 3)); });
+}
+$("code").oninput = () => { const v = $("code").value.replace(/[^a-z]/gi, ""); if (v !== $("code").value) $("code").value = v; showCode(); };
+$("code").onfocus = $("code").onblur = showCode;
 $("code").value = invite; setHide(hideOn());
 if (invite) document.body.classList.add("invited");
 async function submitEntry(create) {
@@ -230,7 +237,7 @@ function render() {
   $("welcome").hidden = true; $("lobby").hidden = !lobby; $("game").hidden = lobby;
   document.body.dataset.table = lobby ? "none" : S.phase === "over" ? S.winner : S.turn;
   if (aim && (lobby || aim.key !== aimKey())) aim = null;
-  if (lobby) { document.title = "Gartnames lobi"; shown = null; renderLobby(); } else renderGame();
+  if (lobby) { document.title = "Uydur lobi"; shown = null; renderLobby(); } else renderGame();
   // Ekran değişince ya da çizim sırası gelince sayfanın başına dön (telefonda kaydırılmış olabilir)
   if (lobby !== prev.lobby || (isDrawer() && S.clue?.id !== prev.clue)) scrollTo(0, 0);
   prev = { lobby, clue: S.clue?.id };
@@ -389,7 +396,7 @@ function renderGame() {
     : S.last || (drawing ? (words() ? (m.perk === "sair" && m.perkState !== "used" ? "Şairsin, bir kez iki kelime yazabilirsin." : "Tahtadaki kelimeler yasak.") : "Harf ve rakam çizmek yasak.") : "");
   if (S.race) raceStatus(drawing, guessing);
   if (S.tabu && !over) tabuStatus();
-  document.title = drawing || guessing ? "● Sıra sende" : "Gartnames";
+  document.title = drawing || guessing ? "● Sıra sende" : "Uydur";
 
   cards.forEach((b, i) => { b.parentElement.hidden = i >= S.cards.length; });
   S.cards.forEach((c, i) => {
@@ -585,7 +592,7 @@ async function saveAlbum() {
   const font = (w, s) => { g.font = `${w} ${s}px "Barlow Condensed", sans-serif`; };
   g.fillStyle = "#12382f"; g.fillRect(0, 0, c.width, c.height);
   g.fillStyle = "#fff"; font(700, 60); g.fillText(S.race ? `${S.race.winner?.name || ""} kazandı` : `${TEAM[S.winner]} takım kazandı`, gap, 72);
-  font(500, 32); g.fillText(`Gartnames. ${scoreText()}`, gap, 118);
+  font(500, 32); g.fillText(`Uydur. ${scoreText()}`, gap, 118);
   list.forEach((q, i) => {
     const x = gap + i % cols * (W + gap), y = top + Math.floor(i / cols) * (H + cap + gap);
     g.fillStyle = col(S.race ? "lift" : q.team); g.fillRect(x, y, W, H + cap);
@@ -605,7 +612,7 @@ async function saveAlbum() {
       g.fillStyle = "#1b1b2f"; g.fillText(w.word, tx + 17, ty); tx += tw + 8;
     }
   });
-  saveImage(c, "gartnames");
+  saveImage(c, "uydur");
 }
 
 /* ---- çizim araçları ---- */
@@ -727,25 +734,3 @@ setInterval(() => {
   t.classList.toggle("low", s <= 15);
   if (s !== tickAt) { tickAt = s; if (s > 0 && s <= 5 && me().team === S.turn && S.phase !== "over") Fx.play("tick"); }
 }, 200);
-
-/* ---- giriş ekranındaki örnek: bir çizim, iki kart ---- */
-(function demo() {
-  const p = new Painter($("demo")), strokes = [];
-  const line = (c, s, f, n) => { const pts = []; for (let i = 0; i <= n; i++) { const [x, y] = f(i / n); pts.push(Math.round(x), Math.round(y)); } strokes.push({ k: "s", c, s, p: pts }); };
-  const wob = t => 3 * Math.sin(t * 17);
-  line(4, 1, t => [400 + (92 + wob(t)) * Math.cos(t * 6.4 - 1.5), 190 + (92 + wob(t)) * Math.sin(t * 6.4 - 1.5)], 50);
-  strokes.push({ k: "f", c: 5, p: [400, 190] });
-  for (let i = 0; i < 9; i++) { const a = Math.PI + i * Math.PI / 8, w = i % 2 * 12; line(4, 1, t => [400 + (118 + t * (42 + w)) * Math.cos(a), 190 + (118 + t * (42 + w)) * Math.sin(a) + wob(t)], 6); }
-  for (let r = 0; r < 3; r++) line(r === 1 ? 8 : 7, 2, t => [90 + r * 25 + t * 600, 335 + r * 48 + 15 * Math.sin(t * 25 + r)], 70);
-  const done = () => document.querySelector(".demo").classList.add("solved");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { p.replay(strokes); return done(); }
-  let i = 0, n = 0;
-  (function step() {
-    if ($("welcome").hidden) return;
-    const o = strokes[i];
-    if (!o) return done();
-    if (o.k === "f") { p.op(o); i++; }
-    else { const to = Math.min(o.p.length, n + 4); p.op({ ...o, p: o.p.slice(0, to) }, n); n = to; if (n >= o.p.length) { i++; n = 0; } }
-    setTimeout(step, n ? 16 : 90);
-  })();
-})();

@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Gartnames</title>
-  <meta name="description" content="İki takım, çizilerek verilen ipuçları, bol sabotaj. Tarayıcıda oynanır, üyelik gerekmez.">
+  <title>Uydur</title>
+  <meta name="description" content="Çizerek ya da yazarak ipucu ver, takımın bulsun, rakip bozsun. Beş mod, tarayıcıda oynanır, üyelik gerekmez.">
   <meta name="build" content="%BUILD%">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Gartnames">
-  <meta property="og:title" content="Gartnames: çiz, takımın bulsun">
-  <meta property="og:description" content="İki takım, çizilerek verilen ipuçları, bol sabotaj. Tarayıcıda oynanır, üyelik gerekmez.">
+  <meta property="og:site_name" content="Uydur">
+  <meta property="og:title" content="Uydur: ipucu bul, kartlara uydur">
+  <meta property="og:description" content="Çizerek ya da yazarak ipucu ver, takımın bulsun, rakip bozsun. Beş mod, tarayıcıda oynanır, üyelik gerekmez.">
   <meta property="og:image" content="%ORIGIN%/img/onizleme.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -18,35 +18,33 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/img/simge-180.png">
   <meta name="theme-color" content="#12382f">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2312382f'/><rect x='22' y='14' width='56' height='72' rx='9' fill='%23f1f3ee'/><path d='M33 62c6-28 14-28 17-10s8 9 18-17' fill='none' stroke='%23b5322f' stroke-width='9' stroke-linecap='round'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2312382f'/><g transform='rotate(-6 50 50)'><path d='M22 14L36 12L50 15L64 12L78 14V87L64 85L50 88L36 85L22 87Z' fill='%23f4dfa6'/><path d='M37 30V56a13 13 0 0 0 26 0V30' fill='none' stroke='%2317211d' stroke-width='11'/></g></svg>">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body data-table="none">
   <main id="welcome" class="welcome">
-    <div class="demo" aria-hidden="true">
-      <canvas id="demo" width="1600" height="1000"></canvas>
-      <div class="demo-cards"><span data-c="blue">deniz</span><span>çekiç</span><span data-c="blue">güneş</span></div>
-    </div>
+    <h1 class="mark" aria-label="Uydur"><span aria-hidden="true"><i class="b">U</i><i>Y</i><i class="r">D</i><i class="torn"><svg viewBox="0 0 100 125" preserveAspectRatio="none"><path d="M0 2.500L12 0L25 3.100L40 .6L55 3.800L70 0L86 2.800L100 .5L100 124.500L86 122.200L70 125L55 121.200L40 124.400L25 121.900L12 125L0 122.500Z"/></svg><b>U</b></i><i>R</i></span></h1>
+    <p class="lead">İpucu bul, kartlara uydur.</p>
+    <ul class="modes" aria-label="Oyun modları">
+      <li><b>Sade</b>Tek ipucu, birkaç kart</li><li><b>Sabotajlı</b>Rakibin ekranını boz</li><li><b>Kaos</b>Bomba, takas ve roller</li><li><b>Yarış</b>Takım yok, herkes tek</li><li><b>Tabu</b>Yasak kelimeyi söyleme</li>
+    </ul>
     <form id="entry" class="entry">
-      <h1>Gartnames</h1>
-      <p>Şef ipucunu çizer ya da yazar, takımı doğru kartları bulur. Rakip de boş durmaz.</p>
-      <label for="name">Adın</label>
-      <input id="name" maxlength="16" autocomplete="nickname" required>
-      <div id="joinBox">
-        <label for="code">Oda kodu</label>
-        <div class="row"><input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD"><button class="btn main" value="join">Odaya katıl</button></div>
-      </div>
+      <div class="who-field"><label for="name">Adın</label><input id="name" maxlength="16" autocomplete="nickname" required></div>
       <button class="btn main" id="returnBtn" type="button" hidden></button>
-      <button class="btn" id="createBtn" type="button">Yeni oda kur</button>
-      <label class="check"><input type="checkbox" id="hideCode"><span>Yayındayım, oda kodunu ekranda gizle</span></label>
+      <button class="btn main" id="createBtn" type="button">Yeni oda kur</button>
+      <p class="or" aria-hidden="true"><span>ya da</span></p>
+      <div id="joinBox" class="join">
+        <div class="code-field"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><input id="code" aria-label="Oda kodu, dört harf" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+        <button class="btn" value="join">Odaya katıl</button>
+      </div>
       <p id="entryError" class="error" role="alert"></p>
-      <button class="link" type="button" data-act="help">Nasıl oynanır?</button>
+      <div class="entry-foot"><label class="check"><input type="checkbox" id="hideCode"><span>Yayındayım, kodu gizle</span></label><button class="link" type="button" data-act="help">Nasıl oynanır?</button></div>
     </form>
   </main>
 
   <main id="lobby" class="lobby" hidden>
     <header class="lobby-head">
-      <h1>Gartnames</h1>
+      <h1 class="mark small" aria-label="Uydur"><span aria-hidden="true"><i class="b">U</i><i>Y</i><i class="r">D</i><i class="torn"><svg viewBox="0 0 100 125" preserveAspectRatio="none"><path d="M0 2.500L12 0L25 3.100L40 .6L55 3.800L70 0L86 2.800L100 .5L100 124.500L86 122.200L70 125L55 121.200L40 124.400L25 121.900L12 125L0 122.500Z"/></svg><b>U</b></i><i>R</i></span></h1>
       <p class="code-line">Oda <b id="lobbyCode"></b> <button type="button" class="link" id="hideBtn" data-act="hide"></button></p>
       <button class="btn quiet" data-act="help">Nasıl oynanır?</button>
       <button class="btn quiet" data-act="leave">Odadan çık</button>

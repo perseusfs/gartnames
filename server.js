@@ -42,12 +42,7 @@ app.use((_q, res, next) => {
 });
 // Bağlantı önizlemesi (WhatsApp, Discord) resmin tam adresini ister; alan adı istekten alınır
 const PUBLIC = path.join(__dirname, "public");
-const INDEX = fs.readFileSync(path.join(PUBLIC, "index.html"), "utf8").replace("%BUILD%", BUILD)
-  .replace(/<canvas id="demo"[\s\S]*?<\/div>\n/, own => {
-    // public/img/acilis.png (jpg, webp) varsa açılışta örnek çizim yerine o görünür
-    const file = ["png", "jpg", "jpeg", "webp"].map(x => `acilis.${x}`).find(f => fs.existsSync(path.join(PUBLIC, "img", f)));
-    return file ? `<canvas id="demo" width="1600" height="1000" hidden></canvas>\n      <img src="/img/${file}" alt="">\n` : own;
-  });
+const INDEX = fs.readFileSync(path.join(PUBLIC, "index.html"), "utf8").replace("%BUILD%", BUILD);
 app.get(["/", "/index.html"], (req, res) => {
   const host = /^[\w.:-]+$/.test(req.get("host") || "") ? req.get("host") : "localhost";
   res.set("Cache-Control", "no-cache").type("html").send(INDEX.replaceAll("%ORIGIN%", `${req.protocol === "https" ? "https" : "http"}://${host}`));
@@ -275,4 +270,4 @@ io.on("connection", socket => {
 });
 
 if (process.env.RENDER && !process.env.ROOM_SECRET) console.warn("ROOM_SECRET tanımlı değil: yeniden başlatmada süren odalar geri gelmez.");
-server.listen(PORT, "0.0.0.0", () => console.log(`Gartnames: http://localhost:${PORT}`));
+server.listen(PORT, "0.0.0.0", () => console.log(`Uydur: http://localhost:${PORT}`));
