@@ -128,3 +128,9 @@ test("yarış: lobiye dönünce takımlar eski yerinde, takım modu bozulmaz", (
   r.configure(id[0], { race: false }); r.start(id[0]); assert.equal(r.cards.filter(c => c.color === r.starting).length, 9); assert.equal(r.view(id[0]).race, undefined);
   assert.throws(() => r.aimTarget(id[0], 1), /Yarış/); assert.throws(() => r.lock(id[0], 1), /Yarış/);
 });
+
+test("yarış: mürekkep bitince hedef seçiliyse tahmin başlar, değilse 5 saniye kalır", () => {
+  const drain = r => { r.draw(r.rc.chef, r.clue.id, { k: "b", c: 0, s: 1, p: [0, 0] }); for (let i = 1; i <= 20 && r.phase === "drawing" && r.inkLeft > 0; i++) r.draw(r.rc.chef, r.clue.id, { k: "m", p: [i % 2 ? 500 : 0, 0] }); };
+  const a = race(4, { clue: "draw" }); a.reds().slice(0, 2).forEach(i => a.r.aimTarget(a.chef(), i)); drain(a.r); assert.equal(a.r.phase, "guessing"); assert.equal(a.r.clue.number, 2);
+  const b = race(4, { clue: "draw" }); drain(b.r); assert.equal(b.r.phase, "drawing"); assert.equal(b.r.deadline, 6000); b.reds().slice(0, 2).forEach(i => b.r.aimTarget(b.chef(), i)); b.tick(5001); b.r.timeout(); assert.equal(b.r.phase, "guessing"); assert.equal(b.r.clue.number, 2);
+});

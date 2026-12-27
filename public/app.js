@@ -361,7 +361,7 @@ function renderSettings() {
 /* ---- oyun ---- */
 const cards = Array.from({ length: 36 }, (_, i) => {
   const cell = el("div", "cell"), b = el("button", "card"); b.type = "button";
-  b.append(el("span", "word"), el("span", "who"), el("span", "cover"));
+  b.append(el("span", "word"), el("span", "who"), el("span", "cover")); b.lastChild.append(el("span"));
   b.onclick = () => (aim ? aimCard(i) : jumped() || (S.race && isSpyTurn() ? ask("target", { card: i }) : ask("mark", { card: i })));
   cell.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") runAway(i, .6); }); cell.addEventListener("pointerdown", () => runAway(i, .55), true);
   const open = el("button", "confirm", "✓"); open.type = "button"; open.dataset.act = "reveal"; open.dataset.card = i; open.title = "Kesinleştir, kartı aç";
@@ -376,11 +376,51 @@ const wide = t => {
   if (!widths.has(t)) { ruler.font = `600 100px ${getComputedStyle(document.documentElement).getPropertyValue("--tight")}`; widths.set(t, ruler.measureText(t.toLocaleUpperCase("tr")).width / 100 + .03); }
   return widths.get(t);
 };
-function fitWord(b, word) {
-  const parts = word.split(" ");
-  b.style.setProperty("--w", Math.max(...parts.map(wide)).toFixed(3)); b.style.setProperty("--row", wide(word).toFixed(3)); b.style.setProperty("--lines", parts.length > 2 ? parts.length + .5 : parts.length);
+/* Tahtadaki bütün yazılar aynı boyda: her kart için en iyi satır bölünüşü bulunur, boyu en dar kart belirler.
+   Uzun kelime herkesi küçültmesin diye kendisi yatayda en çok SQUEEZE kadar daralır. */
+const SQUEEZE = .76, LINE = .98, splits = new Map();
+function linesOf(word) {
+  const key = word; if (splits.has(key)) return splits.get(key);
+  const p = word.split(" "), out = [];
+  for (let m = 0; m < 1 << (p.length - 1); m++) {
+    const lines = [p[0]]; p.slice(1).forEach((x, i) => { if (m >> i & 1) lines.push(x); else lines[lines.length - 1] += " " + x; });
+    out.push({ m, n: lines.length, w: Math.max(...lines.map(wide)) });
+  }
+  splits.set(key, out); return out;
 }
-document.fonts?.addEventListener("loadingdone", () => { widths.clear(); S?.cards?.forEach((c, i) => fitWord(cards[i], c.word)); });
+function fitBoard() {
+  if (!S?.cards || S.phase === "lobby") return;
+  const cell = cards[0].parentElement, W0 = cell.clientWidth, H0 = cell.clientHeight; if (!W0) return;
+  const css = getComputedStyle($("board")), rem = parseFloat(getComputedStyle(document.documentElement).fontSize), px = v => parseFloat(css.getPropertyValue(v)) * rem;
+  const W = W0 - 8 - (S.cards.some(c => c.color && !c.revealed) ? W0 * .1 : 0), H = H0 - 3 - px($("board").querySelector(".confirm:not([hidden])") ? "--tick-h" : "--who");
+  const size = (o, q) => Math.min(H / (o.n * LINE), W / (o.w * q));
+  const pick = S.cards.map(c => linesOf(c.word).reduce((a, o) => size(o, SQUEEZE) > size(a, SQUEEZE) + .01 ? o : a));
+  // En çok üç dört kart daralsın: gerisi olduğu gibi sığmalı
+  const free = S.cards.map(c => Math.max(...linesOf(c.word).map(o => size(o, 1)))).sort((a, b) => a - b);
+  const fs = Math.min(W * .32, free[Math.floor(free.length / 8)], ...pick.map(o => size(o, SQUEEZE)));
+  $("board").style.setProperty("--fs", fs.toFixed(2) + "px");
+  S.cards.forEach((c, i) => {
+    // Aynı boya sığan bölünüşlerden en az daraltanı, eşitse en az satırlısı
+    const ok = linesOf(c.word).filter(o => o.n * LINE * fs <= H + .5), o = (ok.length ? ok : [pick[i]]).reduce((a, x) => { const d = Math.max(1, x.w * fs / W) - Math.max(1, a.w * fs / W); return d < -.01 || (Math.abs(d) <= .01 && x.n < a.n) ? x : a; });
+    const b = cards[i]; b.dataset.br = o.m; b.style.setProperty("--sx", Math.min(1, W / (o.w * fs)).toFixed(3));
+    writeWord(b.firstChild, c.word, o.m); b.lastChild.firstChild.textContent = broken(c.word, o.m);
+  });
+}
+const broken = (word, m) => word.split(" ").reduce((a, x, i) => a + (m >> (i - 1) & 1 ? "\n" : " ") + x);
+document.fonts?.addEventListener("loadingdone", () => { widths.clear(); splits.clear(); fitBoard(); });
+new ResizeObserver(() => fitBoard()).observe($("board"));
+/* Bilgisayarda kâğıt, yanındaki panellerden kalan yerin tamamını alır. Yer dardaysa önce geçmiş gizlenir, sonra paneller sıkışır. */
+const roomy = matchMedia("(min-width:901px) and (min-height:501px)");
+function fitPaper() {
+  const g = $("game"), p = $("paper"), side = p.parentElement; g.classList.remove("snug", "nohist"); p.style.maxWidth = "";
+  if (!S || g.hidden || !roomy.matches || words() || !p.offsetParent) return;
+  const H = side.clientHeight - 8, gap = parseFloat(getComputedStyle(side).rowGap) || 0;
+  const free = () => [...side.children].reduce((h, c) => (c === p || !c.offsetParent ? h : h - gap - (c.id === "round" ? Math.min(c.scrollHeight, H * .5) : c.offsetHeight)), H);
+  let h = free();
+  for (const c of ["nohist", "snug"]) if (h < H * .5) { g.classList.add(c); h = free(); }
+  p.style.maxWidth = Math.round(Math.max(h, H * .36) * 1.6) + "px";
+}
+{ const o = new ResizeObserver(() => fitPaper()); o.observe($("paper").parentElement); for (const id of ["tools", "sabPanel", "perk", "history", "round", "secret"]) o.observe($(id)); }
 function renderGame() {
   const m = me(), over = S.phase === "over";
   const free = !S.held && !S.paused && !S.objection;
@@ -415,14 +455,13 @@ function renderGame() {
     if (aim?.got.includes(i)) b.classList.add("mine");
     b.disabled = c.revealed || (S.race && drawing && !aim ? c.color !== "red" || isFrozen() : aimed ? !aim.ok(i, aim.got) || aim.got.includes(i) : !guessing);
     b.setAttribute("aria-pressed", mine);
-    writeWord(b.firstChild, c.word);
     const go = b.nextSibling; go.hidden = !guessing || c.revealed || !!aim || !!S.race; go.setAttribute("aria-label", `${c.word} kartını aç`);
-    fitWord(b, c.word);
-    b.lastChild.textContent = c.word; b.children[1].textContent = marks.map(x => x.name).join(", ");
+    b.children[1].textContent = marks.map(x => x.name).join(", ");
     const cn = c.color && { red: "kırmızı", blue: "mavi", neutral: "tarafsız", assassin: "siyah" }[c.color];
     b.setAttribute("aria-label", c.word + (cn ? `, ${cn}` : "") + (c.revealed ? ", açık" : ""));
     if (S.race) raceCard(b, i);
   });
+  fitBoard();
 
   const a = $("actions"); a.replaceChildren(); $("game").classList.toggle("aiming", !!aim); $("game").classList.toggle("aim-paper", !!aim?.paper);
   if (aim) {
@@ -667,13 +706,14 @@ const undo = () => { if (pad.enabled && !pad.busy) pad.emit({ k: "u" }); };
 /* ---- mürekkep ---- */
 const inkLeft = () => (S?.ink ? Ops.inkLeft(drawings[S.clue.id] || [], S.ink.limit, S.ink.lost) : Infinity);
 function renderInk() {
-  const box = $("ink"); box.hidden = !S?.ink; if (!S?.ink) return;
+  const box = $("ink"); box.hidden = !S?.ink; if (!S?.ink) return $("game").classList.remove("dry");
   const v = inkLeft() / S.ink.limit, i = box.querySelector("i");
   i.style.width = Math.round(v * 1000) / 10 + "%"; box.classList.toggle("low", v < .2);
+  $("game").classList.toggle("dry", !!S.ink.dry);
   box.lastChild.setAttribute("aria-label", `Mürekkebin yüzde ${Math.round(v * 100)} dolu`);
 }
 let dryAt = 0;
-function inkOut() { pad.stop(); if (Date.now() - dryAt > 2500) { dryAt = Date.now(); toast("Mürekkebin bitti. Geri alabilir ya da ipucunu gönderebilirsin."); } }
+function inkOut() { pad.stop(); if (Date.now() - dryAt > 2500) { dryAt = Date.now(); toast(S.tabu ? "Mürekkebin bitti. Geri alırsan bir kısmı geri gelir." : S.ink?.dry ? (S.race ? "Mürekkebin bitti, hedefini seç." : "Mürekkebin bitti, kaç kart olduğunu seç.") : "Mürekkebin bitti. Ressam'ı kullanabilir ya da ipucunu gönderebilirsin."); } }
 let typed = "";
 let plus = 0;
 function setNumber(n, p) {

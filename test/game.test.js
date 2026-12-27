@@ -458,3 +458,13 @@ test("Kaos kayıttan aynen döner, eski kayıt da açılır", () => {
   const d = JSON.parse(JSON.stringify(g.r.save())), r = new Room("TEST", loadCategories()); r.load(d); assert.equal(r.bombs[foe], n); assert.equal(r.vests[me], "on"); assert.equal(r.cards.length, 36); assert.deepEqual(r.view(g.agent()).peek, g.r.view(g.agent()).peek); assert.equal(r.chaos, true);
   for (const k of ["bombs", "vests", "swaps", "skips", "seed", "noteSeq"]) delete d[k]; delete d.settings.chaos; delete d.settings.ink; delete d.clue.fakes; d.cards = d.cards.slice(0, 25); const o = new Room("TEST", loadCategories()); o.load(d); assert.equal(o.chaos, false); assert.doesNotThrow(() => o.view(g.agent())); assert.equal(o.size, 25);
 });
+
+const drain = (r, s) => { r.draw(s, r.clue.id, { k: "b", c: 0, s: 1, p: [0, 0] }); for (let i = 1; i <= 20 && r.phase === "drawing" && r.inkLeft > 0; i++) r.draw(s, r.clue.id, { k: "m", p: [i % 2 ? 500 : 0, 0] }); };
+test("mürekkep bitince süre biter: sayı seçiliyse hemen tahmin, değilse seçmek için 5 saniye", () => {
+  const a = setup(); a.r.setDraft(a.spy(), 3); drain(a.r, a.spy()); assert.equal(a.r.phase, "guessing"); assert.equal(a.r.clue.number, 3); assert.match(a.r.last, /Mürekkep bitti/);
+  const b = setup({ drawTime: 0 }); drain(b.r, b.spy()); assert.equal(b.r.phase, "drawing"); assert.equal(b.r.deadline, 6000); assert.equal(b.r.view(b.spy()).ink.dry, true);
+  b.tick(3000); b.r.setDraft(b.spy(), 2); assert.equal(b.r.phase, "guessing"); assert.equal(b.r.clue.number, 2);
+  const c = setup(); drain(c.r, c.spy()); c.r.draw(c.spy(), c.r.clue.id, { k: "u" }); drain(c.r, c.spy()); assert.equal(c.r.deadline, 6000, "geri alıp çizmek süreyi uzatmaz"); c.tick(5001); assert.ok(c.r.timeout()); assert.equal(c.r.phase, "guessing"); assert.equal(c.r.clue.number, 1);
+  const d = setup(); d.r.draw(d.spy(), d.r.clue.id, { k: "f", c: 2, p: [5, 5] }); assert.equal(d.r.phase, "drawing");
+  const e = kaos(); e.perk(e.spy(), "ressam"); e.r.setDraft(e.spy(), 2); drain(e.r, e.spy()); assert.equal(e.r.phase, "drawing", "kullanılmamış Ressam beklenir"); e.r.perk(e.spy(), e.id()); drain(e.r, e.spy()); assert.equal(e.r.phase, "guessing");
+});

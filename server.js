@@ -246,15 +246,15 @@ io.on("connection", socket => {
 
   on("draw", inRoom(({ id, m, n }) => {
     if (Number.isInteger(n)) player.drawn = n;
-    const had = room.effect, hadEnd = room.clue?.endless, ok = room.draw(player.id, id, m);
-    if (room.effect !== had || room.clue?.endless !== hadEnd) { broadcast(room); syncPaper(); } // aynadan dönen efekt ilk çizgiyle başladı
+    const had = room.effect, hadEnd = room.clue?.endless, phase = room.phase, dry = room.clue?.dry, ok = room.draw(player.id, id, m);
+    if (room.effect !== had || room.clue?.endless !== hadEnd || room.phase !== phase || room.clue?.dry !== dry) { broadcast(room); syncPaper(); } // aynadan dönen efekt ilk çizgiyle başladı
     if (ok && room.tabu) { for (const p of room.players.values()) if (p !== player && p.socketId && room.maySee(p.id, id)) io.to(p.socketId).emit("draw", { id, m }); }
     else if (ok) socket.to(room.code).emit("draw", { id, m });
     else if (id === room.paperOf(player.id)?.id && !room.words) { // geç kaldı, mürekkep bitti ya da sınır aşıldı: çizenin ekranını sunucuyla eşitle
       socket.emit("drawings", { [id]: room.paperOf(player.id).ops }, player.drawn || 0);
     }
   }), true);
-  on("number", inRoom(({ n, plus }) => room.setDraft(player.id, n, plus)), true);
+  on("number", inRoom(({ n, plus }) => { const was = room.phase; room.setDraft(player.id, n, plus); if (room.phase !== was) broadcast(room); }), true);
   on("submit", inRoom(({ n, word, plus }) => room.submit(player.id, n, word, plus)));
   on("mark", inRoom(({ card }) => room.mark(player.id, card)));
   on("reveal", inRoom(({ card, clue }) => room.reveal(player.id, card, clue)));

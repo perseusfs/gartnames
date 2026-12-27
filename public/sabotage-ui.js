@@ -81,7 +81,7 @@ function applyEffects() {
   const noted = new Set(mineTimed?.type === "not" ? mineTimed.cards : []);
   cells().forEach((c, i) => c.classList.toggle("noted", noted.has(i)));
   mosaic(sab.desk.has("piksel"));
-  cards.forEach((b, i) => { if (S?.cards[i]) writeWord(b.firstChild, S.cards[i].word); });
+  cards.forEach((b, i) => { if (S?.cards[i]) writeWord(b.firstChild, S.cards[i].word, +b.dataset.br || 0); });
   // Dondurma: kalem, yazı ve gönderme kapanır, çözülünce kendiliğinden açılır
   $("game").classList.toggle("frozen", sab.timed?.type === "dondur" && (!S?.tabu || isVictim(sab.timed))); $("game").classList.toggle("penless", sab.timed?.type === "kalem");
   if (S && isSpyTurn()) {
@@ -100,12 +100,13 @@ function applyEffects() {
 }
 /* Eksik harfler: kartın kendisi değişmez, yalnızca ekrandaki yazı */
 /* Ters harfler: her harf kendi yerinde baş aşağı durur */
-function writeWord(node, word) {
-  const w = wordText(word);
+/* m: hangi boşluklardan satır atlanacağı (fitBoard hesaplar) */
+function writeWord(node, word, m = 0) {
+  const w = broken(wordText(word), m);
   if (!sab.desk.has("harf")) { node.textContent = w; return; }
-  node.replaceChildren(...w.split(" ").flatMap((part, i) => {
+  node.replaceChildren(...w.split(/(?=[ \n])/).flatMap((raw, i) => { const part = raw.trim();
     const whole = el("span", "whole"); whole.append(...[...part].map(c => el("i", "flip", c)));
-    return i ? [" ", whole] : [whole];
+    return i ? [raw[0], whole] : [whole];
   }));
 }
 /* Kedi sürüsü: her kedi ayrı boyda, ayrı hızda, iki yöne de gider */

@@ -184,6 +184,9 @@ module.exports = ({ need, shuffle }) => {
     pass() { need(false, "Yarışta kilitle düğmesini kullan."); },
     canObject() { return false; },
     setDraft() {},
+    chosen() { return this.rc.targets.length > 0; },
+    dryNote() { return "Mürekkep bitti. Hedef seçmek için 5 saniye."; },
+    sendDry() { this.publish(); this.last = "Mürekkep bitti, ipucu gönderildi."; },
     timeout() {
       if (!this.playing || !this.deadline || this.now() < this.deadline) return false;
       if (this.phase === "reveal") after(this);

@@ -32,6 +32,7 @@ function shuffle(a) {
 }
 
 const Race = require("./race.js")({ need, shuffle });
+const DRY_TIME = 5000; // mürekkep bitti ama sayı seçilmedi
 const Tabu = require("./tabu.js")({ need, shuffle });
 const Harf = require("./public/letters-data.js");
 const Letters = require("./letters.js")({ need, shuffle });
@@ -560,11 +561,25 @@ class Room {
     if (["b", "m", "f"].includes(m.k) && (m.k === "m" ? last?.c : m.c) !== 2 && this.inkLeft <= 0) return false;
     const ok = Ops.apply(this.clue.ops, m);
     if (ok && Ops.hasInk(this.clue.ops)) this.bounce("draw", 0);
+    if (ok) this.dryUp();
     return ok;
   }
+  /* Mürekkep bitince şefin süresi de biter. Sayıyı (Yarış'ta hedefi) seçmediyse bunun için birkaç saniyesi kalır.
+     Kullanılmamış Ressam varsa beklenir, mürekkep yeniden dolabilir. */
+  dryUp() {
+    const p = this.spy(this.turn);
+    if (!this.inkLimit || this.inkLeft > 0 || !Ops.hasInk(this.clue.ops) || (p?.perk === "ressam" && p.perkState !== "used")) return;
+    if (this.chosen()) return this.sendDry();
+    if (this.clue.dry) return;
+    this.clue.dry = true; this.deadline = Math.min(this.deadline ?? Infinity, this.now() + DRY_TIME); this.last = this.dryNote();
+  }
+  chosen() { return this.clue.draft !== undefined && this.clue.draft !== null; }
+  dryNote() { return `Mürekkep bitti. Kaç kart olduğunu seçmek için ${DRY_TIME / 1000} saniye.`; }
+  sendDry() { this.publish(this.clue.draft, this.clue.draftPlus); this.last = "Mürekkep bitti, ipucu gönderildi."; }
   setDraft(id, n, plus = 0) {
     if (this.frozen || !this.drawer(id) || !validNumber(n)) return;
     this.clue.draft = n; this.clue.draftPlus = this.validPlus(n, plus) ? plus : 0;
+    if (this.clue.dry && Ops.hasInk(this.clue.ops)) this.sendDry();
   }
   /* +N: önceki ipuçlarından bilinememiş kartlar. Takımın daha önce ipucu vermiş olması gerekir. */
   get canPlus() { return this.clues.some(c => c !== this.clue && c.team === this.turn && !c.invalid); }
@@ -711,7 +726,7 @@ class Room {
       settings: this.settings, poolSize: this.phase === "lobby" ? this.pool().size : undefined,
       cards: this.cards.map(c => ({ word: c.word, revealed: c.revealed, color: c.revealed || key ? c.color : null })),
       size: this.size, peek: me?.peek && this.playing && !this.cards[me.peek.card]?.revealed ? me.peek : null, notice: this.notice,
-      ink: this.clue && this.inkLimit && drawing ? { limit: this.inkLimit, lost: this.clue.lost || 0 } : null,
+      ink: this.clue && this.inkLimit && drawing ? { limit: this.inkLimit, lost: this.clue.lost || 0, dry: !!this.clue.dry } : null,
       chaos: this.chaos && this.playing ? { bombs: { red: this.bombs.red !== null, blue: this.bombs.blue !== null }, mine: me?.team && me.role === "spy" ? this.bombs[me.team] : null, vests: this.vests, swaps: this.swaps, skips: this.skips, risky: this.risky } : null,
       left: { red: this.left("red"), blue: this.left("blue") },
       marks: [...this.marks].flatMap(([pid, set]) => [...set].map(card => ({ card, name: this.players.get(pid)?.name, id: pid }))).concat(this.phase === "guessing" ? this.clue.fakes : []),
