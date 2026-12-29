@@ -214,6 +214,7 @@ io.on("connection", socket => {
   }), true);
   on("seat", inRoom(({ team, role }) => room.seat(player.id, team, role)));
   on("settings", inRoom(d => room.configure(player.id, d)));
+  on("toss", inRoom(({ i }) => { if (room.toss(player.id, i)) broadcast(room); }), true); // uyuyana not
   on("start", inRoom(() => room.start(player.id)));
   on("lobby", inRoom(() => room.toLobby(player.id)));
   on("shuffle", inRoom(() => room.shuffleTeams(player.id)));

@@ -1,0 +1,19 @@
+# Lobide uyuyan kişi. Bu kişi odadaysa hiçbir şey görünmez.
+# Adı, oyuna girerken yazdığın adla aynı olsun (büyük küçük harf fark etmez).
+# Tamamen kapatmak için ad satırını boş bırak.
+ad: utk
+
+# Lobide ve oyun sonunda adının altında çıkan sözler
+[sözler]
+Yine erken uyumuş
+Uykuyu tercih etmiş
+Günahlar alındı
+
+# Arkadaşlarının üzerine atabileceği notlar (en çok 12 satır)
+[notlar]
+Yüzüne su vur
+Alarm mı kursak
+Bi icat var bilir misin
+Yine erken uyumuş
+Uykuyu tercih etmiş
+Günahlar alındı

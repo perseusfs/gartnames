@@ -32,6 +32,7 @@ function shuffle(a) {
 }
 
 const Race = require("./race.js")({ need, shuffle });
+const Sleeper = require("./sleeper.js");
 const DRY_TIME = 5000; // mürekkep bitti ama sayı seçilmedi
 const Tabu = require("./tabu.js")({ need, shuffle });
 const Harf = require("./public/letters-data.js");
@@ -51,7 +52,7 @@ class Room {
     this.used = new Set();
     this.score = { red: 0, blue: 0 }; this.champion = null; // seriyi alan takım
     this.total = new Map(); // seri boyunca istatistikler
-    this.games = 0; this.lastStart = null;
+    this.games = 0; this.lastStart = null; this.sleep = { n: 0, last: [], games: 0 }; // uyuyan koltuğu
     this.rev = 0;            // her yayında artar; kayıtların hangisi yeni, buradan anlaşılır
     this.missing = new Set(); // yeniden başlatma sonrası çizimi henüz gelmemiş ipuçları
     this.clueSeq = 0; this.noteSeq = 0; this.seed = crypto.randomBytes(8).toString("hex"); // elin dağılımı
@@ -214,6 +215,7 @@ class Room {
   start(id) {
     this.host(id);
     need(!this.playing, "Oyun zaten sürüyor.");
+    this.sleep.games++;
     if (this.phase === "over" && this.settings.rotate) {
       const before = [...this.players.values()].map(p => [p, p.role]);
       this.rotateSpies();
@@ -252,6 +254,7 @@ class Room {
     this.endTurn("Oda sahibi sırayı geçti.");
   }
 
+  toss(id, i) { return Sleeper.toss(this, id, i, need); }
   resetScore(id) { this.host(id); this.clearSeries(); this.wins = {}; }
   watch(id, on) { need(!this.playing, "Oyun sürerken değişmez."); const p = this.players.get(id); need(p, "Oyuncu bulunamadı."); p.watch = !!on; }
 
@@ -720,6 +723,7 @@ class Room {
     const key = this.phase === "over" || (this.playing && me?.team && me.role === "spy");
     const drawing = this.phase === "drawing";
     return {
+      sleeper: this.phase === "lobby" || this.phase === "over" ? Sleeper.view(this) : null, nap: this.sleep.games,
       code: this.code, me: id, hostId: this.hostId, phase: this.phase, turn: this.turn, starting: this.starting,
       players: [...this.players.values()].map(p => ({ id: p.id, name: p.name, team: p.team, role: p.role, connected: p.connected, watch: p.watch || undefined, perk: this.playing || this.phase === "over" ? p.perk || undefined : undefined, perkState: this.playing && p.perk ? (p === me || (p.perkState === "used" && (p.perk !== "muhafiz" || me?.team === p.team)) ? p.perkState : null) : undefined, hold: this.holdLeft(p) || undefined })),
       locked: me && this.playing ? { team: me.lockedTeam, sawKey: me.sawKey } : null,
@@ -757,7 +761,7 @@ class Room {
   save() {
     const slim = c => c && { ...c, ops: undefined };
     return {
-      v: 1, code: this.code, rev: this.rev, hostId: this.hostId, settings: this.settings, phase: this.phase, used: [...this.used].slice(-800), // kayıt her yayında gider, şişmesin
+      v: 1, code: this.code, sleep: this.sleep, rev: this.rev, hostId: this.hostId, settings: this.settings, phase: this.phase, used: [...this.used].slice(-800), // kayıt her yayında gider, şişmesin
      
       score: this.score, clueSeq: this.clueSeq, cards: this.cards, turn: this.turn, starting: this.starting, purse: this.purse, pending: this.pending, champion: this.champion, games: this.games, lastStart: this.lastStart,
       bombs: this.bombs, vests: this.vests, swaps: this.swaps, skips: this.skips, seed: this.seed, noteSeq: this.noteSeq,
@@ -771,7 +775,7 @@ class Room {
     for (const k of ["rev", "hostId", "settings", "phase", "score", "clueSeq", "cards", "turn", "starting", "winner", "reason", "last", "objection"]) this[k] = d[k];
     this.settings = { clue: "draw", sabotage: true, chaos: false, ink: "normal", race: false, goal: 20, raceTime: 60, elim: true, tabu: false, tabuGoal: 15, tabuTime: 60, tabuSab: true, ...SOLO, series: 1, rotate: true, ...d.settings };
     for (const k of ["bombs", "vests", "swaps", "skips"]) if (d[k]) this[k] = d[k];
-    this.seed = d.seed || this.seed; this.noteSeq = d.noteSeq || 0;
+    this.sleep = d.sleep || this.sleep; this.seed = d.seed || this.seed; this.noteSeq = d.noteSeq || 0;
     this.champion = d.champion || null; this.games = d.games || 0; this.lastStart = d.lastStart || null;
     this.pending = d.pending || { red: [], blue: [] }; this.paused = d.paused || null;
     this.stats = new Map((d.stats || []).map(x => [x.id, x])); this.total = new Map((d.total || []).map(x => [x.id, x]));

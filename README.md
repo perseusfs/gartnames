@@ -80,6 +80,10 @@ Bütün fiyat ve süreler `public/sabotage.js` dosyasında.
 - **Çizimli:** Takım yalnızca kendi şefini görür, tahminini yazar. Büyük harf, boşluk ve Türkçe harf farkı sayılmaz. İlk bilen takım +1.
 - **Kartlar:** `data/tabu/kartlar.txt`, her satır `kelime: yasak, yasak, yasak, yasak, yasak`. Çizimlide lobideki kategoriler kullanılır.
 
+## Uyuyan koltuğu
+
+Ana klasördeki `uyuyan.txt`: ad, sözler ve atılabilecek notlar. O adla biri odada değilken lobide yatağı, oyun sonunda satırı görünür. Ad boşsa kapalıdır. Değişiklik, Render siteyi yeniden başlatınca geçerli olur.
+
 ## Yayıncı ayarı
 
 Giriş ekranı, lobi ve menüden oda kodu gizlenebilir. Kod başlıkta ve adres çubuğunda da görünmez, davet bağlantısı yine kopyalanır. Ayar o tarayıcıda kalır.

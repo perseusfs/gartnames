@@ -15,7 +15,7 @@ function renderResults() {
   if (!S.total) statScope = "stats";
   const list = S[statScope] || [], head = el("div", "res-head"); box.replaceChildren(head);
   head.append(el("h2", "", statScope === "total" ? "Seri istatistikleri" : "Oyun istatistikleri"));
-  if (S.total) { const b = el("button", "link", statScope === "total" ? "Bu oyunu göster" : "Tüm seriyi göster"); b.type = "button"; b.onclick = () => { statScope = statScope === "total" ? "stats" : "total"; renderResults(); }; head.append(b); }
+  if (S.total) { const b = el("button", "link", statScope === "total" ? "Bu oyunu göster" : "Tüm seriyi göster"); b.type = "button"; b.onclick = () => { statScope = statScope === "total" ? "stats" : "total"; renderResults(); sleepStat(); }; head.append(b); }
   const lead = el("ul", "leaders");
   for (const [title, val, min] of S.tabu ? tabuLeaders() : LEADERS) {
     const vals = list.map(s => [s, val(s)]).filter(([, v]) => v >= min);

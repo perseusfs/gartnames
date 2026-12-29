@@ -243,6 +243,7 @@ function render() {
   const slot = harf ? $("ltSlot") : null; if (slot && !slot.children.length) slot.append(document.querySelector(".clock"), $("menu")); // süre ve menü açık ekrana taşınır
   if (!harf && $("ltSlot").children.length) { $("teamBlue").before(document.querySelector(".clock")); $("teamBlue").after($("menu")); }
   if (lobby) { document.title = "Uydur lobi"; shown = null; renderLobby(); } else if (harf) { renderMenu(); renderLetters(); } else renderGame();
+  sleepStat();
   // Ekran değişince ya da çizim sırası gelince sayfanın başına dön (telefonda kaydırılmış olabilir)
   if (lobby !== prev.lobby || (isDrawer() && S.clue?.id !== prev.clue)) scrollTo(0, 0);
   prev = { lobby, clue: S.clue?.id };
@@ -313,6 +314,7 @@ function openManage(id) {
   if (!d.open) d.showModal();
 }
 function renderLobby() {
+  renderSleeper();
   $("lobbyCode").textContent = hideOn() ? "••••" : S.code;
   const m = me(), box = $("lobbyTeams"); box.replaceChildren();
   const race = S.settings.race; const harf = S.settings.letters; $("lobby").dataset.mode = race ? "race" : S.settings.tabu ? "tabu" : harf ? "letters" : "team"; $("lobby").dataset.kind = S.settings.letterKind; $("letterNote").hidden = !harf; $("clueSeg").hidden = harf; $("letterSeg").hidden = !harf; $("tabuNote").hidden = !S.settings.tabu; $("lobby").classList.toggle("race", alone()); $("lobby").classList.toggle("wordy", words()); $("raceNote").hidden = !race; $("elimNote").hidden = !S.settings.elim;

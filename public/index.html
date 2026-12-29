@@ -54,6 +54,16 @@
       <div class="lobby-left">
         <div id="lobbyTeams" class="lobby-teams"></div>
         <p id="lobbyIdle" class="idle"></p>
+        <section id="sleeper" class="nap" aria-label="Uyuyan oyuncu" hidden>
+          <div class="nap-bed" id="napBed">
+            <svg viewBox="0 0 320 150" aria-hidden="true"><path d="M14 26v112M306 78v60" stroke="#0a211b" stroke-width="11" stroke-linecap="round"/><path d="M14 112h292v14H14z" fill="#0a211b"/><rect x="22" y="70" width="84" height="40" rx="13" fill="#eef2ec"/><circle cx="72" cy="66" r="25" fill="#e8b98f"/><path d="M47 64c-2-22 14-31 28-30 15 1 24 12 22 27-9-1-15-5-19-11-7 8-18 13-31 14z" fill="#3a2a20"/><path d="M62 71c3 3 7 3 9 0M79 70c3 3 7 3 9 0" stroke="#17211d" stroke-width="2.400" fill="none" stroke-linecap="round"/><ellipse cx="77" cy="82" rx="3.500" ry="2.800" fill="#7d3a2c"/><path d="M92 113V96c0-13 9-21 22-21 34 0 44-13 84-13 46 0 92 10 100 32v19z" fill="#1d4a7c"/><path d="M92 113V96c0-13 9-21 22-21h11c-10 7-13 16-13 38z" fill="#eef2ec"/></svg>
+            <div class="nap-z" aria-hidden="true"><i>Z</i><i>Z</i><i>Z</i></div>
+            <div id="napPile" class="nap-pile"></div>
+          </div>
+          <div class="nap-side"><h2 id="napName"></h2><p id="napLine"></p><small id="napCount"></small>
+            <button type="button" class="btn" id="napOpen" aria-expanded="false" aria-controls="napPick"><i data-ic="mail"></i>Not at</button></div>
+          <div id="napPick" class="nap-pick" role="group" aria-label="Not seç" hidden></div>
+        </section>
         <p id="lobbyScore" class="score-line"><span></span> <button type="button" class="link" data-act="score">Skoru sıfırla</button></p>
         <section id="chaosNote" class="chaos-note" hidden><h2>Kaos'ta herkese bir rol çıkar</h2><ul id="roleList" class="role-list"></ul></section>
         <section id="tabuNote" class="race-note" hidden><h2>Bir tur nasıl geçer?</h2>
@@ -283,5 +293,6 @@
   <script src="/race-ui.js"></script>
   <script src="/tabu-ui.js"></script>
   <script src="/letters-ui.js"></script>
+  <script src="/sleeper-ui.js"></script>
 </body>
 </html>
