@@ -17,7 +17,7 @@ function renderTabuLobby(box) {
   const idle = S.players.filter(p => !p.team);
   $("lobbyIdle").replaceChildren(...(idle.length ? ["Takım seçmeyenler:", ...idle.map(p => { const b = el("b", p.connected ? "" : "away", p.name); if (isHost()) b.append(manage(p)); return b; })] : []));
   const ready = ["red", "blue"].every(t => S.players.filter(p => p.team === t && p.connected).length >= 2);
-  $("lobbyHint").textContent = !me().team ? "Takımını seç." : !ready ? "Her takımda en az iki kişi gerekiyor." : isHost() ? "Herkes hazır, başlatabilirsin." : "Oda sahibinin başlatması bekleniyor.";
+  $("lobbyHint").textContent = !me().team ? "Takımını seç." : !ready ? ["red", "blue"].map(t => [t, 2 - S.players.filter(p => p.team === t && p.connected).length]).filter(x => x[1] > 0).map(([t, n]) => `${TEAM[t]} takıma ${n} kişi`).join(", ") + " daha lazım." : isHost() ? "Herkes hazır, başlatabilirsin." : "Oda sahibinin başlatması bekleniyor.";
   $("startBtn").hidden = !isHost(); $("startBtn").disabled = !ready || (!words() && S.poolSize < 25); $("startBtn").textContent = "Oyunu başlat";
   $("shuffleBtn").hidden = !isHost(); $("shuffleBtn").disabled = S.players.filter(p => p.connected).length < 4;
   const sc = S.score; $("lobbyScore").hidden = !(sc.red + sc.blue); $("lobbyScore").firstChild.textContent = scoreText(); $("lobbyScore").lastElementChild.hidden = !isHost();
@@ -110,7 +110,7 @@ $("guessForm").onsubmit = async e => {
   i.value = ""; i.focus(); const r = await ask("guess", { text }); if (r.near && !i.value) i.value = text;
 };
 function renderTold() {
-  const T = S.tabu, box = $("tellBox"); box.replaceChildren(); if (!words() || !T.list.length) return;
+  const T = S.tabu, box = $("tellBox"); box.replaceChildren(); if (!words()) return; if (!T.list.length) { if (me().team) box.append(el("p", "empty-told", "Bu turda anlatılan kelimeler burada birikir.")); return; }
   const head = el("div", "tell-head"), ul = el("ol", "told"); head.append(el("h2", "", "Bu turun kelimeleri")); box.append(head, ul);
   for (const x of [...T.list].reverse()) { const li = el("li", x.how); li.append(el("b", "", x.word)); if (x.how === "tabu") li.append(el("small", "", `${x.by} yakaladı`)); li.append(el("i", "", x.how === "iyi" ? "+1" : x.how === "tabu" ? "−1" : "pas")); ul.append(li); }
 }

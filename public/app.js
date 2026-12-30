@@ -152,7 +152,7 @@ function goHome() {
   back.code = null; showReturn();
   if (history.state?.room) { back.quiet = true; history.back(); }
   document.body.dataset.table = "none"; document.title = "Uydur";
-  $("lobby").hidden = $("game").hidden = $("letters").hidden = $("perkCard").hidden = true; $("welcome").hidden = false;
+  $("lobby").hidden = $("game").hidden = $("letters").hidden = $("perkCard").hidden = $("intro").hidden = true; $("intro").dataset.sig = ""; $("welcome").hidden = false;
 }
 
 /* ---- giriş ---- */
@@ -194,15 +194,29 @@ $("createBtn").onclick = () => submitEntry(true);
 $("returnBtn").onclick = () => returnToRoom(back.code);
 
 /* ---- ortak eylemler ---- */
+/* Telefonda davet, telefonun kendi paylaşma ekranıyla gider */
+const canShare = !!navigator.share && matchMedia("(pointer: coarse)").matches;
+if (canShare) $("inviteText").textContent = "Davet et";
+/* Geri dönüşü olmayan işlerden önce sor */
+let sureGo = null;
+function sure(title, text, yes, go) {
+  const d = $("sure"); d.querySelector("h2").textContent = title; d.querySelector("p").textContent = text; d.querySelector(".danger").textContent = yes;
+  sureGo = go; d.returnValue = ""; if (!d.open) d.showModal(); d.querySelector("[value=no]").focus();
+}
+$("sure").onclose = () => { const go = sureGo; sureGo = null; if ($("sure").returnValue === "yes" && S) go?.(); };
+const inPlay = () => S && !["lobby", "over"].includes(S.phase);
+async function leaveRoom() { await ask("room:leave"); store(disk, "seat:" + code, null); goHome(); }
 const acts = {
+  home() { if (history.state?.room) history.back(); },
   async invite() {
     const url = `${location.origin}/?oda=${code}`;
+    if (canShare) { try { await navigator.share({ title: "Uydur", text: "Uydur oynuyoruz, gel:", url }); return; } catch (e) { if (e.name === "AbortError") return; } }
     try { await navigator.clipboard.writeText(url); toast("Davet bağlantısı kopyalandı."); }
     catch { if (hideOn()) toast("Tarayıcı kopyalamaya izin vermedi. Kodu göster, elle kopyala."); else prompt("Bağlantıyı kopyala:", url); }
   },
-  async leave() { await ask("room:leave"); store(disk, "seat:" + code, null); goHome(); },
-  start: () => ask("start"), lobby: () => ask("lobby"), skip: () => ask("skip"), pass: () => ask("pass"),
-  help: () => { $("help").showModal(); $("help").scrollTop = 0; },
+  leave() { if (inPlay() && (me().team || (alone() && !me().watch))) sure("Odadan çıkalım mı?", "Oyun sürüyor. Çıkarsan yerin saklanmaz.", "Odadan çık", leaveRoom); else leaveRoom(); },
+  start: () => ask("start"), lobby: () => { if (inPlay()) sure("Oyunu bitirelim mi?", "Herkes lobiye döner, bu oyunun skoru sayılmaz.", "Oyunu bitir", () => ask("lobby")); else ask("lobby"); }, skip: () => ask("skip"), pass: () => ask("pass"),
+  help: () => { helpTab(S ? modeNow() : "sab"); $("help").showModal(); $("help").scrollTop = 0; },
   guard: () => { $("game").classList.toggle("guard"); if ($("game").classList.contains("guard")) $("sabPanel").scrollIntoView({ block: "nearest" }); },
   manage: d => openManage(d.id),
   assign: d => { $("manage").close(); ask("assign", { id: d.id, team: d.team || null, role: d.role }); },
@@ -228,6 +242,14 @@ function btn(text, act, data, cls = "") {
   const b = el("button", "btn " + cls, text); b.type = "button"; b.dataset.act = act; Object.assign(b.dataset, data); return b;
 }
 
+/* ---- yardım sekmeleri ---- */
+const modeNow = () => { const s = S.settings; return s.race ? "race" : s.tabu ? "tabu" : s.letters ? (s.letterKind === "bomba" ? "bomb" : "letters") : s.chaos ? "chaos" : s.sabotage ? "sab" : "plain"; };
+function helpTab(m) {
+  for (const b of $("helpTabs").children) b.setAttribute("aria-pressed", b.dataset.m === m);
+  for (const x of $("help").querySelectorAll("section[data-m]")) x.hidden = !x.dataset.m.split(" ").includes(m);
+}
+$("helpTabs").onclick = e => { const b = e.target.closest("button"); if (b) helpTab(b.dataset.m); };
+
 /* ---- çizim ekranı: genel ---- */
 const me = () => S.players.find(p => p.id === S.me) || {};
 const words = () => S.settings.clue === "word";
@@ -244,6 +266,7 @@ function render() {
   if (!harf && $("ltSlot").children.length) { $("teamBlue").before(document.querySelector(".clock")); $("teamBlue").after($("menu")); }
   if (lobby) { document.title = "Uydur lobi"; shown = null; renderLobby(); } else if (harf) { renderMenu(); renderLetters(); } else renderGame();
   sleepStat();
+  renderIntro();
   // Ekran değişince ya da çizim sırası gelince sayfanın başına dön (telefonda kaydırılmış olabilir)
   if (lobby !== prev.lobby || (isDrawer() && S.clue?.id !== prev.clue)) scrollTo(0, 0);
   prev = { lobby, clue: S.clue?.id };
@@ -256,7 +279,8 @@ $("guessTime").onchange = e => ask("settings", { guessTime: +e.target.value });
 document.querySelectorAll("[data-set]").forEach(g => { g.onchange = e => ask("settings", { [g.dataset.set]: g.dataset.set === "ink" ? e.target.value : ["elim", "tabuSab", "letterSab"].includes(g.dataset.set) ? e.target.value === "1" : +e.target.value }); });
 $("clueSeg").onchange = e => ask("settings", { clue: e.target.value });
 $("letterSeg").onchange = e => ask("settings", { letterKind: e.target.value });
-$("tiers").onchange = e => ask("settings", ["race", "tabu", "letters"].includes(e.target.value) ? { [e.target.value]: true } : { race: false, tabu: false, letters: false, sabotage: e.target.value !== "plain", chaos: e.target.value === "chaos" });
+$("bombSeg").onchange = e => ask("settings", { bombKind: e.target.value });
+$("tiers").onchange = e => ask("settings", e.target.value === "bomb" ? { letters: true, letterKind: "bomba" } : e.target.value === "letters" ? { letters: true, ...(S.settings.letterKind === "bomba" ? { letterKind: "karisik" } : {}) } : ["race", "tabu", "letters"].includes(e.target.value) ? { [e.target.value]: true } : { race: false, tabu: false, letters: false, sabotage: e.target.value !== "plain", chaos: e.target.value === "chaos" });
 const pickRadio = (name, value) => document.querySelectorAll(`#settings input[name=${name}]`).forEach(x => { x.checked = x.value === String(value); });
 const roleLine = d => { const li = el("li"); li.append(icon(d.icon, 26)); const t = el("span"); t.append(el("b", "", d.name), el("span", "", d.text)); li.append(t); return li; };
 $("roleList").append(...Object.values(Roles).map(roleLine));
@@ -317,7 +341,7 @@ function renderLobby() {
   renderSleeper();
   $("lobbyCode").textContent = hideOn() ? "••••" : S.code;
   const m = me(), box = $("lobbyTeams"); box.replaceChildren();
-  const race = S.settings.race; const harf = S.settings.letters; $("lobby").dataset.mode = race ? "race" : S.settings.tabu ? "tabu" : harf ? "letters" : "team"; $("lobby").dataset.kind = S.settings.letterKind; $("letterNote").hidden = !harf; $("clueSeg").hidden = harf; $("letterSeg").hidden = !harf; $("tabuNote").hidden = !S.settings.tabu; $("lobby").classList.toggle("race", alone()); $("lobby").classList.toggle("wordy", words()); $("raceNote").hidden = !race; $("elimNote").hidden = !S.settings.elim;
+  const race = S.settings.race; const harf = S.settings.letters; $("lobby").dataset.mode = race ? "race" : S.settings.tabu ? "tabu" : harf ? modeNow() : "team"; const bomb = modeNow() === "bomb"; $("lobby").dataset.kind = S.settings.letterKind; $("lobby").dataset.bomb = S.settings.bombKind; $("letterNote").hidden = !harf || bomb; $("bombNote").hidden = !bomb; $("clueSeg").hidden = harf; $("letterSeg").hidden = !harf || bomb; $("bombSeg").hidden = !bomb; $("tabuNote").hidden = !S.settings.tabu; $("lobby").classList.toggle("race", alone()); $("lobby").classList.toggle("wordy", words()); $("raceNote").hidden = !race; $("elimNote").hidden = !S.settings.elim;
   renderSettings();
   if (alone()) return renderRaceLobby(box);
   if (S.settings.tabu) return renderTabuLobby(box);
@@ -329,7 +353,7 @@ function renderLobby() {
       const h = el("h3", "", title); h.append(el("small", "", hint)); d.append(h);
       const ul = el("ul"); people.forEach(p => ul.append(person(p, t))); d.append(ul);
       const mine = m.team === t && m.role === role, full = role === "spy" && people.some(isHeld);
-      if (!mine && !full) d.append(btn(role === "spy" ? "Şef ol" : "Ajan ol", "seat", { team: t, role }));
+      if (!mine && !full) d.append(btn(role === "spy" ? "Şef ol" : "Ajan ol", "seat", { team: t, role }, people.some(p => p.connected) ? "" : "need"));
       sec.append(d);
     }
     box.append(sec);
@@ -337,7 +361,7 @@ function renderLobby() {
   const idle = S.players.filter(p => !p.team);
   $("lobbyIdle").replaceChildren(...(idle.length ? ["Takım seçmeyenler:", ...idle.map(p => { const b = el("b", p.connected ? "" : "away", p.name); if (isHost()) b.append(manage(p)); return b; })] : []));
   const ready = ["red", "blue"].every(t => ["spy", "agent"].every(r => S.players.some(p => p.team === t && p.role === r && p.connected)));
-  $("lobbyHint").textContent = !m.team ? "Takımını ve rolünü seç." : !ready ? "Her takıma bir şef ve en az bir ajan gerekiyor." : isHost() ? "Herkes hazır, başlatabilirsin." : "Oda sahibinin başlatması bekleniyor.";
+  $("lobbyHint").textContent = !m.team ? "Takımını ve rolünü seç." : !ready ? lacking() : isHost() ? "Herkes hazır, başlatabilirsin." : "Oda sahibinin başlatması bekleniyor.";
   $("settings").disabled = !isHost();
   $("startBtn").hidden = !isHost(); $("startBtn").disabled = !ready || S.poolSize < S.size;
   const sc = S.score; $("startBtn").textContent = "Oyunu başlat";
@@ -345,19 +369,44 @@ function renderLobby() {
   $("lobbyScore").lastElementChild.hidden = !isHost();
   $("shuffleBtn").hidden = !isHost(); $("shuffleBtn").disabled = S.players.filter(p => p.connected).length < 4;
 }
+/* "Mavi takıma şef, kırmızı takıma ajan lazım." */
+function lacking() {
+  const out = [];
+  for (const t of ["red", "blue"]) {
+    const on = r => S.players.some(p => p.team === t && p.role === r && p.connected), cut = r => S.players.find(p => p.team === t && p.role === r && !p.connected);
+    const none = ["spy", "agent"].filter(r => !on(r)), gone = none.map(cut).find(Boolean);
+    if (gone) return `${gone.name} bağlantısı koptu, bekleniyor.`;
+    if (none.length) out.push(`${TEAM[t].toLocaleLowerCase("tr")} takıma ${none.map(r => (r === "spy" ? "şef" : "ajan")).join(" ve ")}`);
+  }
+  const s = out.join(", ") + " lazım."; return s[0].toLocaleUpperCase("tr") + s.slice(1);
+}
+/* Telefonda oda sahibi olmayanlar ayarların kısa özetini görür */
+function renderBrief() {
+  const box = $("brief"), s = S.settings, m = $("lobby").dataset.mode, k = "k-" + s.letterKind; box.hidden = isHost(); $("lobby").classList.toggle("guest", !isHost()); if (isHost()) return;
+  const mode = document.querySelector("input[name=tier]:checked")?.nextSibling.querySelector("b").textContent || "", kind = document.querySelector(`input[name=${m === "bomb" ? "bombKind" : s.letters ? "letterKind" : "clue"}]:checked`)?.nextSibling.textContent.trim() || "";
+  box.replaceChildren(el("h2", "", m === "bomb" || m === "letters" ? `${mode}: ${kind}` : `${mode}, ${kind.toLocaleLowerCase("tr")}`));
+  for (const row of document.querySelectorAll("#settings .rows > .set")) {
+    const c = row.classList; if (row.hidden || (c.contains("only") && !c.contains("m-" + m)) || ([...c].some(x => x.startsWith("k-")) && !c.contains(k))) continue;
+    const i = row.querySelector("input:checked"); if (!i) continue;
+    const t = i.nextSibling.textContent.trim(), v = t === "∞" ? "Sınırsız" : /Time$/.test(i.name) ? `${t} saniye` : i.name === "series" ? (t === "1" ? "Tek oyun" : `${t} oyunluk`) : t;
+    const p = el("p"); p.append(el("span", "", row.firstElementChild.firstChild.textContent.trim()), el("b", "", v)); box.append(p);
+  }
+  const host = S.players.find(p => p.id === S.hostId)?.name; if (host) box.append(el("small", "", `Ayarları oda sahibi ${host} değiştirir.`));
+}
 function renderSettings() {
   $("settings").disabled = !isHost();
   $("rotate").value = S.settings.rotate ? "1" : "0";
   $("bonus").value = S.settings.bonus; $("level").value = S.settings.level;
   const set = S.settings;
-  pickRadio("clue", set.clue); pickRadio("tier", set.race ? "race" : set.tabu ? "tabu" : set.letters ? "letters" : set.chaos ? "chaos" : set.sabotage ? "sab" : "plain");
-  for (const k of ["drawTime", "ink", "series", "goal", "raceTime", "tabuGoal", "tabuTime", "letterKind", "letterGoal", "lives", "rounds"]) pickRadio(k, set[k]); pickRadio("elim", set.elim ? 1 : 0); pickRadio("tabuSab", set.tabuSab ? 1 : 0); pickRadio("letterSab", set.letterSab ? 1 : 0);
+  pickRadio("clue", set.clue); pickRadio("tier", modeNow());
+  for (const k of ["drawTime", "ink", "series", "goal", "raceTime", "tabuGoal", "tabuTime", "letterKind", "bombKind", "letterGoal", "lives", "rounds"]) pickRadio(k, set[k]); pickRadio("elim", set.elim ? 1 : 0); pickRadio("tabuSab", set.tabuSab ? 1 : 0); pickRadio("letterSab", set.letterSab ? 1 : 0);
   $("inkRow").hidden = set.clue === "word" || set.letters; $("chaosNote").hidden = !set.chaos || set.race || set.tabu || set.letters;
   $("guessTime").value = S.settings.guessTime;
   catInputs().forEach(i => { i.checked = S.settings.categories.includes(i.value); });
   if (document.activeElement !== $("custom")) $("custom").value = S.settings.custom.join(", ");
   const deck = (set.tabu && set.clue === "word") || (set.letters && set.letterKind !== "karisik"); document.querySelectorAll(".needs-words").forEach(x => { x.hidden = deck; }); $("more").hidden = deck;
-  $("poolSize").textContent = set.letters ? (deck ? "53 bin kelimelik sözlükle oynanır" : S.solo < 30 ? `${S.solo} uygun kelime var, en az 30 gerekiyor` : `${S.solo} tek kelimelik kelime seçili`) : deck ? `${S.deck} yasak kelimeli kart hazır` : S.poolSize < S.size ? `${S.poolSize} kelime seçili, en az ${S.size} gerekiyor` : `${S.poolSize} kelime seçili`;
+  $("poolSize").textContent = set.letters ? (deck ? (modeNow() === "bomb" && set.bombKind === "kategori" ? "16 konu, 3 binden fazla cevap" : "53 bin kelimelik sözlükle oynanır") : S.solo < 30 ? `${S.solo} uygun kelime var, en az 30 gerekiyor` : `${S.solo} tek kelimelik kelime seçili`) : deck ? `${S.deck} yasak kelimeli kart hazır` : S.poolSize < S.size ? `${S.poolSize} kelime seçili, en az ${S.size} gerekiyor` : `${S.poolSize} kelime seçili`;
+  renderBrief();
 }
 
 /* ---- oyun ---- */
@@ -442,6 +491,8 @@ function renderGame() {
     : `${TEAM[S.turn]} takım tahmin ediyor`;
   $("last").textContent = over ? (S.reason === "assassin" ? `${TEAM[other(S.winner)]} takım siyah kartı açtı. ` : "") + (S.last || "")
     : S.last || (drawing ? (words() ? (m.perk === "sair" && m.perkState !== "used" ? "Şairsin, bir kez iki kelime yazabilirsin." : "Tahtadaki kelimeler yasak.") : "Harf ve rakam çizmek yasak.") : "");
+  const tight = S.phase === "guessing" && !S.race && !S.tabu && !S.objection && !aim?.paper; $("game").classList.toggle("tight", tight);
+  $("hint").textContent = !tight ? "" : S.chaos?.risky && guessing ? "Riskli tahmin: doğruysa +2, yanlışsa rakibe 2." : [guessing && !S.last && !S.marks.length ? "Kartı işaretle, ✓ ile aç." : "", S.guessesLeft === -1 ? "Tahmin hakkı sınırsız." : `${S.guessesLeft} tahmin hakkı kaldı.`].filter(Boolean).join(" ");
   if (S.race) raceStatus(drawing, guessing);
   if (S.tabu && !over) tabuStatus();
   document.title = drawing || guessing ? "● Sıra sende" : "Uydur";
@@ -492,7 +543,7 @@ function renderGame() {
   renderObjection();
   $("pauseBtn").hidden = !isHost() || over || ["reveal", "ready"].includes(S.phase) || !!S.objection; $("pauseBtn").replaceChildren(icon(S.paused ? "play" : "pause", 20));
   $("pauseBtn").setAttribute("aria-label", S.paused ? "Oyunu sürdür" : "Oyunu durdur"); $("pauseBtn").title = $("pauseBtn").getAttribute("aria-label");
-  $("pauseCover").hidden = !S.paused; $("pauseGo").hidden = !isHost();
+  $("pauseCover").hidden = !S.paused || !!S.intro; $("pauseGo").hidden = !isHost();
 
   if (drawing && prev.clue !== S.clue.id) { number = S.clue.draft; plus = S.clue.draftPlus; $("wordInput").value = typed = ""; }
   syncPen();
@@ -513,7 +564,7 @@ function renderTeam(box, t) {
   const m = me(); box.replaceChildren();
   box.classList.toggle("active", t === (S.phase === "over" ? S.winner : S.turn) || (!!S.tabu && !words() && S.phase !== "over"));
   const n = el("strong", "", S.tabu ? String(S.tabu.pts[t]).replace("-", "−") : S.left[t]); n.setAttribute("aria-label", S.tabu ? `${TEAM[t]} takım ${S.tabu.pts[t]} puan` : `${TEAM[t]} takımın ${S.left[t]} kartı kaldı`);
-  const ppl = el("div", "people"), spy = S.players.find(p => p.team === t && p.role === "spy"), title = el("div", "tname", TEAM[t]); title.append(el("span", "tk", "takım"));
+  const ppl = el("div", "people"), spy = S.players.find(p => p.team === t && p.role === "spy"), title = el("div", "tname", TEAM[t]); title.append(el("span", "tk", "takım")); if (m.team === t) title.append(el("small", "you-tag", "sen"));
   if (S.chaos?.vests[t] === "on") { const v = icon("vest", 18); v.title = "Can yeleği var"; title.append(v); }
   if (S.chaos?.skips[t]) title.append(el("small", "skip", "sıra kaybetti"));
   ppl.append(title);
@@ -538,21 +589,17 @@ function renderTeam(box, t) {
 }
 function coins(n) { const c = el("span", "coins"); c.setAttribute("aria-hidden", "true"); for (let i = 0; i < Math.min(12, Sabotage.CAP); i++) c.append(el("i", i < n ? "on" : "")); return c; }
 function renderMenu() {
-  const b = $("menuBody"); b.replaceChildren(btn(hideOn() ? "Davet bağlantısını kopyala" : `Davet et (${S.code})`, "invite"));
-  b.append(btn("Nasıl oynanır?", "help"), btn(hideOn() ? "Oda kodunu göster" : "Oda kodunu gizle", "hide"), el("p", "", scoreText()));
-  const watchers = S.players.filter(p => !p.team);
-  if (watchers.length) b.append(el("p", "", "İzleyenler: " + watchers.map(p => p.name).join(", ")));
-  if (isHost()) {
-    if (S.phase !== "over") b.append(btn("Sırayı geç", "skip"), btn("Oyunu bitir, lobiye dön", "lobby"));
-  }
+  const b = $("menuBody"), group = (title, ...list) => { const g = el("div", "menu-group"); g.append(...list.filter(Boolean)); b.append(el("h3", "", title), g); }, on = S.phase !== "over";
+  b.replaceChildren();
+  group(hideOn() ? "Oda" : `Oda ${S.code}`, btn("Davet et", "invite"), btn(hideOn() ? "Kodu göster" : "Kodu gizle", "hide"), btn("Nasıl oynanır?", "help"), me().team && on && !alone() ? btn("İzleyici ol", "watch") : null);
+  if (isHost() && on) group("Oyun", btn("Sırayı geç", "skip"), btn("Oyunu bitir", "lobby", {}, "risky"));
+  b.append(el("h3", "", "Oyuncular"), el("p", "", scoreText()));
   const ul = el("ul"); S.players.filter(p => p.team).sort((a, b) => a.team.localeCompare(b.team) * -1 || (a.role === "spy" ? -1 : 1)).forEach(p => {
     const li = person(p); if (!alone()) li.classList.add(p.team);
     if (!alone()) li.firstChild.append(el("small", "", ` ${p.role === "spy" ? "şef" : "ajan"}${p.perk ? ", " + Roles[p.perk].name : ""}`)); ul.append(li);
   });
-  S.players.filter(p => !p.team).forEach(p => ul.append(person(p)));
-  b.append(ul);
-  if (me().team && S.phase !== "over" && !alone()) b.append(btn("İzleyici ol", "watch"));
-  b.append(btn("Odadan çık", "leave"));
+  S.players.filter(p => !p.team).forEach(p => { const li = person(p); if (!alone()) li.firstChild.append(el("small", "", " izliyor")); ul.append(li); });
+  b.append(ul, btn("Odadan çık", "leave", {}, "risky"));
 }
 
 /* ---- kâğıt ve ipucu geçmişi ---- */
@@ -614,6 +661,8 @@ function zoom(c) {
   $("saveOne").onclick = () => saveImage(d.querySelector("canvas"), "cizim");
   d.showModal();
 }
+/* Telefonda tahmin ederken küçük duran çizime dokununca büyür. Sabotaj varken büyümez, yoksa etkisi kalmazdı. */
+$("paper").addEventListener("click", e => { const g = $("game").classList; if (S && !roomy.matches && g.contains("tight") && !g.contains("has-tabs") && !words() && !S.paused && !e.target.closest("button")) sab.desk.size ? toast("Sabotaj sürerken büyütülemez.") : zoom(S.clues.find(c => c.id === S.clue.id) || { by: "", team: S.turn, guesses: [], ...S.clue }); });
 $("manage").onclick = e => { if (e.target === $("manage")) $("manage").close(); };
 $("help").onclick = e => { if (e.target === $("help")) $("help").close(); };
 $("zoom").onclick = e => { if (e.target === $("zoom")) $("zoom").close(); };

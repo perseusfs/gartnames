@@ -468,3 +468,16 @@ test("mürekkep bitince süre biter: sayı seçiliyse hemen tahmin, değilse se�
   const d = setup(); d.r.draw(d.spy(), d.r.clue.id, { k: "f", c: 2, p: [5, 5] }); assert.equal(d.r.phase, "drawing");
   const e = kaos(); e.perk(e.spy(), "ressam"); e.r.setDraft(e.spy(), 2); drain(e.r, e.spy()); assert.equal(e.r.phase, "drawing", "kullanılmamış Ressam beklenir"); e.r.perk(e.spy(), e.id()); drain(e.r, e.spy()); assert.equal(e.r.phase, "guessing");
 });
+
+test("Kaos rol kartı: herkes okuyana kadar süre bekler, 15 saniyede kendiliğinden başlar", () => {
+  const mk = () => { const g = kaos(); g.r.toLobby(g.r.hostId); g.r.start(g.r.hostId, true); return g; };
+  let g = mk(), ids = [...g.r.players.keys()]; const t = g.r.view(ids[0]);
+  assert.equal(t.paused, true); assert.deepEqual(t.intro, { wait: true, n: 4 }); assert.equal(t.remaining, 90_000);
+  g.tick(3000); assert.equal(g.r.roleSeen(ids[0]), true); assert.equal(g.r.roleSeen(ids[0]), false); assert.deepEqual(g.r.view(ids[0]).intro, { wait: false, n: 3 });
+  assert.equal(g.r.draw(g.spy(), g.r.clue.id, { k: "b", c: 1, s: 1, p: [5, 5] }), null, "beklerken çizilmez");
+  g.r.players.get(ids[3]).connected = false; g.r.roleSeen(ids[1]); g.r.roleSeen(ids[2]); // kopan beklenmez
+  assert.equal(g.r.paused, null); assert.equal(g.r.view(ids[0]).intro, null); assert.equal(g.r.view(ids[0]).remaining, 90_000);
+  g = mk(); g.tick(14_000); assert.equal(g.r.timeout(), false); g.tick(1001); assert.equal(g.r.timeout(), true); assert.equal(g.r.phase, "drawing"); assert.equal(g.r.view(ids[0]).remaining, 90_000);
+  g = mk(); g.r.pause(g.r.hostId); assert.equal(g.r.paused, null);
+  const s = setup(); s.r.toLobby(s.r.hostId); s.r.start(s.r.hostId, true); assert.equal(s.r.paused, null, "Kaos dışında beklenmez");
+});

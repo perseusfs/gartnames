@@ -26,7 +26,7 @@
     <h1 class="mark" aria-label="Uydur"><span aria-hidden="true"><i class="b">U</i><i>Y</i><i class="r">D</i><i class="torn"><svg viewBox="0 0 100 125" preserveAspectRatio="none"><path d="M0 2.500L12 0L25 3.100L40 .6L55 3.800L70 0L86 2.800L100 .5L100 124.500L86 122.200L70 125L55 121.200L40 124.400L25 121.900L12 125L0 122.500Z"/></svg><b>U</b></i><i>R</i></span></h1>
     <p class="lead">İpucu bul, kartlara uydur.</p>
     <ul class="modes" aria-label="Oyun modları">
-      <li><b>Sade</b>Tek ipucu, birkaç kart</li><li><b>Sabotaj</b>Rakibin ekranını boz</li><li><b>Kaos</b>Bomba, takas ve roller</li><li><b>Yarış</b>Takım yok, herkes tek</li><li><b>Yasak</b>Yasak kelimeyi söyleme</li><li><b>Harf</b>Kelime türet, 2 kişi yeter</li>
+      <li><b>Sade</b>Tek ipucu, birkaç kart</li><li><b>Sabotaj</b>Rakibin ekranını boz</li><li><b>Kaos</b>Bomba, takas ve roller</li><li><b>Yarış</b>Takım yok, herkes tek</li><li><b>Yasak</b>Yasak kelimeyi söyleme</li><li><b>Bomba</b>Patlamadan başkasına geçir</li><li><b>Harf</b>Kelime türet, 2 kişi yeter</li>
     </ul>
     <form id="entry" class="entry">
       <div class="who-field"><label for="name">Adın</label><input id="name" maxlength="16" autocomplete="nickname" required></div>
@@ -44,11 +44,11 @@
 
   <main id="lobby" class="lobby" hidden>
     <header class="lobby-head">
-      <h1 class="mark small" aria-label="Uydur"><span aria-hidden="true"><i class="b">U</i><i>Y</i><i class="r">D</i><i class="torn"><svg viewBox="0 0 100 125" preserveAspectRatio="none"><path d="M0 2.500L12 0L25 3.100L40 .6L55 3.800L70 0L86 2.800L100 .5L100 124.500L86 122.200L70 125L55 121.200L40 124.400L25 121.900L12 125L0 122.500Z"/></svg><b>U</b></i><i>R</i></span></h1>
+      <h1 class="home-line"><button type="button" class="mark small home" data-act="home" aria-label="Uydur, ana menüye dön" title="Ana menüye dön"><span aria-hidden="true"><i class="b">U</i><i>Y</i><i class="r">D</i><i class="torn"><svg viewBox="0 0 100 125" preserveAspectRatio="none"><path d="M0 2.500L12 0L25 3.100L40 .6L55 3.800L70 0L86 2.800L100 .5L100 124.500L86 122.200L70 125L55 121.200L40 124.400L25 121.900L12 125L0 122.500Z"/></svg><b>U</b></i><i>R</i></span></button></h1>
       <p class="code-line">Oda <b id="lobbyCode"></b> <button type="button" class="link" id="hideBtn" data-act="hide"></button></p>
       <button class="btn quiet" data-act="help">Nasıl oynanır?</button>
       <button class="btn quiet" data-act="leave">Odadan çık</button>
-      <button class="btn" data-act="invite"><i data-ic="copy"></i>Davet bağlantısını kopyala</button>
+      <button class="btn" data-act="invite"><i data-ic="copy"></i><span id="inviteText">Davet bağlantısını kopyala</span></button>
     </header>
     <div class="lobby-grid">
       <div class="lobby-left">
@@ -70,24 +70,31 @@
           <ol class="tn-word"><li>Şefler sırayla <b>sesli</b> anlatır. Kelimeyi ve beş yasağı şef ile rakip görür.</li><li>Takımı bilince şef <b>Bildiler</b>'e basar, +1. Turda üç pas hakkı var.</li><li>Yasak kelime çıkarsa rakip <b>Yasak!</b> der, −1.</li></ol>
           <ol class="tn-draw"><li>İki şefe aynı anda aynı kelime gelir, ikisi de çizer.</li><li>Takımlar yalnızca kendi şefini görür, tahminini <b>yazar</b>.</li><li>İlk bilen takım +1 alır, iki çizim yan yana açılır.</li></ol>
           <p>Her turda şef değişir. <span class="tn-word">Maç, iki takım eşit sayıda anlatınca biter.</span></p></section>
+        <section id="bombNote" class="race-note" hidden><h2>Nasıl oynanır?</h2>
+          <ol class="b-iki"><li>İki harf gelir. İçinde o iki harf <b>yan yana</b> geçen bir kelime yaz, bomba sıradakine geçsin: AR için KARGA.</li><li>Fitilin ne zaman biteceğini kimse bilmez. Kimde patlarsa bir canı gider, <b>son kalan kazanır</b>.</li></ol>
+          <ol class="b-zincir"><li>Kelimen, öncekinin <b>son iki harfiyle</b> başlasın: KİTAP, APARTMAN, ANAHTAR. O harflerle kelime yoksa tek harf gelir.</li><li>Rakibine zor bir son bırakmak serbest.</li><li>Fitilin ne zaman biteceğini kimse bilmez. Kimde patlarsa bir canı gider, <b>son kalan kazanır</b>.</li></ol>
+          <ol class="b-yasak"><li>İstediğin kelimeyi yaz, en az dört harf olsun. Ama bomba her el değiştirdiğinde <b>bir harf yasaklanır</b>.</li><li>Patlayınca yasaklar sıfırlanır.</li><li>Fitilin ne zaman biteceğini kimse bilmez. Kimde patlarsa bir canı gider, <b>son kalan kazanır</b>.</li></ol>
+          <ol class="b-kategori"><li>Bir konu gelir: hayvan, meslek, ülke... Söylenmemiş bir cevap yaz. Konu bomba patlayınca değişir.</li><li>Cevap listede yoksa diğerleri <b>Sayılır</b> diyebilir, o zaman geçer.</li><li>Fitilin ne zaman biteceğini kimse bilmez. Kimde patlarsa bir canı gider, <b>son kalan kazanır</b>.</li></ol>
+          <p class="b-iki b-zincir b-yasak">Kelimeler sözlükten denetlenir, yalın haliyle yazılır: KART olur, KARTI olmaz. Yazılan kelime bir daha kullanılmaz.</p></section>
         <section id="letterNote" class="race-note" hidden><h2>Nasıl oynanır?</h2>
           <ol class="k-karisik"><li>Bir kelimenin harfleri karışık gelir. İlk doğru yazan <b>3 puan</b> alır.</li><li>10 saniye sonra kategorisi görünür, bilen 2 puan alır.</li><li>20 saniye sonra ilk harfi açılır, bilen 1 puan alır.</li></ol>
-          <ol class="k-bomba"><li>İki harf gelir. İçinde o iki harf <b>yan yana</b> geçen bir kelime yaz, bomba sıradakine geçsin: AR için KARGA.</li><li>Bombanın ne zaman patlayacağını kimse bilmez. Kimde patlarsa bir canı gider.</li><li>Yazılan kelime bir daha kullanılmaz. Son kalan kazanır.</li></ol>
           <ol class="k-ayni"><li>Herkese aynı 8 harf gelir, 60 saniyede olabildiğince kelime yazarsın.</li><li>Uzun kelime daha değerli: 3 harf 1, 4 harf 2, 5 harf 3, 6 harf 5, 7 ve üstü <b>8 puan</b>.</li><li>İki kişinin birden bulduğu kelime kimseye puan vermez.</li></ol>
-          <p class="k-bomba k-ayni">Kelimeler sözlükten denetlenir, yalın haliyle yazılır: KART olur, KARTI olmaz.</p></section>
+          <p class="k-ayni">Kelimeler sözlükten denetlenir, yalın haliyle yazılır: KART olur, KARTI olmaz.</p></section>
         <section id="raceNote" class="race-note" hidden><h2>Bir tur nasıl geçer?</h2>
           <ol><li><b>Şef</b> yedi renkli karttan 1-3 hedef seçer, tek ipucu verir.</li><li><b>Diğerleri</b> gizlice seçip kilitler. Kilit değişmez.</li><li>Süre bitince herkesin seçimi birlikte açılır, şeflik sıradakine geçer.</li></ol>
           <p>Doğru kart +1, yanlış −1, siyah −3. Turun en iyisine +2, eşitse önce kilitleyene. Şef, hedefi en az yarınız bulduysa +1, hepiniz bulduysa +2 alır.</p>
           <p id="elimNote">Hayatta kal açık: herkes birer kez şef olunca sonuncu elenir. Hayalet olur, her turda bedava bir sabotaj atar.</p></section>
       </div>
+      <section id="brief" class="box brief" hidden></section>
       <fieldset id="settings" class="settings">
         <section class="box">
           <h2 id="modeTitle">Oyun modu</h2>
           <div class="seg wide" role="radiogroup" aria-label="İpucu türü" id="clueSeg">
             <label><input type="radio" name="clue" value="draw"><span><i data-ic="pencil"></i>Çizimli</span></label><label><input type="radio" name="clue" value="word"><span><i data-ic="word"></i>Kelimeli</span></label>
           </div>
+          <div class="seg wide four" role="radiogroup" aria-label="Bomba oyunu" id="bombSeg" hidden><label><input type="radio" name="bombKind" value="iki"><span>İki Harf</span></label><label><input type="radio" name="bombKind" value="zincir"><span>Zincir</span></label><label><input type="radio" name="bombKind" value="yasak"><span>Yasak Harf</span></label><label><input type="radio" name="bombKind" value="kategori"><span>Kategori</span></label></div>
           <div class="seg wide" role="radiogroup" aria-label="Harf oyunu" id="letterSeg" hidden>
-            <label><input type="radio" name="letterKind" value="karisik"><span>Karışık</span></label><label><input type="radio" name="letterKind" value="bomba"><span>Bomba</span></label><label><input type="radio" name="letterKind" value="ayni"><span>Aynı Harfler</span></label>
+            <label><input type="radio" name="letterKind" value="karisik"><span>Karışık</span></label><label><input type="radio" name="letterKind" value="ayni"><span>Aynı Harfler</span></label>
           </div>
           <div class="tiers" role="radiogroup" aria-labelledby="modeTitle" id="tiers">
             <label><input type="radio" name="tier" value="plain"><span><b>Sade</b>25 kart. Tek ipucu, birkaç kart.</span></label>
@@ -95,6 +102,7 @@
             <label><input type="radio" name="tier" value="chaos"><span><b>Kaos</b>36 kart. Sabotaj, bomba ve roller.</span></label>
             <label><input type="radio" name="tier" value="race"><span><b>Yarış</b>Takım yok, tek şef. 3 kişiyle de olur.</span></label>
             <label><input type="radio" name="tier" value="tabu"><span><b>Yasak</b>Kart yok. Anlat ya da çiz, takımın bilsin.</span></label>
+            <label><input type="radio" name="tier" value="bomb"><span><b>Bomba</b>Kelimeyi bul, bombayı geçir. 2 kişiyle de olur.</span></label>
             <label><input type="radio" name="tier" value="letters"><span><b>Harf</b>Kelime türet. 2 kişiyle de olur.</span></label>
           </div>
         </section>
@@ -108,9 +116,9 @@
           <div class="set only m-tabu"><span>Kazanma puanı</span><div class="seg" role="radiogroup" data-set="tabuGoal"><label><input type="radio" name="tabuGoal" value="10"><span>10</span></label><label><input type="radio" name="tabuGoal" value="15"><span>15</span></label><label><input type="radio" name="tabuGoal" value="20"><span>20</span></label><label><input type="radio" name="tabuGoal" value="30"><span>30</span></label></div></div>
           <div class="set only m-tabu"><span>Sabotaj</span><div class="seg" role="radiogroup" data-set="tabuSab"><label><input type="radio" name="tabuSab" value="1"><span>Açık</span></label><label><input type="radio" name="tabuSab" value="0"><span>Kapalı</span></label></div></div>
           <div class="set only m-letters k-karisik"><span>Kazanma puanı</span><div class="seg" role="radiogroup" data-set="letterGoal"><label><input type="radio" name="letterGoal" value="10"><span>10</span></label><label><input type="radio" name="letterGoal" value="20"><span>20</span></label><label><input type="radio" name="letterGoal" value="30"><span>30</span></label><label><input type="radio" name="letterGoal" value="40"><span>40</span></label></div></div>
-          <div class="set only m-letters k-bomba"><span>Can</span><div class="seg" role="radiogroup" data-set="lives"><label><input type="radio" name="lives" value="2"><span>2</span></label><label><input type="radio" name="lives" value="3"><span>3</span></label><label><input type="radio" name="lives" value="5"><span>5</span></label></div></div>
+          <div class="set only m-bomb"><span>Can</span><div class="seg" role="radiogroup" data-set="lives"><label><input type="radio" name="lives" value="2"><span>2</span></label><label><input type="radio" name="lives" value="3"><span>3</span></label><label><input type="radio" name="lives" value="5"><span>5</span></label></div></div>
           <div class="set only m-letters k-ayni"><span>Tur sayısı</span><div class="seg" role="radiogroup" data-set="rounds"><label><input type="radio" name="rounds" value="3"><span>3</span></label><label><input type="radio" name="rounds" value="5"><span>5</span></label><label><input type="radio" name="rounds" value="7"><span>7</span></label></div></div>
-          <div class="set only m-letters "><span>Sabotaj</span><div class="seg" role="radiogroup" data-set="letterSab"><label><input type="radio" name="letterSab" value="1"><span>Açık</span></label><label><input type="radio" name="letterSab" value="0"><span>Kapalı</span></label></div></div>
+          <div class="set only m-letters m-bomb"><span>Sabotaj</span><div class="seg" role="radiogroup" data-set="letterSab"><label><input type="radio" name="letterSab" value="1"><span>Açık</span></label><label><input type="radio" name="letterSab" value="0"><span>Kapalı</span></label></div></div>
           <div class="set only m-team m-tabu"><span>Seri</span><div class="seg" role="radiogroup" data-set="series"><label><input type="radio" name="series" value="1"><span>1</span></label><label><input type="radio" name="series" value="3"><span>3</span></label><label><input type="radio" name="series" value="5"><span>5</span></label><label><input type="radio" name="series" value="7"><span>7</span></label></div></div>
           <details class="more" id="more"><summary>Kelimeler ve diğer ayarlar</summary>
             <div class="times">
@@ -137,6 +145,7 @@
       <div class="status">
         <h1 id="status"></h1>
         <p id="last" aria-live="polite"></p>
+        <p id="hint" class="hint"></p>
       </div>
       <ol id="racers" class="racers" aria-label="Puanlar" hidden></ol>
       <div class="clock"><div id="timer" class="timer" role="timer"></div><button type="button" class="pause-btn" id="pauseBtn" data-act="pause" hidden></button></div>
@@ -163,7 +172,7 @@
       </section>
       <div id="actions" class="actions"></div>
     </section>
-    <div id="chefTabs" class="tabs chef-tabs" hidden><button type="button" data-tab="pick">Hedef seç</button><button type="button" data-tab="draw">Çiz</button></div>
+    <div id="chefTabs" class="tabs chef-tabs" hidden><button type="button" data-tab="pick">Kartlar</button><button type="button" data-tab="draw">Çiz</button></div>
     <section class="draw-side">
       <div id="secret" class="secret" hidden></div>
       <div class="paper" id="paper">
@@ -201,6 +210,7 @@
     <ol id="ltPlayers" class="lt-players" aria-label="Oyuncular"></ol>
     <section id="ltStage" class="lt-stage">
       <div id="ltTop" class="lt-hint"></div>
+      <div id="ltClaim" class="lt-claim" role="status" hidden></div>
       <div id="ltTiles" class="tiles" role="group" aria-label="Harfler" hidden></div>
       <div id="ltBomb" class="bomb" hidden>
         <svg viewBox="0 0 300 320" aria-hidden="true"><path class="fuse" d="M206 78C222 34 262 60 250 22" fill="none" stroke="#c6d6cd" stroke-width="9" stroke-linecap="round"/><path class="spark" d="M250 0l6 14 15-3-9 12 11 11-16-1-4 15-8-13-14 6 5-14-12-9 15-2z" fill="#e3b95b"/><path d="M176 62l44 26-20 34-44-26z" fill="#050807"/><circle cx="142" cy="190" r="122" fill="#050807"/><path d="M62 150a92 92 0 0 1 46-50" fill="none" stroke="#33453d" stroke-width="13" stroke-linecap="round"/></svg>
@@ -226,11 +236,17 @@
   <dialog id="manage" aria-labelledby="manageTitle"><h2 id="manageTitle"></h2><div></div><form method="dialog"><button class="btn">Vazgeç</button></form></dialog>
   <dialog id="help" class="help" aria-labelledby="helpTitle">
     <h2 id="helpTitle" tabindex="-1" autofocus>Nasıl oynanır?</h2>
+    <div id="helpTabs" class="help-tabs" role="group" aria-label="Mod"><button type="button" data-m="plain">Sade</button><button type="button" data-m="sab">Sabotaj</button><button type="button" data-m="chaos">Kaos</button><button type="button" data-m="race">Yarış</button><button type="button" data-m="tabu">Yasak</button><button type="button" data-m="bomb">Bomba</button><button type="button" data-m="letters">Harf</button></div>
+    <section data-m="plain sab chaos">
     <p>En az dört kişi gerekir. Her takımda bir şef vardır, kalanlar ajandır. Kendi kartlarının hepsini önce açan takım kazanır.</p>
+    </section>
+    <section data-m="plain sab chaos">
     <h3>Şefsen</h3>
     <p>Kartların renklerini yalnızca şefler görür. Takımının birkaç kartını birden anlatan bir ipucu ver, kaç kart olduğunu seç ve gönder.</p>
     <p><b>Çizimli modda</b> ipucunu çizersin, harf ve rakam yasak. Mürekkebin sınırlıdır: geri alınca geri gelir, silgiyle silince gelmez. <b>Kelimeli modda</b> tek kelime yazarsın, tahtada duran kelimeler ve ekli halleri yasak.</p>
     <p><b>+N:</b> Takımın önceki ipuçlarından bilemediği kartlar varsa ekle. "Hayvan 3 +2", bu ipucundan 3, eskilerden 2 kart demek.</p>
+    </section>
+    <section data-m="plain sab chaos">
     <h3>Ajansan</h3>
     <p>İstediğin kadar kart işaretle, takımın da görür. Emin olunca kartın köşesindeki <b>✓</b> ile aç. Söylenen sayıdan bir fazla kart açabilirsin.</p>
     <ul class="legend">
@@ -240,41 +256,64 @@
       <li><i class="chip assassin"></i>Siyah: oyunu hemen kaybedersin.</li>
     </ul>
     <p><b>Mürekkep:</b> Bitince şefin süresi de biter, tahmin başlar. Kart sayısı seçilmediyse bunun için 5 saniye kalır.</p>
-    <h3>Sabotaj ve Kaos modları</h3>
+    </section>
+    <section data-m="sab chaos">
+    <h3>Sabotaj</h3>
     <p><b>Kasa:</b> Doğru kart +1, ipucundaki sayının tamamını bilmek +1, rakibin yanlış kartı +1, tura üç kart geride başlamak +1. Kasa en çok 8 tutar.</p>
     <p><b>Sabotaj:</b> Sıra rakipteyken her ipucunda sana rastgele 6 sabotaj çıkar, birini atarsın. Kalıcı olanlar o aşama bitene kadar sürer. 6 ve 7 puanlıklar hep açıktır.</p>
     <p><b>Kalkan ve ayna:</b> Sıra sizdeyken alırsınız, rakip görmez. Kalkan ilk sabotajı boşa düşürür, ayna rakibe geri yollar. Sabotaj gelmezse puan yanar.</p>
     <div id="helpSab" class="help-list"></div>
-    <h3>Yalnızca Kaos'ta</h3>
+    </section>
+    <section data-m="chaos">
+    <h3>Kaos'a özel</h3>
     <p><b>Bomba, 4 puan:</b> Sırasını bekleyen şef, tarafsız bir karta gizlice koyar. Kim açarsa sonraki ipucu sırasını kaybeder, kendi takımı da olabilir.</p>
     <p><b>Can yeleği, 8 puan, bir kez:</b> Siyah kart açılınca oyun bitmez, yalnızca sıra geçer. Önceden alınmalıdır.</p>
     <p><b>Takas, 4 puan, bir kez:</b> Sırası gelen şef, bir kartını tarafsız bir kartla değiştirir.</p>
     <p><b>Riskli tahmin:</b> Sayı bittikten sonraki ek kart doğruysa size 2 puan, yanlışsa rakibe 2 puan.</p>
     <p><b>Roller:</b> Oyun başında herkese biri çıkar, herkes görür, oyunda bir kez kullanılır.</p>
     <div id="helpRoles" class="help-list"></div>
+    </section>
+    <section data-m="race">
     <h3>Yarış modu</h3>
     <p>En az üç kişi, takım yok. Şef her tur değişir, tahtadaki kelimeler de yenilenir. Şef yedi renkli karttan 1-3 hedef seçer ve tek ipucu verir. Diğerleri en çok hedef sayısı kadar kart seçip <b>kilitler</b>. Kimse başkasının seçimini görmez; süre bitince ya da herkes kilitleyince hepsi açılır.</p>
     <p><b>Puan:</b> Doğru kart +1, yanlış −1, siyah −3. Turun en iyisine +2, eşitse önce kilitleyene. Şef, her hedef için en az yarısı bulduysa +1, herkes bulduysa +2 alır. Seçilen puana ulaşan kazanır, başta eşitlik varsa bir tur daha oynanır.</p>
     <p><b>Hayatta kal:</b> Herkes birer kez şef olunca sonuncu elenir ve hayalet olur. Hayalet kazanamaz, ipucu vermez; her turda bedava bir sabotaj atar, tahminde kime atacağını seçer. Üç kişi kalınca eleme durur.</p>
+    </section>
+    <section data-m="tabu">
     <h3>Yasak modu</h3>
     <p>İki takım, her takımda en az iki kişi. Her turda şef değişir. Seçilen puana önce ulaşan takım kazanır.</p>
     <p><b>Kelimeli:</b> Şefler sırayla, sesli anlatır. Kelimeyi ve beş yasağı anlatan şef ile rakip takım görür. Bilinince şef <b>Bildiler</b>'e basar, +1. Turda üç pas hakkı var. Yasak kelime ya da kökü söylenirse rakip <b>Yasak!</b> der, −1. Yanlış basılanı oda sahibi geri alır. Maç, iki takım eşit sayıda anlatınca biter.</p>
     <p><b>Çizimli:</b> İki şef aynı kelimeyi aynı anda çizer. Takımlar yalnızca kendi şefini görür ve tahminini yazar. İlk bilen takım +1 alır. Büyük harf, boşluk ve Türkçe harf farkı sayılmaz.</p>
     <p><b>Sabotaj:</b> Kelimelide bekleyen takım anlatana atar, çizimlide ajanlar rakip şefe. Tur sonunda iki kasaya da +1 gelir, çizimlide biri bildiyse yalnızca kaybedene. Yakalanan her yasak +1.</p>
+    </section>
+    <section data-m="bomb">
+    <h3>Bomba modu</h3>
+    <p>Takım yok, iki kişiyle de oynanır. Bomba sendeyken doğru bir kelime yaz, sıradakine geçsin. Fitil gizlidir. Kimde patlarsa canı gider, son kalan kazanır. Elenenler sabotaj atmaya devam eder.</p>
+    <p><b>İki Harf:</b> Verilen iki harf kelimede yan yana geçsin. AR için KARGA.</p>
+    <p><b>Zincir:</b> Kelime, öncekinin son iki harfiyle başlasın. O harflerle başlayan yeterince kelime yoksa tek harf gelir.</p>
+    <p><b>Yasak Harf:</b> En az dört harfli bir kelime. Bomba her el değiştirdiğinde bir harf yasaklanır, patlayınca sıfırlanır.</p>
+    <p><b>Kategori:</b> Konuya uyan, söylenmemiş bir cevap. Listede yoksa diğer oyuncular “Sayılır” derse geçer: üç kişiye kadar bir, daha kalabalıkta iki onay yeter.</p>
+    <p><b>Sabotaj:</b> 2 puanla başlarsın, her doğru kelime ve her patlama puan getirir. Bombayı tutana atılır, 1 puanlık olan soruyu değiştirir.</p>
+    </section>
+    <section data-m="letters">
     <h3>Harf modu</h3>
-    <p>Takım yok, iki kişiyle de oynanır. Üç oyundan birini seçersiniz.</p>
+    <p>Takım yok, iki kişiyle de oynanır. İki oyundan birini seçersiniz.</p>
     <p><b>Karışık:</b> Karışık harflerden kelimeyi ilk bilen 3 puan alır. 10 saniye sonra kategorisi görünür ve kelime 2 puana, 20 saniye sonra ilk harfi açılır ve 1 puana düşer. Aynı harflerden çıkan başka bir kelime de sayılır.</p>
-    <p><b>Bomba:</b> Sırası gelen, verilen iki harfin yan yana geçtiği bir kelime yazar ve bombayı geçirir. Kimde patlarsa canı gider, son kalan kazanır. Elenenler sabotaj atmaya devam eder.</p>
     <p><b>Aynı Harfler:</b> Herkese aynı 8 harf, 60 saniye. Uzun kelime daha çok puan verir, iki kişinin bulduğu kelime sayılmaz.</p>
-    <p><b>Sabotaj:</b> 2 puanla başlarsın. Karışık'ta bilemeyen, Bomba'da kelime yazan, Aynı Harfler'de her tur herkes puan alır. Turda bir sabotaj atılır.</p>
+    <p><b>Sabotaj:</b> 2 puanla başlarsın. Karışık'ta bilemeyen, Aynı Harfler'de her tur herkes puan alır. Turda bir sabotaj atılır.</p>
+    </section>
+    <section data-m="plain sab chaos">
     <h3>Seri ve itiraz</h3>
     <p>Oda sahibi 1, 3, 5 ya da 7 oyunluk seri seçer, yarıdan fazlasını alan kupayı kaldırır. Rakip şef kurala aykırı bir ipucu görürse itiraz edebilir; ipucunu veren şef kabul ederse sıra geçer.</p>
     <p class="fine">0 "bu ipucu bizim kartlarımızla ilgili değil", ∞ "önceki ipuçlarına da bakın" demektir. İkisinde de tahmin sınırsızdır.</p>
+    </section>
     <p class="fine">Üyelik ve reklam yok. Adın ve odan kendi tarayıcında saklanır; çizimler oda kapanınca sunucudan silinir. <a href="/lisanslar.txt" target="_blank" rel="noopener">Kaynaklar ve lisanslar</a></p>
     <form method="dialog"><button class="btn">Kapat</button></form>
   </dialog>
   <div id="noises" class="noises" aria-hidden="true"></div>
   <div id="perkCard" class="perk-card" role="status" hidden></div>
+  <div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="Rolün" hidden></div>
+  <dialog id="sure" aria-labelledby="sureTitle"><h2 id="sureTitle"></h2><p></p><form method="dialog"><button class="btn" value="no">Vazgeç</button><button class="btn danger" value="yes"></button></form></dialog>
   <div id="banner" class="banner" aria-hidden="true"></div>
   <div id="toast" class="toast" role="alert" hidden></div>
   <div id="offline" class="offline" hidden>Bağlantı koptu, yeniden bağlanılıyor…</div>

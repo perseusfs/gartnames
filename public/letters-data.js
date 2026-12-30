@@ -5,6 +5,10 @@
 })(typeof self !== "undefined" ? self : this, function () {
   return {
     KINDS: { karisik: "Karışık", bomba: "Bomba", ayni: "Aynı Harfler" },
+    /* Bomba modunun oyunları */
+    BOMBS: { iki: "İki Harf", zincir: "Zincir", yasak: "Yasak Harf", kategori: "Kategori" },
+    /* 1 puanlık sabotaj Bomba'da soruyu değiştirir */
+    TWIST: { iki: "Harfi değiştir", zincir: "Harfi değiştir", yasak: "Harf yasakla", kategori: "Konuyu değiştir" },
     GOALS: [10, 20, 30, 40], LIVES: [2, 3, 5], ROUNDS: [3, 5, 7],
     /* Aynı Harfler: uzun kelime daha çok puan */
     points: n => (n < 3 ? 0 : n >= 7 ? 8 : [1, 2, 3, 5][n - 3]),

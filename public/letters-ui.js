@@ -19,12 +19,12 @@ function renderLetters() {
   $("pauseBtn").hidden = !isHost() || !on; $("pauseBtn").replaceChildren(icon(S.paused ? "play" : "pause", 20)); $("pauseBtn").setAttribute("aria-label", S.paused ? "Oyunu sürdür" : "Oyunu durdur");
   document.title = on && holding() ? "● Bomba sende" : "Uydur";
   ltTitle(L, on, over, bomb); ltPlayers(L, on); ltTiles(); ltBomb(L, on, bomb);
-  $("ltForm").hidden = !canWrite(); $("ltMix").hidden = bomb; $("ltInput").placeholder = bomb ? (holding() ? (hitNow() === "sis" ? "Hatırlıyorsan yaz" : `İçinde ${up(L.prompt || "")} geçen bir kelime`) : "Sıra sana gelince yaz") : L.kind === "ayni" ? "Bir kelime yaz" : "Kelimeyi yaz";
+  $("ltForm").hidden = !canWrite(); $("ltMix").hidden = bomb; $("ltInput").placeholder = bomb ? (holding() ? (hitNow() === "sis" ? "Hatırlıyorsan yaz" : askFor(L)) : "Sıra sana gelince yaz") : L.kind === "ayni" ? "Bir kelime yaz" : "Kelimeyi yaz";
   ltList(L, on); ltResult(L, over); ltActions(L, over); ltSab(L, on); ltEffect();
 }
 function ltTitle(L, on, over, bomb) {
   const last = $("ltLast"), goal = L.kind === "karisik" ? `${S.settings.letterGoal} puana ulaşan kazanır` : bomb ? "Son kalan kazanır" : `Tur ${L.n}, toplam ${S.settings.rounds} tur`;
-  $("ltStatus").textContent = over ? `${L.winner?.name || "Kimse"} kazandı` : S.paused ? "Oyun durduruldu" : S.phase === "ready" ? Harf.KINDS[L.kind]
+  $("ltStatus").textContent = over ? `${L.winner?.name || "Kimse"} kazandı` : S.paused ? "Oyun durduruldu" : S.phase === "ready" ? (bomb ? Harf.BOMBS[L.sub] : Harf.KINDS[L.kind])
     : S.phase === "reveal" ? (bomb ? "Bomba patladı" : L.kind === "ayni" ? "Kelimeler açıldı" : L.result?.id ? `${L.result.id === S.me ? "Bildin" : `${L.result.name} bildi`}` : "Kimse bilemedi")
     : bomb ? (holding() ? "Bomba sende" : `Bomba: ${nameOf(L.turn)}`) : L.kind === "ayni" ? "Kelime türet" : "Hangi kelime?";
   last.textContent = over ? scoreText() + "." : S.phase === "ready" ? goal : L.kind === "karisik" && on ? `Şimdi bilen ${L.worth} puan alır` : goal;
@@ -37,7 +37,7 @@ function ltPlayers(L, on) {
   box.replaceChildren(...list.map(id => {
     const p = byId(id), dead = L.kind === "bomba" && !L.lives[id], turn = L.kind === "bomba" && L.turn === id && on, li = el("li", [id === S.me ? "me" : "", dead ? "gone" : "", turn ? "turn" : "", p.connected ? "" : "away"].join(" "));
     const b = el(aim && ok.includes(id) ? "button" : "div", "lt-p"); if (b.tagName === "BUTTON") { b.type = "button"; b.setAttribute("aria-pressed", LT.prey === id); b.title = "Sabotaj hedefi yap"; b.onclick = () => { LT.prey = id; ltPlayers(L, on); ltSab(L, on); }; }
-    b.append(el("span", "name", p.name)); if (L.hits[id]) { const i = icon(Harf.SAB[L.hits[id]].icon, 18); i.classList.add("hit"); b.append(i); }
+    b.append(el("span", "name", p.name)); if (id === S.me) b.append(el("em", "tag-me", "sen")); if (b.getAttribute("aria-pressed") === "true") b.append(el("em", "tag-prey", "hedef")); if (L.hits[id]) { const i = icon(Harf.SAB[L.hits[id]].icon, 18); i.classList.add("hit"); b.append(i); }
     if (L.counts && on) b.append(el("small", "", `${L.counts[id]} kelime`));
     if (L.kind === "bomba") { const h = el("span", "hearts"); h.setAttribute("aria-label", dead ? "elendi" : `${L.lives[id]} can`); if (dead) h.append("elendi"); else for (let i = 0; i < Math.max(S.settings.lives, L.lives[id]); i++) { const x = icon("heart", 17); if (i >= L.lives[id]) x.classList.add("off"); h.append(x); } b.append(h); }
     else { const g = S.phase === "reveal" ? (L.kind === "ayni" ? L.result?.rows.find(r => r.id === id)?.gain : L.result?.id === id ? L.result.pts : 0) : 0; if (g) b.append(el("em", "", `+${g}`)); b.append(el("b", "", L.scores[id])); }
@@ -60,16 +60,28 @@ function dimTiles() {
 }
 $("ltMix").onclick = () => { if (LT.order) { LT.order = shuffled(LT.order.length); ltTiles(); } if (matchMedia("(pointer: fine)").matches) $("ltInput").focus(); };
 /* ---- bomba ---- */
+const askFor = L => ({ iki: `İçinde ${up(L.prompt || "")} geçen bir kelime`, zincir: `${up(L.prompt || "")} ile başlayan bir kelime`, yasak: "Yasak harf geçmeyen bir kelime", kategori: "Bir cevap yaz" }[L.sub]);
+const GUIDE = { iki: "İki harfi yan yana içeren bir kelime yaz, bombayı geçir.", zincir: "Önceki kelimenin son iki harfiyle başlayan bir kelime yaz, bombayı geçir.", yasak: "Yasak harfleri kullanmadan bir kelime yaz. Her elde bir harf daha yasaklanır.", kategori: "Konuya uyan, söylenmemiş bir cevap yaz, bombayı geçir." };
+/* Listede olmayan cevap: bombayı tutmayanlar onaylar */
+function ltClaim(L, on) {
+  const box = $("ltClaim"), c = on && !S.paused && L.kind === "bomba" ? L.claim : null; box.hidden = !c; box.replaceChildren(); if (!c) return;
+  const p = el("p", "", holding() ? `${up(c.text)} listede yok, onay bekleniyor` : `${nameOf(L.turn)}: ${up(c.text)} sayılır mı?`);
+  p.append(el("small", "", holding() ? "Başka bir cevap da yazabilirsin." : c.left > 1 || c.mine ? `Listede yok, ${c.left} onay gerek` : "Listede yok, bir onay yeter")); box.append(p);
+  if (!holding() && L.inn) { const b = btn(c.mine ? "Onayladın" : "Sayılır", "vouch", {}, "main"); b.disabled = c.mine; box.append(b); }
+}
+acts.vouch = () => { const c = S?.letters?.claim; if (c) ask("vouch", { id: c.id }); };
 function ltBomb(L, on, bomb) {
-  const show = bomb && (on || S.phase === "reveal") && !S.paused; $("ltBomb").hidden = !show; $("ltBomb").classList.toggle("blown", S.phase === "reveal"); if (show) $("ltPrompt").textContent = up(on ? L.prompt : L.result.prompt);
-  const live = $("ltLive"); live.hidden = !bomb || !on || !!S.paused; if (!live.hidden) { if (LT.liveOf !== `${L.turn}:${L.prompt}`) { LT.liveOf = `${L.turn}:${L.prompt}`; LT.live = ""; } drawLive(); }
+  const show = bomb && (on || S.phase === "reveal") && !S.paused; $("ltBomb").hidden = !show; $("ltBomb").classList.toggle("blown", S.phase === "reveal"); if (show) { const p = $("ltPrompt"), t = (on ? L.prompt : L.result.prompt) || ""; p.textContent = L.sub === "kategori" ? t : up(t); p.className = L.sub === "kategori" ? (t.length > 14 ? "topic long" : "topic") : L.sub === "yasak" ? "banned" : ""; } ltClaim(L, on);
+  const live = $("ltLive"); live.hidden = !bomb || !on || !!S.paused; if (!live.hidden) { if (LT.liveOf !== `${L.turn}:${L.passes}:${L.n}`) { LT.liveOf = `${L.turn}:${L.passes}:${L.n}`; LT.live = ""; } drawLive(); }
   const top = $("ltTop"); top.replaceChildren(); if (S.paused) return top.append(el("b", "", "Oyun durdu"), el("span", "", "Harfler, oyun sürünce geri gelir."));
-  if (S.phase === "ready") return top.append(el("b", "", "Hazırlan"), el("span", "", { karisik: "Karışık harflerden kelimeyi ilk sen yaz.", bomba: "İki harfi yan yana içeren bir kelime yaz, bombayı geçir.", ayni: "Aynı 8 harften olabildiğince kelime çıkar." }[L.kind]));
+  if (S.phase === "ready") return top.append(el("b", "", "Hazırlan"), el("span", "", { karisik: "Karışık harflerden kelimeyi ilk sen yaz.", bomba: GUIDE[L.sub], ayni: "Aynı 8 harften olabildiğince kelime çıkar." }[L.kind]));
   if (L.kind === "karisik" && on) { if (L.cat) top.append(chip("Kategori", L.cat)); if (L.first) top.append(chip("İlk harf", up(L.first))); if (!L.cat) top.append(el("span", "", `${L.letters?.length || ""} harfli bir kelime`)); }
-  if (bomb && on && L.saved) { const c = el("span", "saved"), w = up(L.saved.w), p = up(L.saved.p), i = w.indexOf(p); c.append(`${nameOf(L.saved.who)}: `, w.slice(0, i), el("b", "", p), w.slice(i + p.length)); top.append(c); }
+  if (bomb && L.sub === "yasak" && (on ? L.ban : L.result?.ban)?.length) { const d = el("div", "bans"); d.setAttribute("aria-label", "Yasak harfler"); for (const c of on ? L.ban : L.result.ban) d.append(el("i", "", up(c))); top.append(d); }
+  if (bomb && on && L.saved && ["yasak", "kategori"].includes(L.sub)) { const c = el("span", "saved"); c.append(`${nameOf(L.saved.who)}: `, up(L.saved.w)); top.append(c); }
+  else if (bomb && on && L.saved) { const c = el("span", "saved"), w = up(L.saved.w), p = up(L.saved.p), i = L.sub === "zincir" ? w.length - Math.max(1, up(L.prompt || "").length) : w.indexOf(p); if (L.sub === "zincir") { c.append(`${nameOf(L.saved.who)}: `, w.slice(0, i), el("b", "", w.slice(i))); return top.append(c); } c.append(`${nameOf(L.saved.who)}: `, w.slice(0, i), el("b", "", p), w.slice(i + p.length)); top.append(c); }
 }
 const chip = (a, b) => { const c = el("span", "lt-chip"); c.append(el("small", "", a), el("b", "", b)); return c; };
-function drawLive() { const L = S.letters, me = holding(), t = me ? $("ltInput").value : LT.live; $("ltLive").textContent = t ? up(t) : me ? "Yaz ve gönder" : `${nameOf(L.turn)} düşünüyor`; $("ltLive").classList.toggle("empty", !t); }
+function drawLive() { const L = S.letters, me = holding(), t = me ? $("ltInput").value : LT.live; $("ltLive").textContent = t ? "" : me ? "Yaz ve gönder" : `${nameOf(L.turn)} düşünüyor`; if (t) for (const c of up(t)) $("ltLive").append(L.sub === "yasak" && (L.ban || []).some(b => up(b) === c) ? el("s", "", c) : c); $("ltLive").classList.toggle("empty", !t); }
 socket.on("typing", ({ id, text }) => { if (S?.letters?.turn === id && id !== S.me) { LT.live = text; if (!$("ltLive").hidden) drawLive(); } });
 /* ---- yazma ---- */
 function onType() { if (!S?.letters) return; dimTiles(); if ($("ltInput").value) miss(""); if (holding()) { socket.emit("typing", { text: $("ltInput").value }); drawLive(); } }
@@ -118,7 +130,7 @@ function ltSab(L, on) {
   head.append(el("h2", "", "Sabotaj"), el("b", "", `${L.purse} puanın var`));
   const say = L.used ? "Bu turda sabotajını attın." : bomb ? (who ? L.full.includes(who) ? "Bu turda sabotajını yedi." : `Hedef: ${nameOf(who)}` : "Bomba sende, önce onu geçir.") : who ? `Hedef: ${nameOf(who)}. Değiştirmek için oyuncuya dokun.` : "Herkes sabotajını yedi.";
   const row = el("div", "lt-powers");
-  for (const [type, d] of Object.entries(Harf.SAB)) { const b = el("button", "lt-power"); b.type = "button"; b.append(icon(d.icon, 26), el("span", "", bomb && type === "karistir" ? "Harfi değiştir" : d.name), el("b", "", d.cost)); b.disabled = wait > 0 || L.used || !who || L.full.includes(who) || L.purse < d.cost; b.onclick = () => ask("hit", { type, who }); row.append(b); }
+  for (const [type, d] of Object.entries(Harf.SAB)) { const b = el("button", "lt-power"); b.type = "button"; b.append(icon(d.icon, 26), el("span", "", bomb && type === "karistir" ? Harf.TWIST[S.letters.sub] : d.name), el("b", "", d.cost)); b.disabled = wait > 0 || L.used || !who || L.full.includes(who) || L.purse < d.cost; b.onclick = () => ask("hit", { type, who }); row.append(b); }
   box.replaceChildren(head, el("p", "", say), row);
 }
 function ltEffect() {
@@ -130,7 +142,7 @@ function ltEffect() {
 function announceLetters(was) {
   const L = S.letters, W = was.letters; if (!W) return;
   if (S.phase === "over") { if (was.phase !== "over") { banner("race", `${L.winner?.name || "Kimse"} kazandı`); Fx.play("win", 150); } return; }
-  if (L.notice && L.notice.id !== W.notice?.id) { const n = L.notice, d = Harf.SAB[n.type]; sticker(d.icon, `${n.by}: ${L.kind === "bomba" && n.type === "karistir" ? "Harfi değiştir" : d.name}. Hedef ${n.to}`); Fx.play(n.who === S.me ? (n.type === "dondur" ? "freeze" : "zap") : "flip"); }
+  if (L.notice && L.notice.id !== W.notice?.id) { const n = L.notice, d = Harf.SAB[n.type]; sticker(d.icon, `${n.by}: ${L.kind === "bomba" && n.type === "karistir" ? Harf.TWIST[L.sub] : d.name}. Hedef ${n.to}`); Fx.play(n.who === S.me ? (n.type === "dondur" ? "freeze" : "zap") : "flip"); }
   if (S.phase === "reveal" && was.phase === "letters") {
     if (L.kind === "bomba") { Fx.play("patlama"); if (!calm.matches) { $("ltStage").classList.remove("boom"); void $("ltStage").offsetWidth; $("ltStage").classList.add("boom"); } }
     else Fx.play(L.kind === "ayni" ? "clue" : L.result.id === S.me ? "good" : L.result.id ? "clue" : "bad"); return;

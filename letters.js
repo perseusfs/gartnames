@@ -1,6 +1,8 @@
 /* Harf modu: takım yok, 2 kişiden başlar. Üç oyun:
    Karışık: karışık harflerden kelimeyi ilk bilen puanı alır.
-   Bomba: içinde verilen iki harf yan yana geçen bir kelime yazıp bombayı devret.
+   Bomba (lobide ayrı mod): bir kelime yazıp bombayı devret. Dört oyunu var (settings.bombKind):
+     iki: içinde verilen iki harf yan yana geçsin. zincir: öncekinin son iki harfiyle başlasın.
+     yasak: her el bir harf yasaklanır. kategori: konuya uyan, söylenmemiş bir cevap.
    Aynı Harfler: herkese aynı 8 harf, 60 saniye; iki kişinin bulduğu kelime sayılmaz.
    Metotlar yalnızca oda Harf'teyken Room'dakilerin yerine geçer (game.js sonundaki install). */
 const crypto = require("crypto");
@@ -13,6 +15,7 @@ const MIX = { step: 10, len: 30, show: 5 }; // 10. saniyede kategori, 20.'de ilk
 const SAME = { len: 60, show: 16, n: 8 };
 const FUSE = [16, 34];                 // bombanın gizli fitili (sn)
 const HOLD = 5000, HOLD_MIN = 2000;    // bombayı yeni alana kalan en az süre
+const BAN = { min: 4, left: 60 };        // Yasak Harf: en kısa kelime; geriye en az bu kadar bilinen kelime kalsın
 const BOOM = 4;                        // patlama ekranı
 const GAP = 250;                       // aynı kişinin iki denemesi arası
 const BLINK = 5000;                    // kopan bu kadar beklenir
@@ -23,6 +26,14 @@ const clean = s => String(typeof s === "string" ? s : "").toLocaleLowerCase("tr"
 const sorted = w => [...w].sort().join("");
 function loadWords(name) {
   return fs.readFileSync(path.join(__dirname, "data", "sozluk", name + ".txt"), "utf8").replace(/^\uFEFF/, "").split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+}
+/* Kategori listeleri: ad ve cevaplar (yazılıştan bağımsız anahtar -> görünen hali) */
+function loadTopics() {
+  let raw; try { raw = fs.readFileSync(path.join(__dirname, "data", "sozluk", "kategoriler.txt"), "utf8"); } catch { return []; }
+  return raw.replace(/^\uFEFF/, "").split(/^(?=\[)/m).filter(b => b[0] === "[").map(b => {
+    const at = b.indexOf("]"), words = new Map(); for (const w of b.slice(at + 1).replace(/^#.*$/gm, "").split(/[,\r\n]+/)) if (w.trim()) words.set(clean(w), w.trim());
+    return { name: b.slice(1, at).trim(), words };
+  }).filter(t => t.name && t.words.size >= 20);
 }
 /* w, bag içindeki harflerle yazılabiliyor mu */
 function fits(w, bag) {
@@ -40,11 +51,16 @@ module.exports = ({ need, shuffle }) => {
   const EASY = [...PAIRS].filter(([, n]) => n >= 180).map(([b]) => b), HARD = [...PAIRS].filter(([, n]) => n >= 60 && n < 180).map(([b]) => b);
   const SEEDS = COMMON.filter(w => w.length === SAME.n && !/m[ae]k$/.test(w));
 
+  const TOPICS = loadTopics();
+  // Zincir: o harflerle başlayan kaç kelime var
+  const heads = new Map(); for (const w of ALL) for (const n of [1, 2]) if (w.length > 2) heads.set(w.slice(0, n), (heads.get(w.slice(0, n)) || 0) + 1);
+  const EASYHEAD = [...heads].filter(([h, n]) => h.length === 2 && n >= 300).map(([h]) => h);
+
   const one = a => a[crypto.randomInt(a.length)];
   const name = (r, id) => r.players.get(id)?.name || r.lt.names[id] || "Oyuncu";
   const ids = r => r.lt.order.filter(id => r.players.has(id));
   const alive = r => ids(r).filter(id => r.lt.lives[id] > 0);
-  const kind = r => r.settings.letterKind;
+  const kind = r => r.settings.letterKind, sub = r => r.settings.bombKind || "iki";
   const here = (r, id) => { const p = r.players.get(id); return p.connected || r.now() - (p.goneAt ?? -Infinity) < BLINK; };
   const live = r => r.phase === "letters" && !r.paused;
   const pay = (r, id, n = 1) => { r.lt.purse[id] = Math.min(Harf.CAP, (r.lt.purse[id] || 0) + n); };
@@ -96,23 +112,46 @@ module.exports = ({ need, shuffle }) => {
     if (l.n > 1) for (const id of ids(r)) pay(r, id, 2);
   }
   /* ---- bomba ---- */
-  function prompt(r) { const l = r.lt, pool = l.passes < 6 || crypto.randomInt(3) ? EASY : HARD; let p; do p = one(pool); while (p === l.prompt); l.prompt = p; }
+  function prompt(r) {
+    const k = sub(r), l = r.lt; if (k === "iki") return pairPrompt(r);
+    if (k === "zincir") { let p; do p = one(EASYHEAD); while (p === l.prompt); l.prompt = p; }
+    else if (k === "yasak") ban(r);
+    else { const free = TOPICS.filter(t => !l.topics.includes(t.name)); const t = one(free.length ? free : TOPICS.filter(x => x.name !== l.prompt)); if (!free.length) l.topics = []; l.topics.push(t.name); l.prompt = t.name; l.claim = null; }
+  }
+  /* Sıradaki soru: İki Harf'te yeni harfler, Zincir'de son kelimenin ucu, Yasak'ta bir harf daha; Kategori patlayana kadar aynı */
+  function advance(r, w) {
+    const k = sub(r), l = r.lt; if (k === "zincir") l.prompt = tail(w) || l.prompt; else if (k !== "kategori") prompt(r);
+  }
+  function tail(w) { const two = w.slice(-2); if ((heads.get(two) || 0) >= 25) return two; for (const c of [w.at(-1), w.at(-2)]) if ((heads.get(c) || 0) >= 25) return c; return null; }
+  function ban(r) { // geriye yeterince bilinen kelime bırakan rastgele bir harf
+    const l = r.lt, open = COMMON.filter(w => w.length >= BAN.min && !l.said.includes(w) && ![...w].some(c => l.ban.includes(c)));
+    const n = {}; for (const w of open) for (const c of new Set(w)) n[c] = (n[c] || 0) + 1;
+    const can = Object.keys(n).filter(c => open.length - n[c] >= BAN.left && n[c] >= open.length * .04);
+    if (can.length) { l.prompt = one(can); l.ban.push(l.prompt); }
+  }
+  const topic = r => TOPICS.find(t => t.name === r.lt.prompt);
+  /* Patlayınca gösterilen örnekler */
+  function hints(r) {
+    const l = r.lt, k = sub(r); if (k === "kategori") return [...(topic(r)?.words || [])].filter(([c]) => !l.said.includes(c)).map(([, w]) => w);
+    return COMMON.filter(w => !l.said.includes(w) && (k === "iki" ? w.includes(l.prompt) : k === "zincir" ? w.startsWith(l.prompt) && w.length > 2 : w.length >= BAN.min && ![...w].some(c => l.ban.includes(c))));
+  }
+  function pairPrompt(r) { const l = r.lt, pool = l.passes < 6 || crypto.randomInt(3) ? EASY : HARD; let p; do p = one(pool); while (p === l.prompt); l.prompt = p; }
   function next(r) { // sıradaki sağ kalan; bağlantısı kopuk olanın sırası atlanır
     const list = ids(r), at = Math.max(0, list.indexOf(r.lt.turn)), ring = [...list.slice(at + 1), ...list.slice(0, at + 1)].filter(id => r.lt.lives[id] > 0);
     return ring.find(id => here(r, id)) || ring[0];
   }
   function bomb(r, id) {
-    const l = r.lt; l.turn = id; l.hold = HOLD; l.late = false; prompt(r);
+    const l = r.lt; l.turn = id; l.hold = HOLD; l.late = false; l.ban = []; l.claim = null; l.topics ||= []; if (sub(r) === "kategori") l.said = []; prompt(r);
     l.fuse = r.now() + (FUSE[0] + crypto.randomInt((FUSE[1] - FUSE[0]) * 10) / 10) * 1000; r.deadline = l.fuse; l.got = r.now(); l.word = "";
   }
-  function pass(r) {
-    const l = r.lt, t = r.now(); l.turn = next(r); l.eff = {}; l.hits = []; prompt(r); l.got = t; l.passes++;
-    if (l.fuse - t < l.hold) { r.deadline = l.fuse = t + l.hold; l.hold = Math.max(HOLD_MIN, l.hold - 500); } // fitil bitti: süre her elde kısalır
+  function pass(r, w) {
+    const l = r.lt, t = r.now(), low = ["iki", "zincir"].includes(sub(r)) ? HOLD_MIN : HOLD_MIN + 1000; l.turn = next(r); l.eff = {}; l.hits = []; l.claim = null; if (w || sub(r) === "iki") advance(r, w); l.got = t; l.passes++;
+    if (l.fuse - t < l.hold) { r.deadline = l.fuse = t + l.hold; l.hold = Math.max(low, l.hold - 500); } // fitil bitti: süre her elde kısalır
   }
   function boom(r) {
     const l = r.lt, id = l.turn; l.lives[id]--; l.eff = {};
-    const ex = COMMON.filter(w => w.includes(l.prompt) && !l.said.includes(w));
-    l.result = { id, name: name(r, id), prompt: l.prompt, left: l.lives[id], ex: shuffle(ex).slice(0, 3) };
+    const ex = hints(r); l.claim = null;
+    l.result = { id, name: name(r, id), prompt: l.prompt, ban: l.ban, left: l.lives[id], ex: shuffle(ex).slice(0, 3) };
     for (const x of ids(r)) pay(r, x);
     r.phase = "reveal"; r.setDeadline(BOOM);
   }
@@ -151,10 +190,14 @@ module.exports = ({ need, shuffle }) => {
     r.last = null;
   }
 
+  function accept(r, id, w, show) { const l = r.lt; l.said.push(w); good(r, id, show || w); pay(r, id); l.saved = { id: ++l.seq, who: id, w: show || w, p: l.prompt }; pass(r, w); }
+  const quorum = r => (ids(r).filter(x => x !== r.lt.turn && here(r, x)).length > 2 ? 2 : 1);
+
   const methods = {
     begin() {
       const list = [...this.players.values()].filter(p => p.connected && !p.watch);
-      need(list.length >= 2, "Harf için en az 2 kişi gerekiyor.");
+      need(list.length >= 2, `${kind(this) === "bomba" ? "Bomba" : "Harf"} için en az 2 kişi gerekiyor.`);
+      if (kind(this) === "bomba" && sub(this) === "kategori") need(TOPICS.length > 1, "Kategori listesi bulunamadı.");
       if (kind(this) === "karisik") need(solo(this).size >= 30, "Tek kelimelik en az 30 kelime gerekiyor. Daha çok kategori seç ya da zorluğu değiştir.");
       const wins = this.wins || {}; home(this); this.reset(); this.wins = wins;
       for (const p of this.players.values()) { p.home = { team: p.team, role: p.role }; p.perk = p.perkState = p.peek = null; }
@@ -186,8 +229,8 @@ module.exports = ({ need, shuffle }) => {
       if (!w) return { miss: "Bir kelime yaz." };
       if (this.now() - (l.last[id] ?? -Infinity) < GAP) return { miss: "Biraz yavaş." };
       l.last[id] = this.now(); if (eff(this, id)?.type === "dondur") return { miss: "Dondun, çözülmeyi bekle." };
-      if (w.length > 24 || !ONLY.test(w)) return { miss: "Yalnızca Türkçe harflerle tek kelime yaz." };
-      const k = kind(this);
+      const k = kind(this), free = k === "bomba" && sub(this) === "kategori";
+      if (w.length > 28 || !(free ? /^[\p{L}\p{N}]+$/u : ONLY).test(w)) return free ? { miss: "Yalnızca harf ve rakam yaz." } : { miss: "Yalnızca Türkçe harflerle tek kelime yaz." };
       if (k === "karisik") {
         if (w === l.word || (sorted(w) === sorted(l.word) && DICT.has(w))) { solved(this, id, w); return { right: true }; }
         l.feed.push({ id: ++l.seq, who: p.name, w }); if (l.feed.length > 6) l.feed.shift();
@@ -195,17 +238,33 @@ module.exports = ({ need, shuffle }) => {
       }
       if (k === "bomba") {
         need(l.turn === id, "Bomba sende değil.");
-        if (!w.includes(l.prompt)) return { miss: `İçinde ${l.prompt.toLocaleUpperCase("tr")} yan yana geçmiyor.` };
+        const b = sub(this), P = l.prompt.toLocaleUpperCase("tr"), bad = b === "yasak" ? [...w].find(c => l.ban.includes(c)) : null;
+        if (free) {
+          if (l.said.includes(w)) return { miss: "Bu söylendi." };
+          const known = topic(this)?.words.get(w); if (known) { accept(this, id, w, known); return { right: true }; }
+          if (w.length < 2) return { miss: "Listede yok." };
+          l.claim = { id: ++l.seq, w, text: text.trim().replace(/\s+/g, " ").slice(0, 28), ok: [] }; return { miss: "Listede yok. Arkadaşların “Sayılır” derse geçer." };
+        }
+        if (b === "iki" && !w.includes(l.prompt)) return { miss: `İçinde ${P} yan yana geçmiyor.` };
+        if (b === "zincir" && !w.startsWith(l.prompt)) return { miss: `${P} ile başlamalı.` };
+        if (bad) return { miss: `${bad.toLocaleUpperCase("tr")} yasak.` };
+        if (b === "yasak" && w.length < BAN.min) return { miss: "En az dört harf yaz." };
         if (w.length < 3) return { miss: "En az üç harf yaz." };
         if (l.said.includes(w)) return { miss: "Bu kelime kullanıldı." };
         if (!DICT.has(w)) return { miss: "Sözlükte yok. Eksiz haliyle dene." };
-        l.said.push(w); good(this, id, w); pay(this, id); l.saved = { id: ++l.seq, who: id, w, p: l.prompt }; pass(this); return { right: true };
+        accept(this, id, w); return { right: true };
       }
       if (w.length < 3) return { miss: "En az üç harf yaz." };
       if (!fits(w, l.letters)) return { miss: "Bu harflerle olmaz." };
       const mine = l.found[id] ||= []; if (mine.includes(w)) return { miss: "Bunu yazdın." };
       if (!DICT.has(w)) return { miss: "Sözlükte yok. Eksiz haliyle dene." };
       mine.push(w); return { right: true, pts: Harf.points(w.length) };
+    },
+    /* Kategori: listede olmayan cevabı bombayı tutmayanlar kabul edebilir. Üç kişiye kadar bir, kalabalıkta iki onay yeter. */
+    vouch(id, claim) {
+      const l = this.lt, c = l?.claim; need(l && live(this) && kind(this) === "bomba" && l.order.includes(id) && this.players.has(id), "Şu anda olmaz.");
+      need(l.turn !== id, "Kendi cevabını onaylayamazsın."); if (!c || c.id !== claim || c.ok.includes(id)) return false;
+      c.ok.push(id); if (c.ok.length >= quorum(this)) accept(this, l.turn, c.w, c.text); return true;
     },
     /* Sabotaj: Karışık ve Aynı Harfler'de seçilen kişiye, Bomba'da bombayı tutana */
     hit(id, type, who) {
@@ -257,7 +316,8 @@ module.exports = ({ need, shuffle }) => {
         kind: k, n: l.n, order: ids(this), scores: l.scores, lives: l.lives, tally: l.tally, winner: l.winner, fell: l.fell, inn,
         letters: on && !shut && k !== "bomba" ? l.letters : null, len: SAME.len, step: l.step,
         cat: on && k === "karisik" && l.step > 0 ? l.cat : null, first: on && k === "karisik" && l.step > 1 ? l.word[0] : null, worth: 3 - l.step,
-        turn: k === "bomba" ? l.turn : null, prompt: on && !shut && k === "bomba" ? l.prompt : null, saved: k === "bomba" ? l.saved || null : null, passes: l.passes,
+        turn: k === "bomba" ? l.turn : null, sub: sub(this), prompt: on && !shut && k === "bomba" ? l.prompt : null, ban: on && !shut && k === "bomba" && sub(this) === "yasak" ? l.ban || [] : [],
+        claim: on && !shut && l.claim ? { id: l.claim.id, text: l.claim.text, mine: l.claim.ok.includes(id), left: quorum(this) - l.claim.ok.length } : null, saved: k === "bomba" ? l.saved || null : null, passes: l.passes,
         feed: k === "karisik" ? l.feed : [], mine: k === "ayni" ? l.found[id] || [] : [], counts: k === "ayni" ? Object.fromEntries(ids(this).map(x => [x, (l.found[x] || []).length])) : null,
         result: this.phase === "reveal" ? l.result : null, purse: inn && this.settings.letterSab ? l.purse[id] : null,
         hits: on ? Object.fromEntries(Object.entries(l.eff).filter(([, x]) => x.until > t).map(([x, y]) => [x, y.type])) : {}, full: ids(this).filter(x => l.hits.filter(h => h.who === x).length >= (k === "ayni" ? 2 : 1)),

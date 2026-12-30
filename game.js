@@ -33,11 +33,12 @@ function shuffle(a) {
 
 const Race = require("./race.js")({ need, shuffle });
 const Sleeper = require("./sleeper.js");
+const INTRO_TIME = 15_000; // rol kartını okumayan beklenmez
 const DRY_TIME = 5000; // mürekkep bitti ama sayı seçilmedi
 const Tabu = require("./tabu.js")({ need, shuffle });
 const Harf = require("./public/letters-data.js");
 const Letters = require("./letters.js")({ need, shuffle });
-const SOLO = { letters: false, letterKind: "karisik", letterGoal: 20, lives: 3, rounds: 3, letterSab: true };
+const SOLO = { letters: false, letterKind: "karisik", bombKind: "iki", letterGoal: 20, lives: 3, rounds: 3, letterSab: true };
 
 class Room {
   constructor(code, categories, now = Date.now) {
@@ -162,6 +163,7 @@ class Room {
     for (const m of modes) if (typeof s[m] === "boolean") n[m] = s[m];
     if (modes.filter(m => n[m]).length > 1) { const on = modes.find(m => s[m] === true) || modes.find(m => n[m]); for (const m of modes) n[m] = m === on; }
     if (typeof s.letterKind === "string" && Object.hasOwn(Harf.KINDS, s.letterKind)) n.letterKind = s.letterKind;
+    if (typeof s.bombKind === "string" && Object.hasOwn(Harf.BOMBS, s.bombKind)) n.bombKind = s.bombKind;
     if (Harf.GOALS.includes(s.letterGoal)) n.letterGoal = s.letterGoal;
     if (Harf.LIVES.includes(s.lives)) n.lives = s.lives;
     if (Harf.ROUNDS.includes(s.rounds)) n.rounds = s.rounds;
@@ -175,7 +177,7 @@ class Room {
     if (typeof s.ink === "string" && Object.hasOwn(Ops.INK, s.ink)) n.ink = s.ink;
     if (Array.isArray(s.categories)) n.categories = this.categories.map(c => c.id).filter(c => s.categories.includes(c));
     if (typeof s.custom === "string") n.custom = parseCustom(s.custom);
-    if ((modes.some(m => n[m] !== this.settings[m]) || n.letterKind !== this.settings.letterKind) && this.phase === "over") this.toLobby(id); // eski sonuç ekranı kapansın
+    if ((modes.some(m => n[m] !== this.settings[m]) || n.letterKind !== this.settings.letterKind || n.bombKind !== this.settings.bombKind) && this.phase === "over") this.toLobby(id); // eski sonuç ekranı kapansın
     this.settings = n;
   }
   pool() {
@@ -212,7 +214,8 @@ class Room {
     }
   }
   clearSeries() { this.score = { red: 0, blue: 0 }; this.champion = null; this.total = new Map(); this.games = 0; this.lastStart = null; }
-  start(id) {
+  /* intro: Kaos başında herkes rolünü okuyana kadar süre beklesin (tarayıcılı oyunda açık) */
+  start(id, intro = false) {
     this.host(id);
     need(!this.playing, "Oyun zaten sürüyor.");
     this.sleep.games++;
@@ -221,6 +224,17 @@ class Room {
       this.rotateSpies();
       try { this.begin(); } catch (e) { for (const [p, r] of before) p.role = r; throw e; }
     } else this.begin();
+    if (intro && this.chaos && this.phase === "drawing" && !this.paused) this.showRoles();
+  }
+  showRoles() {
+    this.paused = { remaining: this.deadline ? this.deadline - this.now() : null, effect: null, open: Sabotage.WARMUP, intro: [...this.players.values()].filter(p => p.perk && p.connected).map(p => p.id) };
+    this.deadline = this.now() + INTRO_TIME;
+  }
+  roleSeen(id) {
+    const w = this.paused?.intro; if (!w?.includes(id)) return false;
+    this.paused.intro = w.filter(x => x !== id && this.players.get(x)?.connected);
+    if (!this.paused.intro.length) this.resume();
+    return true;
   }
   begin() {
     for (const t of TEAMS) {
@@ -702,6 +716,7 @@ class Room {
   /* Süre dolduğunda sunucu çağırır. */
   timeout() {
     if (!this.playing || !this.deadline || this.now() < this.deadline) return false;
+    if (this.paused?.intro) { this.resume(); return true; }
     if (this.objection) this.uphold("İtiraz yanıtlanmadı, sıra geçti.");
     else if (this.phase === "guessing") this.endTurn("Tahmin süresi doldu.");
     else if (Ops.hasInk(this.clue.ops)) { this.publish(this.clue.draft ?? 1, this.clue.draftPlus); this.last = "Çizim süresi doldu, ipucu gönderildi."; }
@@ -744,7 +759,7 @@ class Room {
       canObject: this.canObject(id), sab: this.sabotageView(me),
       guessesLeft: this.guessesLeft(), canPass: this.phase === "guessing" && this.clue.guesses.length > 0,
       owed: drawing && me?.role === "spy" && me.team === this.turn && this.canPlus ? this.owed() : null,
-      paused: !!this.paused,
+      paused: !!this.paused, intro: this.paused?.intro ? { wait: this.paused.intro.includes(id), n: this.paused.intro.length } : null,
       remaining: this.paused ? this.paused.remaining : this.deadline ? Math.max(0, this.deadline - this.now()) : null,
       winner: this.winner, reason: this.reason, last: this.last
     };

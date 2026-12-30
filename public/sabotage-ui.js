@@ -230,7 +230,7 @@ function attackPanel(s) {
     if (guess || s.stage === "tell") {
       const wrap = el("div", "sound-row"), row = el("div", "sounds"); wrap.append(el("small", "", s.mine.sound ? `Ses at, bedava. ${s.mine.sound} hakkın var.` : "Ses hakkın bitti."));
       if (s.mine.sound) for (const [type, d] of Object.entries(Sabotage.sound)) {
-        const b = el("button", "sound-btn"); b.append(icon(d.icon, 22)); b.type = "button"; b.dataset.sab = type; b.title = d.name; b.setAttribute("aria-label", d.name); b.disabled = cooling;
+        const b = el("button", "sound-btn"); b.append(icon(d.icon, 22), el("span", "", type === "bebek" ? "Bebek" : d.name)); b.type = "button"; b.dataset.sab = type; b.title = d.name; b.setAttribute("aria-label", d.name); b.disabled = cooling;
         b.onclick = () => throwSound(type); row.append(b);
       }
       wrap.append(row); out.push(wrap);
@@ -241,7 +241,7 @@ function attackPanel(s) {
 /* ---- hedef seçme ---- kart ya da kâğıtta yer isteyen güçler önce seçtirir */
 let aim = null;
 const aimKey = () => `${S.clue?.id}:${S.phase}:${S.paused}:${!!S.objection}`;
-function setAim(a) { aim = a && { n: 1, got: [], ok: () => true, key: aimKey(), ...a }; if (aim) setTab(aim.paper ? "sab" : "board"); else setTab("sab"); renderGame(); if (aim) (aim.paper ? $("paper") : $("boardWrap")).scrollIntoView({ block: "nearest" }); }
+function setAim(a) { aim = a && { n: 1, got: [], ok: () => true, key: aimKey(), ...a }; if (aim) setTab(aim.paper ? "sab" : "board"); else setTab("sab"); if (S.phase === "drawing" && !S.race) setChefTab(aim ? "pick" : "draw"); renderGame(); if (aim) (aim.paper ? $("paper") : $("boardWrap")).scrollIntoView({ block: "nearest" }); }
 function aimCard(i) {
   if (S.cards[i].revealed || aim.got.includes(i) || !aim.ok(i, aim.got)) return;
   aim.got.push(i);
@@ -292,6 +292,15 @@ function renderPowers() {
   const box = $("power"), on = S.chaos && isSpyTurn() && !S.chaos.swaps[me().team]; box.hidden = !on; box.replaceChildren(); if (!on) return;
   const b = powerBtn({ icon: "trade", name: "Takas", cost: Sabotage.SWAP }, { note: "bir kartını tarafsızla değiştir", cls: "flat wide", off: S.sab.purse[me().team] < Sabotage.SWAP || isFrozen(), on: () => acts.swap() }); b.id = "swapBtn"; box.append(b);
 }
+/* Kaos başında rol kartı: herkes okuyana kadar süre başlamaz */
+function renderIntro() {
+  const box = $("intro"), k = S?.chaos && me().perk, on = !!S?.intro && S.phase !== "lobby", sig = on ? `${k}:${S.intro.wait}:${S.intro.n}` : ""; box.hidden = !on; if (box.dataset.sig === sig) return; box.dataset.sig = sig; if (!on) return box.replaceChildren();
+  const n = S.intro.n, say = el("p", "", S.intro.wait ? "Süre henüz başlamadı." : `${n} kişi daha bekleniyor. Süre henüz başlamadı.`);
+  if (!k) return box.replaceChildren(el("h2", "", "Roller okunuyor"), say);
+  const d = Roles[k], c = el("div", "perk-card still"); c.append(icon(d.icon, 76), el("strong", "", d.sen), el("p", "", d.text), el("small", "", d.kind === "auto" ? "Kendiliğinden çalışır" : "Oyunda bir kez kullanılır"));
+  const b = btn(S.intro.wait ? "Anladım" : "Hazırsın", "roleSeen", {}, "main"); b.disabled = !S.intro.wait; box.replaceChildren(c, b, say); if (S.intro.wait) b.focus({ preventScroll: true });
+}
+acts.roleSeen = () => ask("roleSeen");
 /* Haberler ve oyun başındaki rol kartı */
 function news(was) {
   const n = S.notice;
@@ -302,6 +311,7 @@ function news(was) {
   const k = S.chaos && me().perk;
   if (!k) { news.shown = null; $("perkCard").hidden = true; return; }
   const key = S.cards[0].word + S.cards[1].word + k;
+  if (S.intro) { news.shown = key; $("perkCard").hidden = true; return; }
   if (news.shown === key) return;
   const first = news.shown === undefined && S.clues.length; news.shown = key; if (first) return; // sayfa yenilendiyse yeniden gösterme
   const d = Roles[k], c = $("perkCard"); c.replaceChildren(icon(d.icon, 76), el("strong", "", d.sen), el("p", "", d.text), el("small", "", d.kind === "auto" ? "Kendiliğinden çalışır" : "Oyunda bir kez kullanılır"));

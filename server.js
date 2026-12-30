@@ -215,7 +215,8 @@ io.on("connection", socket => {
   on("seat", inRoom(({ team, role }) => room.seat(player.id, team, role)));
   on("settings", inRoom(d => room.configure(player.id, d)));
   on("toss", inRoom(({ i }) => { if (room.toss(player.id, i)) broadcast(room); }), true); // uyuyana not
-  on("start", inRoom(() => room.start(player.id)));
+  on("start", inRoom(() => room.start(player.id, true)));
+  on("roleSeen", inRoom(() => { if (room.roleSeen(player.id)) { broadcast(room); syncPaper(); } }), true);
   on("lobby", inRoom(() => room.toLobby(player.id)));
   on("shuffle", inRoom(() => room.shuffleTeams(player.id)));
   on("shield", inRoom(({ kind, clue }) => room.raise(player.id, kind, clue)));
@@ -266,6 +267,7 @@ io.on("connection", socket => {
   on("word", inRoom(({ text }) => room.word(player.id, text)));
   on("hit", inRoom(({ type, who }) => room.hit(player.id, type, who)));
   /* Bomba: yazılanı herkes canlı görür */
+  on("vouch", inRoom(({ id }) => { if (room.letters && room.vouch(player.id, id)) broadcast(room); }), true);
   on("typing", inRoom(({ text }) => { if (room.lt?.turn === player.id && room.phase === "letters") socket.to(room.code).emit("typing", { id: player.id, text: String(typeof text === "string" ? text : "").slice(0, 24) }); }), true);
   on("guess", inRoom(({ text }) => room.guess(player.id, text)));
   on("target", inRoom(({ card }) => room.aimTarget(player.id, card)));
