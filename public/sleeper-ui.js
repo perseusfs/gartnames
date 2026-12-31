@@ -38,7 +38,7 @@ $("napOpen").onclick = () => { NAP.open = !NAP.open; renderSleeper(); };
 /* Oyun sonu: hangi mod olursa olsun sonuç kutusunun altına bir satır */
 function sleepStat() {
   document.querySelectorAll(".sleep-stat").forEach(x => x.remove());
-  const z = S?.sleeper, box = S?.letters ? $("ltResult") : $("results"); if (!z || S.phase !== "over" || S.held || box.hidden) return;
+  const z = S?.sleeper, box = S?.tombala ? $("tmResult") : S?.letters ? $("ltResult") : $("results"); if (!z || S.phase !== "over" || S.held || !box || box.hidden) return;
   const p = el("div", "sleep-stat"), t = el("div"), end = z.lines[(S.nap || 0) % (z.lines.length || 1)];
   t.append(el("b", "", `${z.name} uyuyordu`), el("small", "", `0 doğru, 0 yanlış${z.n ? `, üzerine ${z.n} not atıldı` : ""}.${end ? ` ${end}.` : ""}`));
   p.append(icon("moon", 26), t); box.append(p);

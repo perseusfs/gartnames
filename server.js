@@ -267,6 +267,7 @@ io.on("connection", socket => {
   on("word", inRoom(({ text }) => room.word(player.id, text)));
   on("hit", inRoom(({ type, who }) => room.hit(player.id, type, who)));
   /* Bomba: yazılanı herkes canlı görür */
+  on("tap", inRoom(x => { if (!room.tombala) return; const r = room.tap(player.id, x || {}); if (!r.late && !r.miss) broadcast(room); return r; }), true);
   on("vouch", inRoom(({ id }) => { if (room.letters && room.vouch(player.id, id)) broadcast(room); }), true);
   on("typing", inRoom(({ text }) => { if (room.lt?.turn === player.id && room.phase === "letters") socket.to(room.code).emit("typing", { id: player.id, text: String(typeof text === "string" ? text : "").slice(0, 24) }); }), true);
   on("guess", inRoom(({ text }) => room.guess(player.id, text)));

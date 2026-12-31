@@ -42,6 +42,7 @@ Her mod hem **çizimli** hem **kelimeli** oynanır. Oda sahibi lobide seçer.
 | Yarış | 25 (7 renkli / 1 siyah / 17 boş) | Takım yok, tek şef, 3 kişiden başlar. Gizli seçim ve kilit, X puana ilk ulaşan kazanır |
 | Yasak | Kart yok | Kelimeli: şefler sırayla sesli anlatır, rakip yasakları yakalar. Çizimli: iki şef aynı kelimeyi aynı anda çizer, ilk bilen takım alır |
 | Bomba | Kart yok | Takım yok, 2 kişiden başlar. İki Harf, Zincir, Yasak Harf ya da Kategori |
+| Tombala | Sayı kartı | Takım yok, 2 kişiden başlar. Ortak sayıda düello |
 | Harf | Kart yok | Takım yok, 2 kişiden başlar. Karışık ya da Aynı Harfler |
 
 ## Kurallar
@@ -96,6 +97,12 @@ Giriş ekranı, lobi ve menüden oda kodu gizlenebilir. Kod başlıkta ve adres 
 `data/` içindeki her `.txt` bir kategoridir, her satır bir kelime. Yeni dosya eklersen lobide kendiliğinden görünür; görünen adını `words.js` içindeki `LABELS` listesine yazabilirsin.
 
 Zorluk `data/zorluk/zor.txt` dosyasından gelir: oradaki kelimeler Kolay destede çıkmaz, Zor destede yalnızca onlar çıkar. Listeyi kendine göre düzenleyebilirsin.
+
+## Tombala
+
+Takım yok, 2 kişiden başlar. Çıkan sayı tek kişideyse kendi kapatır, kaçırırsa torbaya döner. Birden çok kişideyse o kişiler düelloya girer (refleks, işlem, say, bul, durdur): kazanan kapatır, kaybedenlerin sayısı torbaya döner. Birinci çinko +1, ikinci çinko +2, tombala +5. Kurallar `tombala.js`, ekran `public/tombala-ui.js`, puanlar ve düello süreleri `public/tombala-data.js` içinde.
+
+Yılbaşı görünümü (kar, ışıklar, şapka, giriş düğmesi) 20 Aralık - 6 Ocak arasında kendiliğinden açılır.
 
 ## Bomba modu
 

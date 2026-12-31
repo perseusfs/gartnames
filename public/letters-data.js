@@ -4,7 +4,7 @@
   else root.Harf = factory();
 })(typeof self !== "undefined" ? self : this, function () {
   return {
-    KINDS: { karisik: "Karışık", bomba: "Bomba", ayni: "Aynı Harfler" },
+    KINDS: { karisik: "Karışık", bomba: "Bomba", ayni: "Aynı Harfler", tombala: "Tombala" },
     /* Bomba modunun oyunları */
     BOMBS: { iki: "İki Harf", zincir: "Zincir", yasak: "Yasak Harf", kategori: "Kategori" },
     /* 1 puanlık sabotaj Bomba'da soruyu değiştirir */

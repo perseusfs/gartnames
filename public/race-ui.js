@@ -14,7 +14,7 @@ function renderRaceLobby(box) {
   sec.append(d); box.append(sec);
   $("lobbyIdle").replaceChildren(...(out.length ? ["İzleyenler:", ...out.map(p => el("b", p.connected ? "" : "away", p.name))] : []));
   const harf = S.settings.letters, min = harf ? 2 : 3, n = inn.filter(p => p.connected).length, ready = n >= min;
-  $("lobbyHint").textContent = !ready ? `${harf ? (modeNow() === "bomb" ? "Bomba" : "Harf") : "Yarış"} için en az ${min} kişi gerekiyor, ${min - n} kişi daha çağır.` : isHost() ? "Herkes hazır, başlatabilirsin." : "Oda sahibinin başlatması bekleniyor.";
+  $("lobbyHint").textContent = !ready ? `${harf ? ({ bomb: "Bomba", tombala: "Tombala" }[modeNow()] || "Harf") : "Yarış"} için en az ${min} kişi gerekiyor, ${min - n} kişi daha çağır.` : isHost() ? "Herkes hazır, başlatabilirsin." : "Oda sahibinin başlatması bekleniyor.";
   $("startBtn").hidden = !isHost(); $("startBtn").disabled = !ready || (harf ? S.settings.letterKind === "karisik" && S.solo < 30 : S.poolSize < 25); $("startBtn").textContent = harf ? "Oyunu başlat" : "Yarışı başlat";
   $("shuffleBtn").hidden = true;
   $("lobbyScore").hidden = !S.wins?.length; $("lobbyScore").firstChild.textContent = scoreText(); $("lobbyScore").lastElementChild.hidden = !isHost();

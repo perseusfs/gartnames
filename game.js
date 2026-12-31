@@ -38,7 +38,9 @@ const DRY_TIME = 5000; // mürekkep bitti ama sayı seçilmedi
 const Tabu = require("./tabu.js")({ need, shuffle });
 const Harf = require("./public/letters-data.js");
 const Letters = require("./letters.js")({ need, shuffle });
-const SOLO = { letters: false, letterKind: "karisik", bombKind: "iki", letterGoal: 20, lives: 3, rounds: 3, letterSab: true };
+const Tom = require("./public/tombala-data.js");
+const Tombala = require("./tombala.js")({ need, shuffle });
+const SOLO = { letters: false, tomRounds: 1, letterKind: "karisik", bombKind: "iki", letterGoal: 20, lives: 3, rounds: 3, letterSab: true };
 
 class Room {
   constructor(code, categories, now = Date.now) {
@@ -49,7 +51,7 @@ class Room {
     this.hostId = null;
     this.settings = { drawTime: 90, guessTime: 120, bonus: 15, level: "mixed", clue: "draw", sabotage: true, chaos: false, ink: "normal", race: false, goal: 20, raceTime: 60, elim: true, tabu: false, tabuGoal: 15, tabuTime: 60, tabuSab: true, ...SOLO, series: 1, rotate: true, categories: categories.map(c => c.id), custom: [] };
     this.phase = "lobby"; // lobby | drawing | guessing | reveal (yalnız Yarış) | over
-    this.rc = null; this.tb = null; this.lt = null; this.wins = {}; // Yarış: tur bilgisi ve kazanılan oyunlar
+    this.rc = null; this.tb = null; this.lt = null; this.tm = null; this.wins = {}; // Yarış: tur bilgisi ve kazanılan oyunlar
     this.used = new Set();
     this.score = { red: 0, blue: 0 }; this.champion = null; // seriyi alan takım
     this.total = new Map(); // seri boyunca istatistikler
@@ -164,6 +166,7 @@ class Room {
     if (modes.filter(m => n[m]).length > 1) { const on = modes.find(m => s[m] === true) || modes.find(m => n[m]); for (const m of modes) n[m] = m === on; }
     if (typeof s.letterKind === "string" && Object.hasOwn(Harf.KINDS, s.letterKind)) n.letterKind = s.letterKind;
     if (typeof s.bombKind === "string" && Object.hasOwn(Harf.BOMBS, s.bombKind)) n.bombKind = s.bombKind;
+    if (Tom.ROUNDS.includes(s.tomRounds)) n.tomRounds = s.tomRounds;
     if (Harf.GOALS.includes(s.letterGoal)) n.letterGoal = s.letterGoal;
     if (Harf.LIVES.includes(s.lives)) n.lives = s.lives;
     if (Harf.ROUNDS.includes(s.rounds)) n.rounds = s.rounds;
@@ -821,5 +824,6 @@ const validNumber = n => Number.isInteger(n) && n >= UNLIMITED && n <= 9;
 Race.install(Room.prototype);
 Tabu.install(Room.prototype);
 Letters.install(Room.prototype);
+Tombala.install(Room.prototype);
 
 module.exports = { Room, Rule };

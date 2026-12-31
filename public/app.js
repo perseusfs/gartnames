@@ -132,6 +132,7 @@ function flip(i, s) {
 }
 function announce(was) {
   if (!was || S.phase === "lobby") return;
+  if (S.tombala) return announceTombala(was);
   if (S.letters) return announceLetters(was);
   if (S.race) return announceRace(was);
   const m = me(), my = m.team === S.turn;
@@ -152,7 +153,7 @@ function goHome() {
   back.code = null; showReturn();
   if (history.state?.room) { back.quiet = true; history.back(); }
   document.body.dataset.table = "none"; document.title = "Uydur";
-  $("lobby").hidden = $("game").hidden = $("letters").hidden = $("perkCard").hidden = $("intro").hidden = true; $("intro").dataset.sig = ""; $("welcome").hidden = false;
+  $("lobby").hidden = $("game").hidden = $("letters").hidden = $("tombala").hidden = $("perkCard").hidden = $("intro").hidden = true; $("intro").dataset.sig = ""; $("welcome").hidden = false;
 }
 
 /* ---- giriş ---- */
@@ -243,7 +244,7 @@ function btn(text, act, data, cls = "") {
 }
 
 /* ---- yardım sekmeleri ---- */
-const modeNow = () => { const s = S.settings; return s.race ? "race" : s.tabu ? "tabu" : s.letters ? (s.letterKind === "bomba" ? "bomb" : "letters") : s.chaos ? "chaos" : s.sabotage ? "sab" : "plain"; };
+const modeNow = () => { const s = S.settings; return s.race ? "race" : s.tabu ? "tabu" : s.letters ? ({ bomba: "bomb", tombala: "tombala" }[s.letterKind] || "letters") : s.chaos ? "chaos" : s.sabotage ? "sab" : "plain"; };
 function helpTab(m) {
   for (const b of $("helpTabs").children) b.setAttribute("aria-pressed", b.dataset.m === m);
   for (const x of $("help").querySelectorAll("section[data-m]")) x.hidden = !x.dataset.m.split(" ").includes(m);
@@ -262,9 +263,10 @@ function render() {
   document.body.dataset.table = lobby ? "none" : S.phase === "over" ? S.winner : S.turn;
   if (aim && (lobby || aim.key !== aimKey())) aim = null;
   const harf = !!S.letters && !lobby; $("letters").hidden = !harf; if (harf) $("game").hidden = true;
-  const slot = harf ? $("ltSlot") : null; if (slot && !slot.children.length) slot.append(document.querySelector(".clock"), $("menu")); // süre ve menü açık ekrana taşınır
-  if (!harf && $("ltSlot").children.length) { $("teamBlue").before(document.querySelector(".clock")); $("teamBlue").after($("menu")); }
-  if (lobby) { document.title = "Uydur lobi"; shown = null; renderLobby(); } else if (harf) { renderMenu(); renderLetters(); } else renderGame();
+  const tom = !!S.tombala && !lobby; $("tombala").hidden = !tom; if (tom) $("game").hidden = true;
+  const slot = harf ? $("ltSlot") : tom ? $("tmSlot") : null; if (slot && !slot.children.length) slot.append(document.querySelector(".clock"), $("menu")); // süre ve menü açık ekrana taşınır
+  if (!slot && document.querySelector(".lt-slot > *")) { $("teamBlue").before(document.querySelector(".clock")); $("teamBlue").after($("menu")); }
+  if (lobby) { document.title = "Uydur lobi"; shown = null; renderLobby(); } else if (harf) { renderMenu(); renderLetters(); } else if (tom) { renderMenu(); renderTombala(); } else renderGame();
   sleepStat();
   renderIntro();
   // Ekran değişince ya da çizim sırası gelince sayfanın başına dön (telefonda kaydırılmış olabilir)
@@ -280,7 +282,7 @@ document.querySelectorAll("[data-set]").forEach(g => { g.onchange = e => ask("se
 $("clueSeg").onchange = e => ask("settings", { clue: e.target.value });
 $("letterSeg").onchange = e => ask("settings", { letterKind: e.target.value });
 $("bombSeg").onchange = e => ask("settings", { bombKind: e.target.value });
-$("tiers").onchange = e => ask("settings", e.target.value === "bomb" ? { letters: true, letterKind: "bomba" } : e.target.value === "letters" ? { letters: true, ...(S.settings.letterKind === "bomba" ? { letterKind: "karisik" } : {}) } : ["race", "tabu", "letters"].includes(e.target.value) ? { [e.target.value]: true } : { race: false, tabu: false, letters: false, sabotage: e.target.value !== "plain", chaos: e.target.value === "chaos" });
+$("tiers").onchange = e => ask("settings", e.target.value === "bomb" ? { letters: true, letterKind: "bomba" } : e.target.value === "tombala" ? { letters: true, letterKind: "tombala" } : e.target.value === "letters" ? { letters: true, ...(["bomba", "tombala"].includes(S.settings.letterKind) ? { letterKind: "karisik" } : {}) } : ["race", "tabu", "letters"].includes(e.target.value) ? { [e.target.value]: true } : { race: false, tabu: false, letters: false, sabotage: e.target.value !== "plain", chaos: e.target.value === "chaos" });
 const pickRadio = (name, value) => document.querySelectorAll(`#settings input[name=${name}]`).forEach(x => { x.checked = x.value === String(value); });
 const roleLine = d => { const li = el("li"); li.append(icon(d.icon, 26)); const t = el("span"); t.append(el("b", "", d.name), el("span", "", d.text)); li.append(t); return li; };
 $("roleList").append(...Object.values(Roles).map(roleLine));
@@ -341,7 +343,7 @@ function renderLobby() {
   renderSleeper();
   $("lobbyCode").textContent = hideOn() ? "••••" : S.code;
   const m = me(), box = $("lobbyTeams"); box.replaceChildren();
-  const race = S.settings.race; const harf = S.settings.letters; $("lobby").dataset.mode = race ? "race" : S.settings.tabu ? "tabu" : harf ? modeNow() : "team"; const bomb = modeNow() === "bomb"; $("lobby").dataset.kind = S.settings.letterKind; $("lobby").dataset.bomb = S.settings.bombKind; $("letterNote").hidden = !harf || bomb; $("bombNote").hidden = !bomb; $("clueSeg").hidden = harf; $("letterSeg").hidden = !harf || bomb; $("bombSeg").hidden = !bomb; $("tabuNote").hidden = !S.settings.tabu; $("lobby").classList.toggle("race", alone()); $("lobby").classList.toggle("wordy", words()); $("raceNote").hidden = !race; $("elimNote").hidden = !S.settings.elim;
+  const race = S.settings.race; const harf = S.settings.letters; $("lobby").dataset.mode = race ? "race" : S.settings.tabu ? "tabu" : harf ? modeNow() : "team"; const bomb = modeNow() === "bomb", tomb = modeNow() === "tombala"; $("tombalaNote").hidden = !tomb; $("lobby").dataset.kind = S.settings.letterKind; $("lobby").dataset.bomb = S.settings.bombKind; $("letterNote").hidden = !harf || bomb || tomb; $("bombNote").hidden = !bomb; $("clueSeg").hidden = harf; $("letterSeg").hidden = !harf || bomb || tomb; $("bombSeg").hidden = !bomb; $("tabuNote").hidden = !S.settings.tabu; $("lobby").classList.toggle("race", alone()); $("lobby").classList.toggle("wordy", words()); $("raceNote").hidden = !race; $("elimNote").hidden = !S.settings.elim;
   renderSettings();
   if (alone()) return renderRaceLobby(box);
   if (S.settings.tabu) return renderTabuLobby(box);
@@ -384,7 +386,7 @@ function lacking() {
 function renderBrief() {
   const box = $("brief"), s = S.settings, m = $("lobby").dataset.mode, k = "k-" + s.letterKind; box.hidden = isHost(); $("lobby").classList.toggle("guest", !isHost()); if (isHost()) return;
   const mode = document.querySelector("input[name=tier]:checked")?.nextSibling.querySelector("b").textContent || "", kind = document.querySelector(`input[name=${m === "bomb" ? "bombKind" : s.letters ? "letterKind" : "clue"}]:checked`)?.nextSibling.textContent.trim() || "";
-  box.replaceChildren(el("h2", "", m === "bomb" || m === "letters" ? `${mode}: ${kind}` : `${mode}, ${kind.toLocaleLowerCase("tr")}`));
+  box.replaceChildren(el("h2", "", m === "tombala" ? mode : m === "bomb" || m === "letters" ? `${mode}: ${kind}` : `${mode}, ${kind.toLocaleLowerCase("tr")}`));
   for (const row of document.querySelectorAll("#settings .rows > .set")) {
     const c = row.classList; if (row.hidden || (c.contains("only") && !c.contains("m-" + m)) || ([...c].some(x => x.startsWith("k-")) && !c.contains(k))) continue;
     const i = row.querySelector("input:checked"); if (!i) continue;
@@ -399,13 +401,13 @@ function renderSettings() {
   $("bonus").value = S.settings.bonus; $("level").value = S.settings.level;
   const set = S.settings;
   pickRadio("clue", set.clue); pickRadio("tier", modeNow());
-  for (const k of ["drawTime", "ink", "series", "goal", "raceTime", "tabuGoal", "tabuTime", "letterKind", "bombKind", "letterGoal", "lives", "rounds"]) pickRadio(k, set[k]); pickRadio("elim", set.elim ? 1 : 0); pickRadio("tabuSab", set.tabuSab ? 1 : 0); pickRadio("letterSab", set.letterSab ? 1 : 0);
+  for (const k of ["drawTime", "ink", "series", "goal", "raceTime", "tabuGoal", "tabuTime", "letterKind", "bombKind", "letterGoal", "lives", "rounds", "tomRounds"]) pickRadio(k, set[k]); pickRadio("elim", set.elim ? 1 : 0); pickRadio("tabuSab", set.tabuSab ? 1 : 0); pickRadio("letterSab", set.letterSab ? 1 : 0);
   $("inkRow").hidden = set.clue === "word" || set.letters; $("chaosNote").hidden = !set.chaos || set.race || set.tabu || set.letters;
   $("guessTime").value = S.settings.guessTime;
   catInputs().forEach(i => { i.checked = S.settings.categories.includes(i.value); });
   if (document.activeElement !== $("custom")) $("custom").value = S.settings.custom.join(", ");
   const deck = (set.tabu && set.clue === "word") || (set.letters && set.letterKind !== "karisik"); document.querySelectorAll(".needs-words").forEach(x => { x.hidden = deck; }); $("more").hidden = deck;
-  $("poolSize").textContent = set.letters ? (deck ? (modeNow() === "bomb" && set.bombKind === "kategori" ? "16 konu, 3 binden fazla cevap" : "53 bin kelimelik sözlükle oynanır") : S.solo < 30 ? `${S.solo} uygun kelime var, en az 30 gerekiyor` : `${S.solo} tek kelimelik kelime seçili`) : deck ? `${S.deck} yasak kelimeli kart hazır` : S.poolSize < S.size ? `${S.poolSize} kelime seçili, en az ${S.size} gerekiyor` : `${S.poolSize} kelime seçili`;
+  $("poolSize").textContent = set.letters ? (modeNow() === "tombala" ? "" : deck ? (modeNow() === "bomb" && set.bombKind === "kategori" ? "16 konu, 3 binden fazla cevap" : "53 bin kelimelik sözlükle oynanır") : S.solo < 30 ? `${S.solo} uygun kelime var, en az 30 gerekiyor` : `${S.solo} tek kelimelik kelime seçili`) : deck ? `${S.deck} yasak kelimeli kart hazır` : S.poolSize < S.size ? `${S.poolSize} kelime seçili, en az ${S.size} gerekiyor` : `${S.poolSize} kelime seçili`;
   renderBrief();
 }
 
@@ -829,5 +831,5 @@ setInterval(() => {
   const s = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
   t.textContent = text(s);
   t.classList.toggle("low", s <= 15);
-  if (s !== tickAt) { tickAt = s; if (s > 0 && s <= 5 && (S.letters ? S.phase === "letters" || S.phase === "ready" : me().team === S.turn) && S.phase !== "over") Fx.play("tick"); }
+  if (s !== tickAt) { tickAt = s; if (s > 0 && s <= 5 && (S.letters || S.tombala ? S.phase === "letters" || S.phase === "ready" : me().team === S.turn) && S.phase !== "over") Fx.play("tick"); }
 }, 200);
