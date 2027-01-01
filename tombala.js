@@ -1,4 +1,4 @@
-/* Tombala: herkese 15 sayılı kart (4-5 kişide 12, daha kalabalıkta 9), torbadan sırayla sayı çıkar.
+/* Tombala: 100 numaralı kağıttan biri seçilir (seçmeyene rastgele gelir), torbadan 1-90 arası sayı çıkar; kimsede olmayan da çıkar.
    Sayı tek kişideyse kaçırmadan kendi kapatır. Birden çok kişideyse o kişiler kısa bir düelloya girer:
    kazanan sayıyı kapatır, kaybedenlerin sayısı torbaya geri döner.
    Harf ailesinin içinde yaşar (settings.letters + letterKind "tombala"); durumu this.tm'de tutulur. */
@@ -7,13 +7,14 @@ const Tom = require("./public/tombala-data.js");
 
 const READY = 5, SHOW = 9;                 // kartına bakma, el sonu ekranı (sn)
 const STEP = [5500, 2800], FASTER = 90;    // tek kişilik sayının süresi: ilk, en kısa, her sayıda kısalma (ms)
-const LEAD = 2400;                         // düello başlamadan: sayı ve kimlerin yarıştığı görünür
+const SPIN = 4000;                         // toplar döner, sayı henüz belli değildir; son üç saniyesi 3-2-1 (ms)
+const FRONT = 1100;                        // çıkan top öne gelir, düello ondan sonra açılır
+const LEAD = [2400, 1700];                        // düello başlamadan: sayı ve kimlerin yarıştığı görünür
 const SLACK = 700;                         // ağ gecikmesi payı: herkesin süresi kendi ekranından ölçülür
 const DRY = 16;                            // üst üste bu kadar sayı kapanmazsa el biter
 const REST = 4;                            // torbaya dönen sayı en az bu kadar sayı bekler
 
-const perRow = n => (n <= 3 ? 5 : n <= 5 ? 4 : 3);                 // kalabalıkta kart küçülür, el uzamasın
-const perColumn = n => (n <= 3 ? 3 : n <= 5 ? 4 : n <= 8 ? 5 : 6); // kişi azaldıkça sayılar daralır, ortak sayı bol olur
+const BLANK = [.22, 2000];                 // kimsede olmayan sayı: en çok her üç sayıdan biri, ekranda kalma süresi (ms)
 
 module.exports = ({ need, shuffle }) => {
   const prev = {};
@@ -26,42 +27,38 @@ module.exports = ({ need, shuffle }) => {
   const row = (card, i) => card.slice(i * 9, i * 9 + 9).filter(Boolean);
   const rows = (r, id) => [0, 1, 2].filter(i => row(r.tm.cards[id], i).every(n => r.tm.done[id].includes(n))).length;
 
+  const slips = r => (r.slips ||= {});
   function home(r) { for (const p of r.players.values()) if (p.home) { p.team = p.home.team; p.role = p.home.role; p.home = null; p.lockedTeam = null; p.sawKey = false; } }
 
-  /* Klasik kart düzeni: 3 satır, 9 sütun, satırda en çok 5 sayı. 27 hücrelik dizi, boş hücre 0. */
-  function makeCard(cols, per = 5) {
-    const size = Array(9).fill(1); let left = per * 3 - 9; while (left) { const c = crypto.randomInt(9); if (size[c] < Math.min(3, cols[c].length)) { size[c]++; left--; } }
-    const card = Array(27).fill(0), load = [0, 0, 0];
-    for (const c of shuffle([...size.keys()]).sort((a, b) => size[b] - size[a])) { // kalabalık sütun önce, en boş satırlara
-      const at = shuffle([0, 1, 2]).sort((a, b) => load[a] - load[b]).slice(0, size[c]).sort(), nums = shuffle([...cols[c]]).slice(0, size[c]).sort((a, b) => a - b);
-      at.forEach((i, k) => { card[i * 9 + c] = nums[k]; load[i]++; });
-    }
-    return card;
-  }
   function deal(r) {
     const l = r.tm; l.n++; l.order = shuffle([...r.players.values()].filter(p => !p.watch && (p.connected || l.order.includes(p.id)))).map(p => p.id);
     for (const id of l.order) { l.names[id] = r.players.get(id).name; l.scores[id] ??= 0; l.tally[id] ??= { duel: 0, win: 0, full: 0 }; }
     for (const p of r.players.values()) { p.team = l.order.includes(p.id) ? "red" : null; p.role = "agent"; p.lockedTeam = p.team; p.sawKey = false; }
-    const k = perColumn(l.order.length), cols = Array.from({ length: 9 }, (_, c) => shuffle(Array.from({ length: c === 8 ? 11 : c ? 10 : 9 }, (_, i) => c * 10 + i + (c ? 0 : 1))).slice(0, k));
-    l.cards = {}; l.done = {}; for (const id of l.order) { l.cards[id] = makeCard(cols, perRow(l.order.length)); l.done[id] = []; }
+    l.cards = {}; l.done = {}; l.nos = {}; l.blank = []; const free = shuffle(Array.from({ length: Tom.COUNT }, (_, i) => i + 1).filter(n => !Object.values(slips(r)).includes(n)));
+    for (const id of l.order) { const no = slips(r)[id] ||= free.pop(); l.nos[id] = no; l.cards[id] = [...Tom.CARDS[no]]; l.done[id] = []; }
     l.first = l.second = null; l.balls = []; l.ball = null; l.dry = 0; l.result = null; l.duels = [];
     r.phase = "ready"; r.paused = null; r.setDeadline(READY);
   }
 
   /* ---- torba ---- */
-  function draw(r) {
-    const l = r.tm, all = [...new Set(inn(r).flatMap(id => l.cards[id].filter(n => n && !l.done[id].includes(n))))], live = all.filter(n => owners(r, n).some(id => on(r, id)));
+  function draw(r) { const l = r.tm; r.phase = "letters"; l.said = l.ball?.done && !l.ball.duel ? { n: l.ball.n, name: l.ball.done.name, id: l.ball.done.id, none: l.ball.done.none } : null; l.ball = null; l.spin = true; l.spinAt = r.now(); r.deadline = r.now() + SPIN; }
+  function pull(r) {
+    r.tm.spin = false;
+    const l = r.tm, none = Array.from({ length: 90 }, (_, i) => i + 1).filter(n => !l.blank.includes(n) && !l.balls.includes(n) && !inn(r).some(id => l.cards[id].includes(n)));
+    if (none.length && crypto.randomInt(1000) < 1000 * Math.min(BLANK[0], none.length / 90 * 1.5)) { const n = one(none); l.blank.push(n); l.balls.push(n); r.phase = "letters"; l.ball = { id: ++l.seq, n, at: r.now(), duel: null, done: null, none: true }; r.deadline = r.now() + BLANK[1]; return; }
+    const all = [...new Set(inn(r).flatMap(id => l.cards[id].filter(n => n && !l.done[id].includes(n))))], live = all.filter(n => owners(r, n).some(id => on(r, id)));
     let bag = (live.length ? live : all), rest = bag.filter(n => !l.balls.slice(-REST).includes(n)); if (rest.length) bag = rest;
     const shared = bag.filter(n => owners(r, n).filter(id => on(r, id)).length > 1), n = one(shared.length && crypto.randomInt(10) < 6 ? shared : bag), who = owners(r, n).filter(id => on(r, id));
     l.balls.push(n); r.phase = "letters"; l.ball = { id: ++l.seq, n, at: r.now(), duel: null, done: null };
     if (who.length > 1) { l.ball.duel = duel(r, n, who); r.deadline = l.ball.duel.from + Tom.DUELS[l.ball.duel.type].len; }
-    else r.deadline = r.now() + Math.max(STEP[1], STEP[0] - l.balls.length * FASTER);
+    else r.deadline = r.now() + Math.max(STEP[1], STEP[0] - l.balls.length * FASTER) + 400;
   }
   function near(v, low = 0) { const s = new Set([v]); while (s.size < 4) { const x = v + rnd(-6, 6); if (x > low) s.add(x); } return shuffle([...s]); }
   function duel(r, n, who) {
     const l = r.tm, left = Object.keys(Tom.DUELS).filter(t => !l.duels.includes(t)), type = one(left.length ? left : Object.keys(Tom.DUELS).filter(t => t !== l.duels.at(-1)));
     if (!left.length) l.duels = []; l.duels.push(type); // hepsi bir kez çıkmadan tekrar etmez
-    const d = { type, in: who, from: r.now() + LEAD, got: {}, ask: {}, right: null };
+    const d = { type, in: who, from: r.now() + FRONT + LEAD[l.balls.length > 20 ? 1 : 0], // oyuna alışınca geri sayım kısalır
+       got: {}, ask: {}, right: null };
     if (type === "refleks") d.ask.go = rnd(1200, 4800);
     if (type === "islem") { const k = crypto.randomInt(3), a = k === 2 ? rnd(3, 9) : rnd(12, 49), b = k === 2 ? rnd(4, 12) : k ? rnd(5, a - 3) : rnd(8, 39); d.right = k === 2 ? a * b : k ? a - b : a + b; d.ask = { text: `${a} ${"+−×"[k]} ${b}`, opts: near(d.right) }; }
     if (type === "say") {
@@ -92,9 +89,9 @@ module.exports = ({ need, shuffle }) => {
     finish(r, id, list);
   }
   function finish(r, id, list = null) {
-    const l = r.tm, b = l.ball; if (!id) l.dry++;
-    b.done = { id, name: id && name(r, id), list, won: id ? close(r, id, b.n) : [] };
-    r.deadline = r.now() + (b.done.won.length ? 3200 : list ? 2700 : id ? 900 : 1300);
+    const l = r.tm, b = l.ball; if (!id && !b.none) l.dry++;
+    b.done = { none: !!b.none, id, name: id && name(r, id), list, won: id ? close(r, id, b.n) : [] };
+    r.deadline = r.now() + (b.done.won.length ? 3200 : list ? (l.balls.length > 20 ? 2000 : 2700) : id ? 350 : 500);
   }
   function endHand(r) {
     const l = r.tm, id = l.ball?.done?.won.includes("full") ? l.ball.done.id : null;
@@ -107,7 +104,7 @@ module.exports = ({ need, shuffle }) => {
       const s = l.scores, top = ranked(r); if (top.length < 2) return win(r);
       return l.n >= r.settings.tomRounds && s[top[0]] !== s[top[1]] ? win(r) : deal(r); // eşitlikte bir el daha
     }
-    if (!l.ball) return draw(r);
+    if (!l.ball) return l.spin ? pull(r) : draw(r);
     if (!l.ball.done) return settle(r);
     if (l.ball.done.won.includes("full") || l.dry >= DRY) return endHand(r);
     draw(r);
@@ -132,9 +129,15 @@ module.exports = ({ need, shuffle }) => {
       this.tm = { n: 0, seq: 0, order: list.map(p => p.id), names: {}, scores: {}, tally: {}, winner: null }; deal(this);
     },
     toLobby(id) { this.host(id); home(this); this.tm = null; prev.toLobby.call(this, id); },
+    /* Kağıt seçme: lobide, oyun sonunda ya da izlerken. Bir kağıt tek kişinindir; no 0 ise bırakır. */
+    slip(id, no) {
+      const p = this.players.get(id), s = slips(this); need(p && !p.watch, "İzlerken kağıt seçilmez."); need(!(this.tm && ["ready", "letters"].includes(this.phase) && this.tm.order.includes(id)), "Oyun sürerken kağıt değişmez.");
+      if (no === 0) { delete s[id]; return; } need(Number.isInteger(no) && Tom.CARDS[no], "Böyle bir kağıt yok.");
+      const who = Object.keys(s).find(x => x !== id && s[x] === no && this.players.has(x)); need(!who, `${no} numarayı ${this.players.get(who)?.name} aldı.`); s[id] = no;
+    },
     addPlayer(n) { const p = prev.addPlayer.call(this, n); if (this.tm && this.playing) p.home = { team: null, role: "agent" }; return p; }, // sonraki elde kart alır
     removePlayer(id) {
-      prev.removePlayer.call(this, id); if (!this.tm || !this.playing) return; if (inn(this).length < 2) return win(this);
+      prev.removePlayer.call(this, id); delete slips(this)[id]; if (!this.tm || !this.playing) return; if (inn(this).length < 2) return win(this);
       const d = this.tm.ball?.duel; if (this.phase === "letters" && !this.paused && d && !this.tm.ball.done) check(this);
     },
     nudge() { return false; },
@@ -153,23 +156,23 @@ module.exports = ({ need, shuffle }) => {
       const g = d.got[id]; check(this); return { right: g.ok };
     },
     timeout() { if (!this.playing || this.paused || !this.deadline || this.now() < this.deadline) return false; after(this); return true; },
-    pause(id) { this.host(id); if (this.paused) return this.resume(); need(this.phase === "letters", "Şu anda durdurulamaz."); this.paused = { at: this.now() }; if (this.tm.ball && !this.tm.ball.done) { this.tm.balls.pop(); this.tm.ball = null; } },
+    pause(id) { this.host(id); if (this.paused) return this.resume(); need(this.phase === "letters", "Şu anda durdurulamaz."); this.paused = { at: this.now() }; this.tm.spin = false; if (this.tm.ball && !this.tm.ball.done) { this.tm.balls.pop(); this.tm.ball = null; } },
     resume() { this.paused = null; after(this); }, // yarım kalan sayı torbaya döndü, yenisi çekilir
     view(id) {
-      const v = prev.view.call(this, id), l = this.tm; if (!l) return v;
+      const v = prev.view.call(this, id), l = this.tm; v.slips = { ...slips(this) }; if (!l) return v;
       const live = this.phase === "letters", b = live && !this.paused ? l.ball : null, d = b?.duel, t = this.now();
       Object.assign(v, { cards: [], clue: null, clues: [], turn: null, champion: null, sab: null, guessesLeft: null, canPass: false, owed: null, ink: null, letters: null });
       v.remaining = live || !this.deadline ? null : Math.max(0, this.deadline - t);
       v.tombala = {
         n: l.n, rounds: this.settings.tomRounds, inn: l.order.includes(id), order: inn(this), scores: l.scores, tally: l.tally, winner: l.winner, first: l.first, second: l.second, result: this.phase === "reveal" ? l.result : null,
-        card: l.cards[id] || null, done: l.done[id] || [], minis: Object.fromEntries(inn(this).filter(x => l.cards[x]).map(x => [x, { map: l.cards[x].map(n => (!n ? 0 : l.done[x].includes(n) ? 2 : 1)).join(""), row: Math.min(...[0, 1, 2].map(i => row(l.cards[x], i).filter(n => !l.done[x].includes(n)).length).filter((n, _, a) => n || a.every(y => !y))), left: l.cards[x].filter(Boolean).length - l.done[x].length }])),
-        past: l.balls.slice(b ? -9 : -8, b ? -1 : undefined).reverse(),
-        ball: b && { id: b.id, n: b.n, remaining: Math.max(0, this.deadline - t), len: Math.max(1, this.deadline - b.at), done: b.done, duel: d && { type: d.type, in: d.in.filter(x => this.players.has(x)), starts: d.from - t, ask: d.ask, me: d.in.includes(id), mine: d.got[id] || null, got: Object.fromEntries(Object.entries(d.got).map(([x, g]) => [x, g.ok || d.type === "durdur" ? 1 : 0])), right: b.done ? d.right : null } }
+        card: l.cards[id] || null, done: l.done[id] || [], minis: Object.fromEntries(inn(this).filter(x => l.cards[x]).map(x => [x, { no: l.nos?.[x], map: l.cards[x].map(n => (!n ? 0 : l.done[x].includes(n) ? 2 : 1)).join(""), row: Math.min(...[0, 1, 2].map(i => row(l.cards[x], i).filter(n => !l.done[x].includes(n)).length).filter((n, _, a) => n || a.every(y => !y))), left: l.cards[x].filter(Boolean).length - l.done[x].length }])),
+        spin: live && !this.paused && !l.ball && l.spin ? { remaining: Math.max(0, this.deadline - t), said: l.said || null } : null, past: l.balls.slice(b ? -9 : -8, b ? -1 : undefined).reverse(),
+        ball: b && { id: b.id, n: b.n, front: b.done ? 0 : Math.max(0, b.at + FRONT - t), remaining: Math.max(0, this.deadline - t), len: Math.max(1, this.deadline - b.at), done: b.done, duel: d && { type: d.type, in: d.in.filter(x => this.players.has(x)), starts: d.from - t, ask: d.ask, me: d.in.includes(id), mine: d.got[id] || null, got: Object.fromEntries(Object.entries(d.got).map(([x, g]) => [x, g.ok || d.type === "durdur" ? 1 : 0])), right: b.done ? d.right : null } }
       };
       return v;
     },
-    save() { const s = prev.save.call(this); return { ...s, tm: this.tm && { ...this.tm, ball: null } }; },
-    load(d) { prev.load.call(this, d); this.tm = d.tm || null; }
+    save() { const s = prev.save.call(this); return { ...s, slips: this.slips, tm: this.tm && { ...this.tm, ball: null } }; },
+    load(d) { prev.load.call(this, d); this.tm = d.tm || null; if (this.tm) this.tm.blank ||= []; this.slips = d.slips || {}; }
   };
 
   function install(proto) {
@@ -180,5 +183,5 @@ module.exports = ({ need, shuffle }) => {
         : function (...a) { return this.tombala ? fn.apply(this, a) : prev[k] ? prev[k].apply(this, a) : need(false, "Bu yalnızca Tombala'da var."); };
     }
   }
-  return { install, makeCard };
+  return { install };
 };

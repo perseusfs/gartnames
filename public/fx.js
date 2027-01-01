@@ -57,6 +57,8 @@ const Fx = (() => {
     horoz: () => { const o = { vol: .2, filter: ["bandpass", 1500], q: 1.4, wob: 12, wobHz: 28 }; voice([[0, 480], [.08, 700], [.17, 620]], { ...o, at: 0 }); voice([[0, 620], [.07, 820], [.15, 700]], { ...o, at: .24 }); voice([[0, 700], [.14, 1020], [.6, 940], [.95, 480]], { ...o, at: .45 }); },
     gaz: () => { const p = [[0, 105]]; for (let x = .06; x < 1.1; x += .06) p.push([x, 62 + Math.random() * 55]); p.push([1.25, 45]); voice(p, { vol: .3, wob: 22, wobHz: 34, filter: ["lowpass", 520], q: 3 }); },
     kahkaha: () => { [340, 330, 345, 315, 300, 280, 250].forEach((f, i) => { const o = { at: i * .17, vol: .42, q: 2.2, wob: 8, wobHz: 18 }; voice([[0, f * .85], [.04, f * 1.15], [.13, f * .8]], { ...o, filter: ["bandpass", 850] }); voice([[0, f * .85], [.04, f * 1.15], [.13, f * .8]], { ...o, vol: .26, filter: ["bandpass", 1350] }); }); },
+    torba: () => { for (let i = 0; i < 28; i++) note(620 + Math.random() * 700, i * .135 + Math.random() * .05, .05, { vol: .035 + Math.random() * .03 }); },
+    cikti: () => { note(392, 0, .1, { vol: .1 }); note(587, .09, .12, { vol: .12 }); note(784, .19, .35, { vol: .14 }); },
     flip: () => note(300, 0, .09, { to: 620, vol: .08 }),
     good: () => { note(523, 0, .14); note(784, .1, .28); },
     neutral: () => note(330, 0, .3, { to: 262 }),

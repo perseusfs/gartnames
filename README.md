@@ -100,7 +100,9 @@ Zorluk `data/zorluk/zor.txt` dosyasından gelir: oradaki kelimeler Kolay destede
 
 ## Tombala
 
-Takım yok, 2 kişiden başlar. Çıkan sayı tek kişideyse kendi kapatır, kaçırırsa torbaya döner. Birden çok kişideyse o kişiler düelloya girer (refleks, işlem, say, bul, durdur): kazanan kapatır, kaybedenlerin sayısı torbaya döner. Birinci çinko +1, ikinci çinko +2, tombala +5. Kurallar `tombala.js`, ekran `public/tombala-ui.js`, puanlar ve düello süreleri `public/tombala-data.js` içinde.
+Takım yok, 2 kişiden başlar. Herkes 1-100 numaralı sabit kağıtlardan birini seçer (15 sayı, 10 renk teması), seçmeyene rastgele gelir. Torbadan 1-90 arası sayı çıkar; en çok her üç sayıdan biri kimsede yoktur. Çıkan sayı tek kişideyse kendi kapatır, kaçırırsa torbaya döner. Birden çok kişideyse o kişiler düelloya girer (refleks, işlem, say, bul, durdur): kazanan kapatır, kaybedenlerin sayısı torbaya döner. Birinci çinko +1, ikinci çinko +2, tombala +5. Kurallar `tombala.js`, ekran `public/tombala-ui.js`, puanlar ve düello süreleri `public/tombala-data.js` içinde.
+
+Her sayıdan önce toplar döner (`SPIN`), çıkan top öne gelir (`FRONT`); süreler `tombala.js`'in başındadır. Tombala kalıcı bir moddur.
 
 Yılbaşı görünümü (kar, ışıklar, şapka, giriş düğmesi) 20 Aralık - 6 Ocak arasında kendiliğinden açılır.
 

@@ -55,6 +55,7 @@
       <div class="lobby-left">
         <div id="lobbyTeams" class="lobby-teams"></div>
         <p id="lobbyIdle" class="idle"></p>
+        <section id="tomPick" class="tom-pick" hidden></section>
         <section id="sleeper" class="nap" aria-label="Uyuyan oyuncu" hidden>
           <div class="nap-bed" id="napBed">
             <svg viewBox="0 0 320 150" aria-hidden="true"><path d="M14 26v112M306 78v60" stroke="#0a211b" stroke-width="11" stroke-linecap="round"/><path d="M14 112h292v14H14z" fill="#0a211b"/><rect x="22" y="70" width="84" height="40" rx="13" fill="#eef2ec"/><circle cx="72" cy="66" r="25" fill="#e8b98f"/><path d="M47 64c-2-22 14-31 28-30 15 1 24 12 22 27-9-1-15-5-19-11-7 8-18 13-31 14z" fill="#3a2a20"/><path d="M62 71c3 3 7 3 9 0M79 70c3 3 7 3 9 0" stroke="#17211d" stroke-width="2.400" fill="none" stroke-linecap="round"/><ellipse cx="77" cy="82" rx="3.500" ry="2.800" fill="#7d3a2c"/><path d="M92 113V96c0-13 9-21 22-21 34 0 44-13 84-13 46 0 92 10 100 32v19z" fill="#1d4a7c"/><path d="M92 113V96c0-13 9-21 22-21h11c-10 7-13 16-13 38z" fill="#eef2ec"/></svg>
@@ -79,8 +80,8 @@
           <ol class="b-kategori"><li>Bir konu gelir: hayvan, meslek, ülke... Söylenmemiş bir cevap yaz. Konu bomba patlayınca değişir.</li><li>Cevap listede yoksa diğerleri <b>Sayılır</b> diyebilir, o zaman geçer.</li><li>Fitilin ne zaman biteceğini kimse bilmez. Kimde patlarsa bir canı gider, <b>son kalan kazanır</b>.</li></ol>
           <p class="b-iki b-zincir b-yasak">Kelimeler sözlükten denetlenir, yalın haliyle yazılır: KART olur, KARTI olmaz. Yazılan kelime bir daha kullanılmaz.</p></section>
         <section id="tombalaNote" class="race-note" hidden><h2>Nasıl oynanır?</h2>
-          <ol><li>Herkese bir kart gelir, torbadan sırayla sayı çıkar. Sendeyse kartında dokunup <b>kendin kapat</b>, kaçırırsan torbaya döner.</li><li>Sayı birden çok kişideyse o kişiler <b>düelloya</b> girer. Kazanan kapatır, kaybedenlerin sayısı torbaya döner.</li><li>İlk bir satır <b>birinci çinko</b>, +1. İlk iki satır <b>ikinci çinko</b>, +2. Kartın tamamı <b>tombala</b>, +5.</li></ol>
-          <p>Beş düello var: refleks, işlem, say, bul, durdur. Kart 15 sayılı, 4-5 kişide 12, daha kalabalıkta 9.</p></section>
+          <ol><li>100 kağıttan birini seç. Torbadan 1-90 arası sayı çıkar, bazısı kimsede olmaz. Sendeyse kağıdında dokunup <b>kendin kapat</b>, kaçırırsan torbaya döner.</li><li>Sayı birden çok kişideyse o kişiler <b>düelloya</b> girer. Kazanan kapatır, kaybedenlerin sayısı torbaya döner.</li><li>İlk bir satır <b>birinci çinko</b>, +1. İlk iki satır <b>ikinci çinko</b>, +2. Kağıdın tamamı <b>tombala</b>, +5.</li></ol>
+          <p>Beş düello var: refleks, işlem, say, bul, durdur. Her kağıtta 15 sayı var.</p></section>
         <section id="letterNote" class="race-note" hidden><h2>Nasıl oynanır?</h2>
           <ol class="k-karisik"><li>Bir kelimenin harfleri karışık gelir. İlk doğru yazan <b>3 puan</b> alır.</li><li>10 saniye sonra kategorisi görünür, bilen 2 puan alır.</li><li>20 saniye sonra ilk harfi açılır, bilen 1 puan alır.</li></ol>
           <ol class="k-ayni"><li>Herkese aynı 8 harf gelir, 60 saniyede olabildiğince kelime yazarsın.</li><li>Uzun kelime daha değerli: 3 harf 1, 4 harf 2, 5 harf 3, 6 harf 5, 7 ve üstü <b>8 puan</b>.</li><li>İki kişinin birden bulduğu kelime kimseye puan vermez.</li></ol>
@@ -238,12 +239,18 @@
     <ol id="tmPlayers" class="lt-players" aria-label="Oyuncular"></ol>
     <section class="tm-main">
       <div id="tmStage" class="tm-stage"></div>
-      <div id="tmCard" class="tm-card" role="group" aria-label="Kartın"></div>
+      <div id="tmCard" class="tm-card" role="group" aria-label="Kağıdın"></div>
       <div id="tmActions" class="lt-actions"></div>
       <ol id="tmPast" class="tm-past" aria-label="Son çıkan sayılar"></ol>
     </section>
   </main>
 
+  <dialog id="slips" class="slips" aria-labelledby="slipsTitle">
+    <header><h2 id="slipsTitle">Kağıdını seç</h2><label>Numara <input id="slipFind" type="number" min="1" max="100" inputmode="numeric" placeholder="1-100"></label></header>
+    <div id="slipHues" class="hues" role="group" aria-label="Renk"></div>
+    <div id="slipGrid" class="slip-grid"></div>
+    <form method="dialog"><p id="slipMine" role="status"></p><button type="button" class="btn" data-act="slipRandom">Rastgele</button><button class="btn main">Tamam</button></form>
+  </dialog>
   <dialog id="zoom"><canvas width="1600" height="1000"></canvas><p></p><form method="dialog"><button type="button" class="btn" id="saveOne">Resmi indir</button><button class="btn">Kapat</button></form></dialog>
   <dialog id="cup" class="cup" aria-labelledby="cupTitle">
     <div class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -306,7 +313,7 @@
     </section>
     <section data-m="tombala">
     <h3>Tombala</h3>
-    <p>Takım yok, iki kişiyle de oynanır. Çıkan sayı yalnızca sendeyse kartında dokunup kapatırsın, kaçırırsan torbaya döner.</p>
+    <p>Takım yok, iki kişiyle de oynanır. Herkes başlamadan önce 1-100 numaralı kağıtlardan birini seçer, seçmeyene rastgele gelir. Torbadan kimsede olmayan sayılar da çıkar. Çıkan sayı yalnızca sendeyse kağıdında dokunup kapatırsın, kaçırırsan torbaya döner.</p>
     <p><b>Ortak sayı:</b> Sayı birden çok kişideyse o kişiler kısa bir düelloya girer. Kazanan kapatır, kaybedenlerin sayısı torbaya döner ve sonra yeniden çıkar.</p>
     <p><b>Refleks:</b> Yeşil yanınca bas, erken basan yanar. <b>İşlem:</b> Sonucu ilk bulan alır. <b>Say:</b> Yıldızları ilk sayan alır. <b>Bul:</b> Sayıyı kalabalıkta ilk bulan alır. <b>Durdur:</b> Sayaç kararır, hedefe en yakın basan alır. Yanlış cevap veren o düellodan çıkar.</p>
     <p><b>Puan:</b> Birinci çinko +1, ikinci çinko +2, tombala +5. Tombala olunca el biter.</p>

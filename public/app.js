@@ -267,7 +267,7 @@ function render() {
   const slot = harf ? $("ltSlot") : tom ? $("tmSlot") : null; if (slot && !slot.children.length) slot.append(document.querySelector(".clock"), $("menu")); // süre ve menü açık ekrana taşınır
   if (!slot && document.querySelector(".lt-slot > *")) { $("teamBlue").before(document.querySelector(".clock")); $("teamBlue").after($("menu")); }
   if (lobby) { document.title = "Uydur lobi"; shown = null; renderLobby(); } else if (harf) { renderMenu(); renderLetters(); } else if (tom) { renderMenu(); renderTombala(); } else renderGame();
-  sleepStat();
+  renderSlips(); sleepStat();
   renderIntro();
   // Ekran değişince ya da çizim sırası gelince sayfanın başına dön (telefonda kaydırılmış olabilir)
   if (lobby !== prev.lobby || (isDrawer() && S.clue?.id !== prev.clue)) scrollTo(0, 0);

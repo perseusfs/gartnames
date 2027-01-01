@@ -6,13 +6,41 @@ const HUE = ["red", "blue", "gold"];
 function bauble(n, cls = "") { const b = el("div", `bauble ${HUE[n % 3]} ${cls}`); b.append(el("b", "", n)); return b; }
 const joined = a => a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} ve ${a.at(-1)}`;
 
+/* Dönen toplar: cam küre, içinde numaralı toplar. Sunucu sayıyı top öne gelince söyler, buradakiler süs. */
+const Globe = (() => {
+  const COL = ["#b5322f", "#2b6cb0", "#e3b95b"], N = 20, R = .13, wrap = el("div", "globe"), cv = el("canvas"), g = cv.getContext("2d"); let raf = 0, spin = false, last = 0, turn = 0;
+  const balls = Array.from({ length: N }, (_, i) => ({ x: (i % 5 - 2) * .24, y: .1 + Math.floor(i / 5) * .17, vx: 0, vy: 0, a: i, n: 1 + (i * 37) % 90 }));
+  function step(dt) {
+    turn += dt;
+    for (const b of balls) {
+      b.vy += 3.2 * dt; if (spin) { const k = 9 * dt; b.vx += (-b.y * 1.15 + 1.5 * Math.sin(turn * 7 + b.a * 2)) * k; b.vy += (b.x * 1.15 - .6 + 1.5 * Math.cos(turn * 6 + b.a * 3)) * k; }
+      const d = spin ? .995 : .97; b.vx *= d; b.vy *= d; const v = Math.hypot(b.vx, b.vy); if (v > 3.4) { b.vx *= 3.4 / v; b.vy *= 3.4 / v; } b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.vx * dt * 3;
+    }
+    for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) { const p = balls[i], q = balls[j], dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || .001, o = 2 * R - d; if (o > 0) { const ux = dx / d, uy = dy / d, s = (q.vx - p.vx) * ux + (q.vy - p.vy) * uy; p.x -= ux * o / 2; p.y -= uy * o / 2; q.x += ux * o / 2; q.y += uy * o / 2; if (s < 0) { p.vx += ux * s * .9; p.vy += uy * s * .9; q.vx -= ux * s * .9; q.vy -= uy * s * .9; } } }
+    for (const b of balls) { const d = Math.hypot(b.x, b.y), m = .95 - R; if (d > m) { const ux = b.x / d, uy = b.y / d, s = b.vx * ux + b.vy * uy; b.x = ux * m; b.y = uy * m; if (s > 0) { b.vx -= 1.6 * s * ux; b.vy -= 1.6 * s * uy; } } }
+  }
+  function paint() {
+    const s = cv.width, c = s / 2, k = s * .44, y0 = s * .46; g.clearRect(0, 0, s, s); g.fillStyle = "#0a211b"; g.beginPath(); g.moveTo(s * .3, s * .99); g.lineTo(s * .36, s * .84); g.lineTo(s * .64, s * .84); g.lineTo(s * .7, s * .99); g.fill();
+    g.fillStyle = "#0d2b24"; g.beginPath(); g.arc(c, y0, k, 0, 7); g.fill();
+    for (const b of balls) { const x = c + b.x * k, y = y0 + b.y * k, r = R * k; g.fillStyle = COL[b.n % 3]; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.save(); g.translate(x, y); g.rotate(Math.sin(b.a) * .9); g.fillStyle = "#f1f3ee"; g.beginPath(); g.arc(0, 0, r * .66, 0, 7); g.fill(); g.fillStyle = "#17211d"; g.font = `700 ${r * .95}px "Barlow Condensed",sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(b.n, 0, r * .05); g.restore(); }
+    g.strokeStyle = "#c6d6cd"; g.lineWidth = s * .013; g.beginPath(); g.arc(c, y0, k, 0, 7); g.stroke(); g.strokeStyle = "#ffffff55"; g.lineWidth = s * .02; g.lineCap = "round"; g.beginPath(); g.arc(c, y0, k * .87, 3.5, 4.35); g.stroke();
+  }
+  function loop(t) { const dt = Math.min(.04, (t - last) / 1000 || .016); last = t; step(dt / 2); step(dt / 2); paint(); raf = requestAnimationFrame(loop); }
+  cv.setAttribute("aria-hidden", "true");
+  return {
+    show(on) { spin = on; cv.width = cv.height = Math.round(300 * Math.min(2, devicePixelRatio || 1)); wrap.replaceChildren(cv); wrap.classList.toggle("back", !on); cancelAnimationFrame(raf); last = performance.now(); if (calm.matches) { for (let i = 0; i < 40; i++) step(.016); paint(); } else raf = requestAnimationFrame(loop); return wrap; },
+    stop() { cancelAnimationFrame(raf); }
+  };
+})();
 function renderTombala() {
-  const T = S.tombala, b = T.ball, d = b?.duel, over = S.phase === "over", live = S.phase === "letters", main = $("tombala");
+  const T = S.tombala, b = T.ball, d = b?.duel;
+  if (b && TM.ball !== b.id) { const t = performance.now(); TM.ball = b.id; TM.sent = false; TM.start = d ? t + d.starts : 0; TM.front = t + b.front; if (d && b.front) { clearTimeout(TM.frontT); TM.frontT = setTimeout(() => S?.tombala?.ball?.id === b.id && renderTombala(), b.front + 15); } }
+  const over = S.phase === "over", live = S.phase === "letters", main = $("tombala");
   main.dataset.phase = S.phase; main.classList.toggle("vs", !!d && !b.done); main.classList.toggle("mine", !!d?.me && !b.done);
   document.title = d?.me && !b.done ? "● Düello" : "Uydur";
   $("pauseBtn").hidden = !isHost() || !live; $("pauseBtn").replaceChildren(icon(S.paused ? "play" : "pause", 20)); $("pauseBtn").setAttribute("aria-label", S.paused ? "Oyunu sürdür" : "Oyunu durdur");
-  $("tmStatus").textContent = over ? `${T.winner?.name || "Kimse"} kazandı` : S.paused ? "Oyun durduruldu" : S.phase === "ready" ? "Kartına bak" : S.phase === "reveal" ? (T.result.id ? `${T.result.name} tombala yaptı` : "El bitti")
-    : d ? `${b.n} için düello` : "Sende varsa kapat";
+  $("tmStatus").textContent = over ? `${T.winner?.name || "Kimse"} kazandı` : S.paused ? "Oyun durduruldu" : S.phase === "ready" ? "Kağıdına bak" : S.phase === "reveal" ? (T.result.id ? `${T.result.name} tombala yaptı` : "El bitti")
+    : T.spin ? "Sayı çekiliyor" : d ? (b.front && !b.done && TM.front > performance.now() ? `Çıkan sayı ${b.n}` : `${b.n} için düello`) : "Sende varsa kapat";
   $("tmLast").textContent = over ? scoreText() + "." : T.rounds > 1 ? `El ${T.n}, toplam ${T.rounds} el` : !T.first ? "Sırada birinci çinko" : !T.second ? "Sırada ikinci çinko" : "Sırada tombala";
   tmPlayers(T, live); tmCard(T, over); tmPast(T, live); tmStage(T, b, d, over); tmActions(T, over);
 }
@@ -24,16 +52,16 @@ function tmPlayers(T, live) {
     const one = live && m && (m.left === 1 ? "Tombalaya 1 kaldı" : m.row === 1 && !T.second ? "Çinkoya 1 kaldı" : "");
     n.append(el("small", one ? "hot" : "", one || tag.join(", ") || (m ? `${m.left} sayı kaldı` : "Sonraki eli bekliyor"))); li.append(n);
     if (id === S.me) li.append(el("em", "tag-me", "sen"));
-    if (m) { const g = el("span", "mini"); g.setAttribute("aria-hidden", "true"); for (const c of m.map) g.append(el("i", "m" + c)); li.append(g); }
+    if (m) { const g = el("span", "mini"); if (m.no) { paintSlip(g, m.no); g.title = `Kağıt ${m.no}`; } g.setAttribute("aria-hidden", "true"); for (const c of m.map) g.append(el("i", "m" + c)); li.append(g); }
     li.append(el("b", "", T.scores[id] ?? 0)); return li;
   }));
 }
 function tmCard(T, over) {
   const box = $("tmCard"); box.hidden = !T.card || over; if (box.hidden) { TM.sig = ""; return; }
-  const sig = `${T.n}:${T.card}`; if (sig !== TM.sig) {
-    TM.sig = sig; box.replaceChildren(...T.card.map(n => { if (!n) return el("span", "tcell none"); const b = el("button", "tcell", n); b.type = "button"; b.dataset.n = n; b.onclick = () => tapCell(b, n); return b; }));
+  const no = T.minis[S.me]?.no, sig = `${T.n}:${T.card}`; if (sig !== TM.sig) {
+    TM.sig = sig; paintSlip(box, no); box.replaceChildren(slipEdge(no), slipGrid(T.card.map(n => { if (!n) return el("span", "tcell none"); const b = el("button", "tcell", n); b.type = "button"; b.dataset.n = n; b.onclick = () => tapCell(b, n); return b; })));
   }
-  for (const b of box.children) if (b.dataset.n) { const on = T.done.includes(+b.dataset.n); b.classList.toggle("shut", on); b.setAttribute("aria-label", `${b.dataset.n}${on ? ", kapandı" : ""}`); }
+  for (const b of box.querySelectorAll(".tcell")) if (b.dataset.n) { const on = T.done.includes(+b.dataset.n); b.classList.toggle("shut", on); b.setAttribute("aria-label", `${b.dataset.n}${on ? ", kapandı" : ""}`); }
 }
 async function tapCell(b, n) {
   const x = S?.tombala?.ball; if (!x || x.done || x.duel || S.paused || b.classList.contains("shut")) return;
@@ -43,34 +71,38 @@ function tmPast(T, live) { const box = $("tmPast"); box.hidden = !live || !T.pas
 
 /* ---- sahne: top, düello ya da sonuç ---- aynı topta yeniden kurulmaz, yalnızca durumlar tazelenir */
 function tmStage(T, b, d, over) {
-  const box = $("tmStage"), key = `${S.phase}:${T.n}:${!!S.paused}:${b?.id || 0}:${!!b?.done}`;
-  if (b && TM.ball !== b.id) { TM.ball = b.id; TM.sent = false; TM.start = d ? performance.now() + d.starts : 0; }
-  if (key === TM.stage) return d && duelState(T, d);
-  TM.stage = key; for (const t of TM.timers) { clearTimeout(t); clearInterval(t); } TM.timers = []; box.replaceChildren(); box.classList.toggle("wide", over);
+  const box = $("tmStage"), front = !!d && !b.done && TM.front > performance.now(), key = `${S.phase}:${T.n}:${!!S.paused}:${b?.id || 0}:${!!b?.done}:${front}:${T.spin ? T.past[0] || 1 : ""}`;
+  if (key === TM.stage) return d && !front && duelState(T, d);
+  TM.stage = key; for (const t of TM.timers) { clearTimeout(t); clearInterval(t); } TM.timers = []; box.replaceChildren(); box.classList.toggle("wide", over); Globe.stop();
   if (over) return tmOver(T, box);
   if (S.paused) return box.append(el("p", "tm-big", "Oyun durdu"), el("p", "tm-say", "Sürünce torbadan yeni sayı çekilir."));
-  if (S.phase === "ready") return box.append(el("p", "tm-big", T.inn ? `${T.card.filter(Boolean).length} sayın var` : "Yeni el başlıyor"), el("p", "tm-say", "Çıkan sayı sendeyse kartında dokunup kapat. Başkasında da varsa düelloya girersiniz: kazanan kapatır, kaybedenin sayısı torbaya döner."));
+  if (S.phase === "ready") return box.append(el("p", "tm-big", T.inn ? T.minis[S.me]?.no ? `Kağıdın ${T.minis[S.me].no} numara` : "Kartına bak" : "Yeni el başlıyor"), el("p", "tm-say", "Çıkan sayı sendeyse kağıdında dokunup kapat. Başkasında da varsa düelloya girersiniz: kazanan kapatır, kaybedenin sayısı torbaya döner."));
   if (S.phase === "reveal") {
     const r = T.result; box.append(el("p", "tm-big", r.id ? `${r.name}: tombala, +${Tom.PTS.full}` : "Uzun süre kimse sayı kapatmadı"));
     const l = [r.first && `Birinci çinko ${r.first.name}, +${Tom.PTS.first}`, r.second && `ikinci çinko ${r.second.name}, +${Tom.PTS.second}`].filter(Boolean).join("; "); if (l) box.append(el("p", "tm-say", l + ".")); return;
   }
+  if (T.spin) {
+    const g = Globe.show(true), n = el("strong", "globe-n"), end = performance.now() + T.spin.remaining; n.setAttribute("aria-hidden", "true"); g.append(n);
+    for (const k of [3, 2, 1]) { const at = end - k * 1000 - performance.now(); if (at > -900) TM.timers.push(setTimeout(() => { n.textContent = k; n.classList.remove("beat"); void n.offsetWidth; n.classList.add("beat"); Fx.play("tick"); }, Math.max(0, at))); }
+    return box.append(g, el("p", "tm-say", ((x) => !x ? "Toplar dönüyor..." : x.none ? `${x.n} kimsede yoktu.` : x.id ? `${x.n}: ${x.id === S.me ? "sen kapattın" : `${x.name} kapattı`}.` : `${x.n} kapatılmadı, torbaya döndü.`)(T.spin.said)));
+  }
   if (!b) return;
   if (b.done) return tmDone(T, b, box);
-  if (!d) { const x = bauble(b.n, "drop"); x.style.setProperty("--ms", b.remaining + "ms"); box.append(x, el("p", "tm-say", "Bu sayı tek kişide. Sendeyse kartından kapat.")); return; }
+  if (!d || front) { const g = Globe.show(false); g.append(bauble(b.n, "come")); const p = el("p", "tm-say" + (front ? " win" : ""), front ? `Ortak sayı: ${joined(d.in.map(id => (id === S.me ? "sen" : nameOf(id))))}` : "Sende varsa kağıdından kapat."); box.append(g, p); return; }
   tmDuel(T, b, d, box);
 }
 function tmDone(T, b, box) {
   const x = b.done, won = x.won, top = el("div", "tm-row"), t = el("div", "tm-text"); top.append(bauble(b.n, "small" + (x.id ? "" : " lost")), t); box.append(top);
-  t.append(el("p", "tm-big", x.id ? `${x.id === S.me ? "Sen aldın" : `${x.name} aldı`}` : b.duel ? "Kimse alamadı" : "Kimse kapatmadı"));
+  t.append(el("p", "tm-big", x.id ? `${x.id === S.me ? "Sen aldın" : `${x.name} aldı`}` : x.none ? "Kimsede yok" : b.duel ? "Kimse alamadı" : "Kimse kapatmadı"));
   const said = won.map(w => ({ first: `Birinci çinko, +${Tom.PTS.first}`, second: `İkinci çinko, +${Tom.PTS.second}`, full: "Tombala!" }[w])).join(". ");
-  t.append(el("p", said ? "tm-say win" : "tm-say", said || (x.id ? (x.list?.length > 1 ? `Diğerlerinin ${b.n} sayısı torbaya döndü.` : "") : `${b.n} torbaya döndü.`)));
+  t.append(el("p", said ? "tm-say win" : "tm-say", said || (x.id ? (x.list?.length > 1 ? `Diğerlerinin ${b.n} sayısı torbaya döndü.` : "") : x.none ? "" : `${b.n} torbaya döndü.`)));
   if (x.list) { const ol = el("ol", "tm-list"), type = b.duel.type; for (const r of x.list) { const li = el("li", [r.id === x.id ? "first" : "", r.id === S.me ? "me" : ""].join(" ")); li.append(el("span", "", r.name), el("b", "", type === "durdur" ? (r.off === undefined ? "basmadı" : `${sec2(r.off)} sn fark`) : r.early ? "erken bastı" : r.ok ? `${sec2(r.ms)} sn` : r.ms === null ? "cevap yok" : "yanlış")); ol.append(li); } box.append(ol); if (["islem", "say"].includes(type)) t.append(el("p", "tm-say", `Doğru cevap ${b.duel.right}.`)); }
 }
 function duelState(T, d) { for (const x of $("tmStage").querySelectorAll("[data-who]")) x.className = d.got[x.dataset.who] === undefined ? "" : d.got[x.dataset.who] ? "ok" : "no"; if (d.mine && !T.ball.done) $("tmStage").querySelector(".tm-task")?.classList.add("shut"); }
 function tmDuel(T, b, d, box) {
   const D = Tom.DUELS[d.type], who = el("p", "tm-who"), head = el("div", "tm-row"), t = el("div", "tm-text"), task = el("div", "tm-task " + d.type), say = el("p", "tm-say", D.how);
   d.in.forEach(id => { const s = el("span", "", id === S.me ? "Sen" : nameOf(id)); s.dataset.who = id; who.append(s); });
-  t.append(el("p", "tm-big", D.name), say); head.append(bauble(b.n, "small drop"), t); box.append(head, who, task);
+  t.append(el("p", "tm-big", D.name), say); head.append(bauble(b.n, "small"), t); box.append(head, who, task);
   const later = (ms, fn) => TM.timers.push(setTimeout(fn, Math.max(0, TM.start + ms - performance.now()))), left = el("strong", "tm-count"); task.append(left);
   const tick = () => { left.textContent = Math.max(1, Math.ceil((TM.start - performance.now()) / 800)); }; tick(); TM.timers.push(setInterval(tick, 100));
   later(0, () => { left.remove(); clearInterval(TM.timers[0]); tmTask(T, b, d, task, later); duelState(T, S.tombala.ball?.duel || d); });
@@ -104,15 +136,47 @@ function tmOver(T, box) {
 }
 function tmActions(T, over) {
   const a = $("tmActions"); a.replaceChildren();
-  if (over) a.append(...(isHost() ? [btn("Tekrar oyna", "start", {}, "main"), btn("Lobiye dön", "lobby")] : [el("p", "", "Oda sahibi yeni oyunu başlatabilir.")]));
+  if (over) a.append(...(isHost() ? [btn("Tekrar oyna", "start", {}, "main"), btn("Kağıdını değiştir", "slips"), btn("Lobiye dön", "lobby")] : [btn("Kağıdını değiştir", "slips"), el("p", "", "Oda sahibi yeni oyunu başlatabilir.")]));
   else if (S.paused && isHost()) a.append(btn("Devam et", "pause", {}, "main")); else if (S.phase === "reveal" && isHost()) a.append(btn("Devam", "skip"));
-  if (!over && !T.inn) a.prepend(el("p", "", "İzliyorsun, sonraki elde kart alırsın."));
+  if (!over && !T.inn) a.prepend(el("p", "", "İzliyorsun, sonraki elde oynarsın."), me().watch ? "" : btn("Kağıdını seç", "slips"));
 }
 function announceTombala(was) {
   const T = S.tombala, W = was.tombala, b = T.ball, w = W?.ball;
   if (S.phase === "over") { if (was.phase !== "over") { banner("race", `${T.winner?.name || "Kimse"} kazandı`); Fx.play("win", 150); } return; }
-  if (!b) return; if (b.id !== w?.id) return Fx.play(b.duel?.me ? "mine" : "flip");
+  if (T.spin && !W?.spin) return Fx.play("torba");
+  if (!b) return; if (b.id !== w?.id) { Fx.play("cikti"); if (b.duel?.me) Fx.play("mine", b.front); return; }
   if (b.done && !w.done) { const x = b.done; if (x.won.length) { banner("race", `${x.name}: ${x.won.includes("full") ? "tombala!" : x.won.includes("second") ? "ikinci çinko" : "birinci çinko"}`); return Fx.play(x.won.includes("full") ? "cup" : "win"); } Fx.play(x.id === S.me ? "good" : x.id ? "clue" : "neutral"); }
+}
+
+/* ---- kağıtlar ---- 1-100 numaralı, renk temalı; lobide, oyun sonunda ya da izlerken seçilir */
+function paintSlip(box, no) { const t = Tom.theme(no || 1); box.classList.add("kagit"); box.style.setProperty("--k", t.main); box.style.setProperty("--s", t.soft); box.dataset.mark = t.mark; }
+function slipEdge(no) { const e = el("div", "kg-no"); e.append(el("small", "", "No"), el("b", "", no || "")); return e; }
+function slipGrid(cells) { const g = el("div", "kg-grid"); g.append(...cells); return g; }
+function slipCard(no, tag = "div") { const c = el(tag, "kg-small"); paintSlip(c, no); c.append(slipEdge(no), slipGrid(Tom.CARDS[no].map(n => el("span", n ? "tcell" : "tcell none", n || "")))); return c; }
+const PICK = { hue: -1, built: false };
+acts.slips = () => { buildSlips(); const d = $("slips"); markSlips(); if (!d.open) d.showModal(); const mine = S.slips?.[S.me]; if (mine) $("slipGrid").children[mine - 1].scrollIntoView({ block: "center" }); };
+acts.slipRandom = () => { const taken = Object.values(S.slips || {}), free = [...$("slipGrid").children].filter(x => !x.hidden && !taken.includes(+x.dataset.no)); if (free.length) { const b = free[Math.floor(Math.random() * free.length)]; takeSlip(+b.dataset.no); b.scrollIntoView({ block: "center", behavior: calm.matches ? "auto" : "smooth" }); } };
+async function takeSlip(no) { const r = await ask("slip", { no }); if (r.ok) Fx.play("flip"); }
+function buildSlips() {
+  if (PICK.built) return; PICK.built = true;
+  $("slipGrid").append(...Tom.CARDS.slice(1).map((_, i) => { const b = slipCard(i + 1, "button"); b.type = "button"; b.dataset.no = i + 1; b.append(el("span", "kg-who")); b.onclick = () => { if (S.slips?.[S.me] !== i + 1) takeSlip(i + 1); }; return b; }));
+  const hue = (i, name, color) => { const b = el("button", "hue", name); b.type = "button"; if (color) b.style.setProperty("--k", color); b.onclick = () => { PICK.hue = i; markSlips(); $("slipGrid").scrollTop = 0; }; return b; };
+  $("slipHues").append(hue(-1, "Hepsi"), ...Tom.THEMES.map((t, i) => hue(i, t.name, t.main)));
+  $("slipFind").oninput = e => { const n = +e.target.value, b = n && $("slipGrid").children[n - 1]; if (!b) return; PICK.hue = -1; markSlips(); b.scrollIntoView({ block: "center" }); b.classList.remove("found"); void b.offsetWidth; b.classList.add("found"); };
+}
+function markSlips() {
+  const s = S.slips || {}, who = Object.fromEntries(Object.entries(s).filter(([id]) => byId(id)).map(([id, no]) => [no, id])), mine = s[S.me];
+  for (const b of $("slipGrid").children) { const no = +b.dataset.no, id = who[no]; b.hidden = PICK.hue >= 0 && (no - 1) % Tom.THEMES.length !== PICK.hue; b.disabled = !!id && id !== S.me; b.classList.toggle("mine", id === S.me); b.classList.toggle("taken", b.disabled); b.lastChild.textContent = id ? (id === S.me ? "" : nameOf(id)) : ""; b.setAttribute("aria-label", `Kağıt ${no}, ${Tom.theme(no).name}: ${Tom.CARDS[no].filter(Boolean).join(", ")}${id ? `. ${id === S.me ? "Seninki" : nameOf(id) + " aldı"}` : ""}`); }
+  [...$("slipHues").children].forEach((b, i) => b.setAttribute("aria-pressed", i - 1 === PICK.hue)); $("slipMine").textContent = mine ? `Seçtiğin kağıt: ${mine}` : "Bir kağıda dokun";
+}
+/* Her durumda çağrılır: lobideki kutu ve açıksa kağıt penceresi */
+function renderSlips() {
+  const on = S.settings.letters && S.settings.letterKind === "tombala", d = $("slips"), busy = S.tombala?.inn && ["ready", "letters"].includes(S.phase);
+  if (d.open) { if (!on || busy || me().watch) d.close(); else markSlips(); }
+  const box = $("tomPick"); box.hidden = !on || S.phase !== "lobby"; if (box.hidden) return;
+  const s = S.slips || {}, mine = s[S.me], inn = S.players.filter(p => !p.watch), got = inn.filter(p => s[p.id]), rest = inn.filter(p => !s[p.id]), t = el("div", "tp-side"); box.replaceChildren(el("h2", "", "Tombala kağıdın"));
+  if (!me().watch) { if (mine) t.append(slipCard(mine)); t.append(btn(mine ? "Başka kağıt seç" : "Kağıdını seç", "slips", {}, mine ? "" : "main")); box.append(t); }
+  const p = el("p"); if (got.length) p.append("Seçenler: ", joined(got.map(x => `${x.name} (${s[x.id]})`)), ". "); if (rest.length) p.append(`Seçmeyene rastgele kağıt gelir: ${joined(rest.map(x => x.name))}.`); box.append(p);
 }
 
 /* ---- yılbaşı görünümü ---- 20 Aralık - 6 Ocak arasında kendiliğinden açılır */

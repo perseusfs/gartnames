@@ -7,13 +7,25 @@ function game(n = 3, set = {}) {
   g.until = f => { for (let i = 0; i < 400; i++) { if (r.phase === "letters" && r.tm.ball && !r.tm.ball.done && f(r.tm.ball)) return r.tm.ball; g.next(); if (r.phase === "over") r.start(p[0]); } assert.fail("çıkmadı"); };
   return g;
 }
-test("kartlar: üç satır eşit, sütunlar onluk, sayılar farklı", () => {
-  for (const [n, per] of [[2, 5], [3, 5], [4, 4], [5, 4], [6, 3], [10, 3]]) { const { r, p } = game(n); for (const id of p) { const c = r.tm.cards[id], f = c.filter(Boolean); assert.equal(c.length, 27); assert.equal(new Set(f).size, per * 3); for (const i of [0, 1, 2]) assert.equal(c.slice(i * 9, i * 9 + 9).filter(Boolean).length, per); c.forEach((x, i) => { if (x) { assert.equal(Math.min(8, Math.floor(x / 10)), i % 9); assert.ok(x >= 1 && x <= 90); } }); } }
+const Tom = require("../public/tombala-data.js");
+test("100 kağıt: 15 sayı, satırda beş, sütunlar onluk, hepsi farklı", () => {
+  assert.equal(Tom.CARDS.length, 101); assert.equal(new Set(Tom.CARDS.slice(1).map(String)).size, 100); const seen = new Set();
+  for (const c of Tom.CARDS.slice(1)) { assert.equal(new Set(c.filter(Boolean)).size, 15); for (const i of [0, 1, 2]) assert.equal(c.slice(i * 9, i * 9 + 9).filter(Boolean).length, 5); c.forEach((x, i) => { if (x) { seen.add(x); assert.equal(Math.min(8, Math.floor(x / 10)), i % 9); assert.ok(x >= 1 && x <= 90); } }); } assert.equal(seen.size, 90);
+});
+test("kağıt seçimi: tek kişinin olur, seçmeyene boş kağıt gelir, oyunda değişmez", () => {
+  const r = new Room("ABCD", cats), p = [0, 1, 2].map(i => { const x = r.addPlayer("P" + i); x.connected = true; return x.id; }); r.configure(p[0], { letters: true, letterKind: "tombala" });
+  r.slip(p[0], 42); assert.throws(() => r.slip(p[1], 42), /P0 aldı/); for (const bad of [0.5, 101, -1, "7", null, undefined]) assert.throws(() => r.slip(p[1], bad)); r.slip(p[1], 7); r.slip(p[1], 8); assert.deepEqual(r.view(p[2]).slips, { [p[0]]: 42, [p[1]]: 8 });
+  r.start(p[0]); assert.deepEqual(r.tm.cards[p[0]], Tom.CARDS[42]); assert.equal(new Set(Object.values(r.tm.nos)).size, 3); assert.throws(() => r.slip(p[0], 50), /sürerken/); const s = new Room("ABCD", cats); s.load(JSON.parse(JSON.stringify(r.save()))); assert.equal(s.slips[p[0]], 42);
+  r.toLobby(p[0]); assert.equal(r.slips[p[0]], 42); r.slip(p[0], 0); assert.equal(r.slips[p[0]], undefined); r.removePlayer(p[1]); r.slip(p[2], 8);
+});
+test("kimsede olmayan sayı da çıkar, bir kez çıkar, el onunla bitmez", () => {
+  const { r, p, next } = game(2), none = []; for (let i = 0; i < 120 && r.phase !== "reveal"; i++) { next(); const b = r.tm.ball; if (r.phase === "letters" && b?.none && !b.done) { assert.ok(p.every(id => !r.tm.cards[id].includes(b.n))); assert.equal(r.view(p[0]).tombala.ball.none, undefined, "önceden belli olmaz"); none.push(b.n); const d = r.tm.dry; next(); assert.equal(r.tm.dry, d); assert.ok(b.done.none); } }
+  assert.ok(none.length > 2); assert.equal(new Set(none).size, none.length);
 });
 test("tek kişinin sayısı: yalnızca sahibi kapatır, kaçırırsa torbaya döner", () => {
-  const { r, p, until, next } = game(3), b = until(b => !b.duel), own = p.find(id => r.tm.cards[id].includes(b.n) && !r.tm.done[id].includes(b.n)), oth = p.find(id => id !== own);
+  const { r, p, until, next } = game(3), b = until(b => !b.duel && !b.none), own = p.find(id => r.tm.cards[id].includes(b.n) && !r.tm.done[id].includes(b.n)), oth = p.find(id => id !== own);
   assert.deepEqual(r.tap(oth, { ball: b.id, n: b.n }), { miss: true }); assert.ok(r.tap(own, { ball: b.id, n: b.n }).right); assert.ok(r.tm.done[own].includes(b.n)); assert.ok(r.tap(own, { ball: b.id, n: b.n }).late);
-  const c = until(x => !x.duel); next(); assert.equal(c.done.id, null); assert.ok(p.every(id => !r.tm.done[id].includes(c.n)));
+  const c = until(x => !x.duel && !x.none); next(); assert.equal(c.done.id, null); assert.ok(p.every(id => !r.tm.done[id].includes(c.n)));
 });
 test("ortak sayı: düelloyu kazanan kapatır, kaybedenin sayısı açık kalır", () => {
   const { r, p, until, at } = game(3), b = until(b => b.duel?.type === "islem"), d = b.duel, [x, y] = d.in; assert.ok(d.in.length > 1);
@@ -35,8 +47,8 @@ test("çinko ve tombala puanı, oyun sonu", () => {
   const c = until(b => !b.duel && l.cards[a].includes(b.n)); l.done[a] = all.filter(n => n !== c.n); r.tap(a, { ball: c.id, n: c.n }); assert.equal(l.scores[a], 8); next(); assert.equal(r.phase, "reveal"); next(); assert.equal(r.phase, "over"); assert.equal(l.winner.id, a); assert.equal(r.view(a).tombala.card.length, 27);
 });
 test("durdurma, kayıt, ayrılma, sonradan gelen, mod değişimi", () => {
-  const { r, p, until, go } = game(3), b = until(b => b.duel); r.pause(p[0]); assert.equal(r.tm.ball, null); assert.equal(r.view(p[0]).tombala.ball, null); assert.equal(r.timeout(), false); go(9e5); r.pause(p[0]); assert.notEqual(r.tm.ball.id, b.id);
-  let t = 5e6; const s = new Room("ABCD", cats, () => t); s.load(JSON.parse(JSON.stringify(r.save()))); assert.ok(s.tombala && s.tm.cards[p[0]]); t = s.deadline; assert.ok(s.timeout()); assert.ok(s.tm.ball);
+  const g = game(3), { r, p, until, go } = g, b = until(b => b.duel); r.pause(p[0]); assert.equal(r.tm.ball, null); assert.equal(r.view(p[0]).tombala.ball, null); assert.equal(r.timeout(), false); go(9e5); r.pause(p[0]); assert.equal(r.tm.ball, null); const q = r.view(p[0]).tombala; assert.ok(q.spin.remaining > 1000 && !q.ball, "toplar dönerken sayı belli değil"); g.next(); assert.notEqual(r.tm.ball.id, b.id);
+  let t = 5e6; const s = new Room("ABCD", cats, () => t); s.load(JSON.parse(JSON.stringify(r.save()))); assert.ok(s.tombala && s.tm.cards[p[0]]); t = s.deadline; assert.ok(s.timeout()); if (!s.tm.ball) { t = s.deadline; s.timeout(); } assert.ok(s.tm.ball);
   const n = r.addPlayer("Yeni"); assert.equal(r.view(n.id).tombala.inn, false); r.removePlayer(n.id); r.removePlayer(p[2]); assert.equal(r.phase, "letters"); r.removePlayer(p[1]); assert.equal(r.phase, "over");
   r.configure(p[0], { letterKind: "bomba" }); assert.equal(r.phase, "lobby"); assert.equal(r.tm, null); r.configure(p[0], { race: true }); assert.equal(r.tombala, false);
 });
